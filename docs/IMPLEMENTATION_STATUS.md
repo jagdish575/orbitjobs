@@ -6,13 +6,14 @@ Last updated: 2026-12-15 · Branch `phase-1-foundation`
 
 | Suite | Result |
 |---|---|
-| Backend pytest | **110 passed** (auth, roles, profiles, uploads, employer, jobs search and filters, apply redirect, public endpoints, migrations, security primitives, CLI) |
-| Frontend Vitest | **148 passed** (30-locale completeness, placeholders and rich-text tags, components, schemas, filters, open-redirect guard) |
+| Backend pytest | **121 passed** (review regressions, auth, roles, profiles, uploads, employer, jobs search and filters, apply redirect, public endpoints, migrations, security primitives, CLI) |
+| Frontend Vitest | **149 passed** (30-locale completeness, placeholders and rich-text tags, components, schemas, filters, open-redirect guard) |
 | Playwright e2e | **43 passed** at 1440, 768 and 375 px against the live stack with fixtures |
 | ESLint / ruff | clean |
 | `next build` | succeeds |
 | Docker images | backend and frontend build; backend container health check returns 200 |
 | Migrations | upgrade → downgrade → upgrade verified in tests |
+| Final review | independent whole-branch review; 1 critical and 6 important findings fixed with regression tests (see below) |
 | Manual browser checks | homepage (en, ar mobile), registration → email → verification → sign in → onboarding, employer dashboard, candidate profile save, job search, job detail, RTL detail page |
 
 ## Phase 1 — Foundation and website: done
@@ -80,3 +81,30 @@ Last updated: 2026-12-15 · Branch `phase-1-foundation`
 - **SMTP provider** for production email.
 - **Operator legal details** for the privacy policy and terms.
 - **Source approval**: each Phase 2 job source ships disabled until someone has read and accepted its terms.
+
+## Final review fixes (2026-12-15)
+
+- Client IP could be spoofed with `X-Forwarded-For` (uvicorn trusted every proxy): now only the
+  private app network is trusted, and nginx overwrites the header (`infrastructure/nginx.conf`).
+  Registration also has a per-email limit of 3 per hour.
+- NUL characters in queries or JSON caused 500s: rejected with 422 before validation.
+- Registration timing revealed existing accounts: the password is hashed on every path.
+- Login lockout raced under parallel requests and turned off when Redis was down: attempts are
+  counted atomically before the password check, and sign-in returns 503 if Redis is unreachable.
+- Lockout expiry differed between real and unknown emails: one counter now drives both.
+- Very large images could exhaust memory: 16-megapixel cap checked from the header, decoding
+  warnings treated as errors, images shrunk before conversion.
+- Deleting an account left the profile photo downloadable: the file is now removed.
+- An invalid currency code would have crashed job pages: formatting now falls back to no salary.
+
+### Deferred minor findings
+
+- Concurrent duplicate submissions (same company name, double-submitted employer profile, new
+  skills, newsletter, same-email registration) can hit unique constraints and return 500.
+- Search joins `companies` twice and loads description/search_vector for list cards.
+- CSRF cookie not `__Host-` prefixed and no Origin check (SameSite=Lax limits impact).
+- No request-size cap in the app itself (nginx caps bodies at 3 MB).
+- `getMe()` is called more than once per page; wrap in React `cache()`.
+- Pages beyond the last page show an empty list rather than a range message; companies page allows page numbers above the API cap.
+- `e2e-fixtures` checks only `ENV`, not the database name.
+- Newsletter confirmation tokens don't expire; reset passwords aren't checked against the email name; no Content-Security-Policy yet; Apply clicks aren't rate-limited.

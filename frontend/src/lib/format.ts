@@ -12,12 +12,17 @@ export function formatNumber(value: number, locale: string): string {
 /** "€50–60" style range in the job's own currency; null when nothing useful is known. */
 export function formatSalaryRange(salary: Salary | null, locale: string): string | null {
   if (!salary || (salary.min == null && salary.max == null) || !salary.currency) return null;
-  const fmt = new Intl.NumberFormat(locale, {
-    style: "currency",
-    currency: salary.currency,
-    maximumFractionDigits: 0,
-    notation: (salary.max ?? salary.min ?? 0) >= 100_000 ? "compact" : "standard",
-  });
+  let fmt: Intl.NumberFormat;
+  try {
+    fmt = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: salary.currency,
+      maximumFractionDigits: 0,
+      notation: (salary.max ?? salary.min ?? 0) >= 100_000 ? "compact" : "standard",
+    });
+  } catch {
+    return null; // an invalid currency code from a source must not break the page
+  }
   if (salary.min != null && salary.max != null && salary.min !== salary.max) {
     return fmt.formatRange(salary.min, salary.max);
   }

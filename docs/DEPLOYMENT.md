@@ -18,8 +18,8 @@ Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 63
 
 ```
 docker compose exec -T postgres psql -U joborbit -c "CREATE DATABASE joborbit_test"   # once
-cd backend && uv run pytest            # 110 tests
-cd frontend && npm test && npm run lint # 148 unit tests
+cd backend && uv run pytest            # 121 tests
+cd frontend && npm test && npm run lint # 149 unit tests
 ```
 
 ### Running end-to-end tests
@@ -47,8 +47,10 @@ Fixture data is labelled "(test data)" and never loads unless `ENV=test`.
 4. `docker compose --profile app up -d --build`
 5. `docker compose exec backend /app/.venv/bin/alembic upgrade head`
 6. `docker compose exec backend /app/.venv/bin/python -m app.cli create-admin --email …`
-7. Reverse proxy: forward `/` to `frontend:3000`. The frontend already proxies `/api/*` to the
-   backend. Pass `X-Forwarded-For`/`X-Forwarded-Proto`; uvicorn runs with `--proxy-headers`.
+7. Reverse proxy: use `infrastructure/nginx.conf`. It forwards `/` to the frontend (which proxies
+   `/api/*` to the backend) and **overwrites** `X-Forwarded-For` with the real client address.
+   The backend trusts that header only from the private compose network (`FORWARDED_ALLOW_IPS`).
+   Never expose ports 3000 or 8000 publicly, or clients could forge their IP.
 
 Both images build and the backend container's health check passes (verified 2026-12-15).
 

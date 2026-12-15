@@ -25,3 +25,9 @@ describe("countryName", () => {
     expect(countryName(null, "en")).toBeNull();
   });
 });
+
+describe("formatSalaryRange with bad data", () => {
+  it("returns null instead of throwing on an invalid currency code", () => {
+    expect(formatSalaryRange({ min: 10, max: 20, currency: "X$1", period: "year" }, "en")).toBeNull();
+  });
+});

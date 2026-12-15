@@ -19,6 +19,8 @@ def test_e2e_fixtures_create_labelled_data(db):
     assert names and all("(test data)" in n for n in names)
     jobs = db.scalars(select(Job)).all()
     assert len(jobs) >= 8
-    assert all(j.application_url.startswith("https://example.com/") for j in jobs if j.application_url)
+    assert all(
+        j.application_url.startswith("https://example.com/") for j in jobs if j.application_url
+    )
     e2e_fixtures(db)  # idempotent
     assert db.scalar(select(func.count()).select_from(Job)) == len(jobs)

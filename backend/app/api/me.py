@@ -9,6 +9,7 @@ from app.models import Role, User, UserRole
 from app.schemas.auth import AddRoleIn, MeOut, MePatchIn, PasswordConfirmIn
 from app.services import auth as svc
 from app.services.audit import audit
+from app.services.uploads import delete_media
 
 router = APIRouter(prefix="/me", tags=["me"])
 
@@ -44,7 +45,7 @@ def delete_me(
             403, detail={"code": "wrong_password", "message": "Password is incorrect."}
         )
     email, name, locale = user.email, user.full_name, user.preferred_locale
-    svc.delete_account(db, user)
+    media_keys = svc.delete_account(db, user)
     audit(
         db,
         "user.delete_account",
@@ -54,6 +55,8 @@ def delete_me(
         ip=client_ip(request),
     )
     db.commit()
+    for key in media_keys:
+        delete_media(key)
     background.add_task(mailer.send, email, "account_deleted", locale, {"name": name})
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, path="/")

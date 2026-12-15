@@ -16,6 +16,7 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `SMTP_USE_TLS` | prod | `false` | STARTTLS |
 | `SMTP_FROM` | yes | `JobOrbit AI <no-reply@joborbit.local>` | sender; must be a verified domain at your provider |
 | `CONTACT_INBOX` | no | empty | where contact-form messages are emailed; stored in the DB either way |
+| `FORWARDED_ALLOW_IPS` | prod | `127.0.0.1` | read by uvicorn: proxies whose `X-Forwarded-For` is trusted. Compose sets the private network `172.28.0.0/24`. Never `*`. |
 | `MEDIA_ROOT` | yes | `./media` | uploaded images (Docker volume `media` at `/data/media`) |
 | `EURI_API_KEY` | Phase 2 | empty | key from euron.one/euri. Empty = AI steps disabled, nothing faked. |
 | `EURI_BASE_URL` | Phase 2 | `https://api.euron.one/api/v1/euri` | per docs.euri.ai |

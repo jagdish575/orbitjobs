@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import auth, candidate, companies, employer, health, jobs, me, media, public
 from app.core.config import get_settings
 from app.core.csrf import CSRFMiddleware
+from app.core.input_guard import NulByteGuard
 from app.core.logging import configure_logging
 
 SECURITY_HEADERS = {
@@ -24,6 +25,7 @@ def create_app() -> FastAPI:
         openapi_url="/api/openapi.json" if settings.ENV != "production" else None,
     )
     app.add_middleware(CSRFMiddleware)
+    app.add_middleware(NulByteGuard)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.FRONTEND_ORIGIN],

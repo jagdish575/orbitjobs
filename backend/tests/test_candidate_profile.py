@@ -146,8 +146,12 @@ def test_employer_only_user_forbidden(client, outbox):
 
 def test_profile_fields_accept_null(client, outbox):
     verified_user(client, outbox)
-    payload = {"headline": None, "summary": None, "city": None, "experience": [
-        {"title": "Dev", "company": "A", "location": None, "description": None}]}
+    payload = {
+        "headline": None,
+        "summary": None,
+        "city": None,
+        "experience": [{"title": "Dev", "company": "A", "location": None, "description": None}],
+    }
     response = client.put("/api/candidate/profile", json=payload)
     assert response.status_code == 200, response.text
 

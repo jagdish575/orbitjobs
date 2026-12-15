@@ -19,6 +19,12 @@ from app.services.audit import audit
 router = APIRouter(prefix="/auth", tags=["auth"])
 GENERIC_LOGIN_ERROR = {"code": "invalid_credentials", "message": "Incorrect email or password."}
 INVALID_LINK = {"code": "invalid_token", "message": "This link is invalid or has expired."}
+LOGIN_MAX_FAILURES = 5
+LOGIN_WINDOW_S = 900
+UNAVAILABLE = {
+    "code": "unavailable",
+    "message": "Sign-in is temporarily unavailable. Try again shortly.",
+}
 TOO_MANY = {
     "code": "too_many_attempts",
     "message": "Too many sign-in attempts. Try again in 15 minutes.",
@@ -63,8 +69,12 @@ def register(
     request: Request,
     background: BackgroundTasks,
     db: Session = Depends(get_db),
+    r: redis.Redis = Depends(get_redis),
     mailer: EmailSender = Depends(get_email_sender),
 ) -> dict[str, str]:
+    # Per-address cap so nobody can flood a victim's inbox, whatever IP they appear to use.
+    if not RateLimiter(r, f"register-email:{body.email}", 3, 3600).hit():
+        return {"status": "verification_sent"}
     result = svc.register(
         db,
         email=body.email,
@@ -120,25 +130,32 @@ def login(
     db: Session = Depends(get_db),
     r: redis.Redis = Depends(get_redis),
 ) -> dict[str, str]:
-    failures = RateLimiter(r, f"login-fail:{body.email}", limit=5, window_s=900)
-    if failures.exceeded():
-        raise HTTPException(429, detail=TOO_MANY) from None
+    # Count the attempt before checking the password, atomically, so parallel guesses can't
+    # all slip under the limit. Same path for known and unknown emails (no enumeration).
+    attempts_key = f"rl:login-fail:{body.email}"
+    try:
+        pipe = r.pipeline()
+        pipe.incr(attempts_key)
+        pipe.expire(attempts_key, LOGIN_WINDOW_S, nx=True)
+        attempts, _ = pipe.execute()
+    except redis.RedisError:
+        # Fail closed: without the counter there is no brute-force protection.
+        raise HTTPException(503, detail=UNAVAILABLE) from None
+    if int(attempts) > LOGIN_MAX_FAILURES:
+        raise HTTPException(429, detail=TOO_MANY)
     try:
         user = svc.authenticate(db, body.email, body.password)
     except svc.AuthError as err:
-        if err.code == "locked":
-            raise HTTPException(429, detail=TOO_MANY) from None
+        db.commit()
         if err.code == "suspended":
-            db.commit()
             raise HTTPException(
                 403, detail={"code": "account_suspended", "message": "This account is suspended."}
             ) from None
-        failures.hit()
-        if failures.exceeded():
-            svc.lock_account(db, body.email)
-        db.commit()
         raise HTTPException(401, detail=GENERIC_LOGIN_ERROR) from None
-    failures.reset()
+    try:
+        r.delete(attempts_key)
+    except redis.RedisError:
+        pass
     svc.revoke_session(db, request.cookies.get(SESSION_COOKIE))
     raw = svc.create_session(
         db, user, ip=client_ip(request), user_agent=request.headers.get("user-agent")

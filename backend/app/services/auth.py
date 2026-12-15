@@ -53,12 +53,14 @@ def find_user(db: Session, email: str) -> User | None:
 def register(
     db: Session, *, email: str, password: str, full_name: str, role: str, locale: str
 ) -> Registration:
+    # Hash on every path so response time doesn't reveal whether the account exists.
+    password_hash = hash_password(password)
     existing = find_user(db, email)
     if existing:
         return Registration(user=existing, created=False, verify_token=None)
     user = User(
         email=email,
-        password_hash=hash_password(password),
+        password_hash=password_hash,
         full_name=full_name,
         preferred_locale=locale,
     )
@@ -120,8 +122,6 @@ def authenticate(db: Session, email: str, password: str) -> User:
     if user is None:
         verify_password(password, _DUMMY_HASH)
         raise AuthError("invalid_credentials")
-    if user.locked_until and user.locked_until > now():
-        raise AuthError("locked")
     if not verify_password(password, user.password_hash):
         user.failed_login_count += 1
         raise AuthError("invalid_credentials")
@@ -132,12 +132,6 @@ def authenticate(db: Session, email: str, password: str) -> User:
     if needs_rehash(user.password_hash):
         user.password_hash = hash_password(password)
     return user
-
-
-def lock_account(db: Session, email: str, minutes: int = 15) -> None:
-    user = find_user(db, email)
-    if user:
-        user.locked_until = now() + timedelta(minutes=minutes)
 
 
 def create_session(
@@ -203,11 +197,14 @@ def onboarding_complete(db: Session, user: User) -> bool:
     return bool(db.scalar(candidate) or db.scalar(employer))
 
 
-def delete_account(db: Session, user: User) -> None:
+def delete_account(db: Session, user: User) -> list[str]:
     """Soft-delete with PII removal. The row stays so audit logs keep a valid actor id."""
     revoke_all_sessions(db, user)
+    media_keys: list[str] = []
     profile = db.scalar(select(CandidateProfile).where(CandidateProfile.user_id == user.id))
     if profile:
+        if profile.photo_key:
+            media_keys.append(profile.photo_key)
         db.delete(profile)
     employer = db.get(EmployerProfile, user.id)
     if employer:
@@ -218,3 +215,4 @@ def delete_account(db: Session, user: User) -> None:
     user.mfa_secret = None
     user.status = UserStatus.deleted
     user.deleted_at = now()
+    return media_keys

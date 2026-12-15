@@ -37,6 +37,9 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       MEDIA_ROOT: /data/media
+      # Trust X-Forwarded-For only from containers on the private app network (the frontend
+      # proxy). The public-facing proxy must overwrite, not append, X-Forwarded-For.
+      FORWARDED_ALLOW_IPS: 172.28.0.0/24
     volumes: ["media:/data/media"]
     depends_on:
       postgres: {condition: service_healthy}
@@ -51,6 +54,12 @@ services:
     depends_on: [backend]
     ports: ["127.0.0.1:3000:3000"]
     profiles: ["app"]
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
 
 volumes:
   pgdata:

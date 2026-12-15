@@ -7,6 +7,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
 RUN useradd --create-home --uid 10001 app && mkdir -p /data/media && chown app /data/media
 USER app
+# Proxy headers are trusted only from FORWARDED_ALLOW_IPS (uvicorn env var, default 127.0.0.1).
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health').status==200 else 1)"
-CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]
+CMD ["/app/.venv/bin/uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
