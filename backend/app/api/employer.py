@@ -16,8 +16,9 @@ employer = require_roles("employer")
 def _profile_or_404(db: Session, user: User) -> EmployerProfile:
     profile = db.get(EmployerProfile, user.id)
     if profile is None:
-        raise HTTPException(404, detail={"code": "no_employer_profile",
-                                         "message": "Set up your company first."})
+        raise HTTPException(
+            404, detail={"code": "no_employer_profile", "message": "Set up your company first."}
+        )
     return profile
 
 
@@ -27,20 +28,31 @@ def get_profile(user: User = Depends(employer), db: Session = Depends(get_db)):
 
 
 @router.put("/profile", response_model=EmployerProfileOut)
-def put_profile(body: EmployerProfileIn, request: Request, user: User = Depends(employer),
-                db: Session = Depends(get_db)):
+def put_profile(
+    body: EmployerProfileIn,
+    request: Request,
+    user: User = Depends(employer),
+    db: Session = Depends(get_db),
+):
     created = db.get(EmployerProfile, user.id) is None
     profile = svc.upsert_employer_profile(db, user, body)
     if created:
-        audit(db, "company.create", actor_id=user.id, target_type="company",
-              target_id=str(profile.company_id), ip=client_ip(request))
+        audit(
+            db,
+            "company.create",
+            actor_id=user.id,
+            target_type="company",
+            target_id=str(profile.company_id),
+            ip=client_ip(request),
+        )
     db.commit()
     return svc.employer_out(db, profile)
 
 
 @router.post("/company/logo", response_model=EmployerProfileOut)
-def upload_logo(file: UploadFile = File(...), user: User = Depends(employer),
-                db: Session = Depends(get_db)):
+def upload_logo(
+    file: UploadFile = File(...), user: User = Depends(employer), db: Session = Depends(get_db)
+):
     profile = _profile_or_404(db, user)
     company = db.get(Company, profile.company_id)
     key = store_image(file)

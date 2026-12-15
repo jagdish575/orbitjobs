@@ -33,11 +33,13 @@ def media_root() -> Path:
 def store_image(upload: UploadFile) -> str:
     data = upload.file.read(MAX_IMAGE_BYTES + 1)
     if len(data) > MAX_IMAGE_BYTES:
-        raise HTTPException(413, detail={"code": "file_too_large",
-                                         "message": "Images must be 2 MB or smaller."})
+        raise HTTPException(
+            413, detail={"code": "file_too_large", "message": "Images must be 2 MB or smaller."}
+        )
     if not _looks_like_image(data[:16]):
-        raise HTTPException(422, detail={"code": "invalid_image",
-                                         "message": "Upload a PNG, JPEG or WebP image."})
+        raise HTTPException(
+            422, detail={"code": "invalid_image", "message": "Upload a PNG, JPEG or WebP image."}
+        )
     try:
         with Image.open(io.BytesIO(data)) as probe:
             probe.verify()
@@ -47,8 +49,9 @@ def store_image(upload: UploadFile) -> str:
             out = io.BytesIO()
             img.save(out, "WEBP", quality=85)  # re-encoding drops metadata and payloads
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError, SyntaxError):
-        raise HTTPException(422, detail={"code": "invalid_image",
-                                         "message": "Upload a PNG, JPEG or WebP image."}) from None
+        raise HTTPException(
+            422, detail={"code": "invalid_image", "message": "Upload a PNG, JPEG or WebP image."}
+        ) from None
     key = f"{uuid.uuid4().hex}.webp"
     (media_root() / key).write_bytes(out.getvalue())
     return key

@@ -32,10 +32,17 @@ def completion_percent(profile: CandidateProfile, user: User) -> int:
 def get_or_create_profile(db: Session, user: User) -> CandidateProfile:
     profile = db.scalar(select(CandidateProfile).where(CandidateProfile.user_id == user.id))
     if profile is None:
-        profile = CandidateProfile(user_id=user.id, experience=[], education=[],
-                                   certifications=[], preferred_titles=[],
-                                   preferred_industries=[], preferred_countries=[],
-                                   employment_types=[], workplace_types=[])
+        profile = CandidateProfile(
+            user_id=user.id,
+            experience=[],
+            education=[],
+            certifications=[],
+            preferred_titles=[],
+            preferred_industries=[],
+            preferred_countries=[],
+            employment_types=[],
+            workplace_types=[],
+        )
         db.add(profile)
         db.flush()
     return profile
@@ -73,9 +80,14 @@ def update_profile(db: Session, profile: CandidateProfile, data: CandidateProfil
 
 def profile_out(profile: CandidateProfile, user: User) -> CandidateProfileOut:
     return CandidateProfileOut(
-        full_name=user.full_name, email=user.email, photo_url=media_url(profile.photo_key),
+        full_name=user.full_name,
+        email=user.email,
+        photo_url=media_url(profile.photo_key),
         completion_percent=completion_percent(profile, user),
         skills=[cs.skill.name for cs in profile.skills],
-        **{f: getattr(profile, f) for f in CandidateProfileOut.model_fields
-           if f not in ("full_name", "email", "photo_url", "completion_percent", "skills")},
+        **{
+            f: getattr(profile, f)
+            for f in CandidateProfileOut.model_fields
+            if f not in ("full_name", "email", "photo_url", "completion_percent", "skills")
+        },
     )

@@ -18,15 +18,20 @@ def create_admin(db: Session, *, email: str, full_name: str, password: str) -> U
     validate_password_strength(password, email=email)
     user = find_user(db, email)
     if user is None:
-        user = User(email=email, full_name=full_name, password_hash=hash_password(password),
-                    email_verified_at=now())
+        user = User(
+            email=email,
+            full_name=full_name,
+            password_hash=hash_password(password),
+            email_verified_at=now(),
+        )
         db.add(user)
     for role in (Role.admin, Role.super_admin):
         if role.value not in user.role_names:
             user.roles.append(UserRole(role=role))
     db.flush()
-    audit(db, "admin.create", actor_id=None, target_type="user", target_id=str(user.id),
-          source="cli")
+    audit(
+        db, "admin.create", actor_id=None, target_type="user", target_id=str(user.id), source="cli"
+    )
     return user
 
 

@@ -20,8 +20,9 @@ def get_profile(user: User = Depends(candidate), db: Session = Depends(get_db)):
 
 
 @router.put("/profile", response_model=CandidateProfileOut)
-def put_profile(body: CandidateProfileIn, user: User = Depends(candidate),
-                db: Session = Depends(get_db)):
+def put_profile(
+    body: CandidateProfileIn, user: User = Depends(candidate), db: Session = Depends(get_db)
+):
     profile = svc.get_or_create_profile(db, user)
     svc.update_profile(db, profile, body)
     db.commit()
@@ -30,8 +31,9 @@ def put_profile(body: CandidateProfileIn, user: User = Depends(candidate),
 
 
 @router.post("/profile/photo", response_model=CandidateProfileOut)
-def upload_photo(file: UploadFile = File(...), user: User = Depends(candidate),
-                 db: Session = Depends(get_db)):
+def upload_photo(
+    file: UploadFile = File(...), user: User = Depends(candidate), db: Session = Depends(get_db)
+):
     profile = svc.get_or_create_profile(db, user)
     key = store_image(file)
     old, profile.photo_key = profile.photo_key, key

@@ -19,8 +19,12 @@ class VerificationStatus(enum.StrEnum):
 class Company(TimestampMixin, Base):
     __tablename__ = "companies"
     __table_args__ = (
-        Index("ix_companies_name_trgm", "name", postgresql_using="gin",
-              postgresql_ops={"name": "gin_trgm_ops"}),
+        Index(
+            "ix_companies_name_trgm",
+            "name",
+            postgresql_using="gin",
+            postgresql_ops={"name": "gin_trgm_ops"},
+        ),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
@@ -34,7 +38,8 @@ class Company(TimestampMixin, Base):
     logo_key: Mapped[str | None] = mapped_column(String(100))
     verification_status: Mapped[VerificationStatus] = mapped_column(
         pg_enum(VerificationStatus, "verification_status"),
-        default=VerificationStatus.unverified, nullable=False,
+        default=VerificationStatus.unverified,
+        nullable=False,
     )
     created_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
@@ -48,7 +53,9 @@ class EmployerProfile(TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
     )
     company_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("companies.id", ondelete="RESTRICT"), nullable=False,
+        UUID(as_uuid=True),
+        ForeignKey("companies.id", ondelete="RESTRICT"),
+        nullable=False,
         index=True,
     )
     recruiter_name: Mapped[str] = mapped_column(String(160), nullable=False)

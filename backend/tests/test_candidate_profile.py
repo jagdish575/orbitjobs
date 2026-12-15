@@ -14,10 +14,25 @@ FULL_PROFILE = {
     "current_title": "Senior Python Developer",
     "years_experience": 7,
     "summary": "I build reliable APIs.",
-    "experience": [{"title": "Python Developer", "company": "Acme", "start": "2019-01",
-                    "end": None, "current": True, "description": "APIs"}],
-    "education": [{"institution": "TU Berlin", "degree": "BSc", "field": "CS",
-                   "start_year": 2012, "end_year": 2016}],
+    "experience": [
+        {
+            "title": "Python Developer",
+            "company": "Acme",
+            "start": "2019-01",
+            "end": None,
+            "current": True,
+            "description": "APIs",
+        }
+    ],
+    "education": [
+        {
+            "institution": "TU Berlin",
+            "degree": "BSc",
+            "field": "CS",
+            "start_year": 2012,
+            "end_year": 2016,
+        }
+    ],
     "certifications": [{"name": "AWS SAA", "issuer": "AWS", "year": 2022}],
     "skills": ["Python", "PostgreSQL", "FastAPI"],
     "portfolio_url": "https://jane.dev",
@@ -87,8 +102,9 @@ def test_linkedin_must_be_linkedin(client, outbox):
     verified_user(client, outbox)
     bad = client.put("/api/candidate/profile", json={"linkedin_url": "https://evil.com/in/x"})
     assert bad.status_code == 422
-    spoof = client.put("/api/candidate/profile",
-                       json={"linkedin_url": "https://linkedin.com.evil.com/in/x"})
+    spoof = client.put(
+        "/api/candidate/profile", json={"linkedin_url": "https://linkedin.com.evil.com/in/x"}
+    )
     assert spoof.status_code == 422
 
 

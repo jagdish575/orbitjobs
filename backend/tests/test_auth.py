@@ -13,9 +13,16 @@ def test_csrf_endpoint_sets_cookie(client):
 
 
 def test_register_requires_csrf(client):
-    response = client.post("/api/auth/register", json={
-        "email": "a@b.io", "password": STRONG_PW, "full_name": "A", "role": "candidate",
-        "locale": "en"})
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "email": "a@b.io",
+            "password": STRONG_PW,
+            "full_name": "A",
+            "role": "candidate",
+            "locale": "en",
+        },
+    )
     assert response.status_code == 403
 
 
@@ -34,9 +41,16 @@ def test_register_rejects_weak_password(client):
 
 def test_register_rejects_admin_role(client):
     prime_csrf(client)
-    response = client.post("/api/auth/register", json={
-        "email": "x@y.io", "password": STRONG_PW, "full_name": "X", "role": "admin",
-        "locale": "en"})
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "email": "x@y.io",
+            "password": STRONG_PW,
+            "full_name": "X",
+            "role": "admin",
+            "locale": "en",
+        },
+    )
     assert response.status_code == 422
 
 
@@ -123,10 +137,14 @@ def test_expired_reset_token_rejected(client, outbox, db):
     verified_user(client, outbox)
     client.post("/api/auth/forgot-password", json={"email": "jane@example.com"})
     token = token_from(outbox.last(to="jane@example.com"))
-    db.execute(update(AuthToken).where(AuthToken.purpose == TokenPurpose.reset_password)
-               .values(expires_at=datetime.now(UTC) - timedelta(minutes=1)))
-    response = client.post("/api/auth/reset-password",
-                           json={"token": token, "password": "lilac-comet-harbour-77"})
+    db.execute(
+        update(AuthToken)
+        .where(AuthToken.purpose == TokenPurpose.reset_password)
+        .values(expires_at=datetime.now(UTC) - timedelta(minutes=1))
+    )
+    response = client.post(
+        "/api/auth/reset-password", json={"token": token, "password": "lilac-comet-harbour-77"}
+    )
     assert response.status_code == 400
 
 

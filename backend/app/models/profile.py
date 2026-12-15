@@ -21,11 +21,14 @@ class CandidateSkill(Base):
     __tablename__ = "candidate_skills"
 
     profile_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("candidate_profiles.id", ondelete="CASCADE"),
+        UUID(as_uuid=True),
+        ForeignKey("candidate_profiles.id", ondelete="CASCADE"),
         primary_key=True,
     )
     skill_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True,
+        UUID(as_uuid=True),
+        ForeignKey("skills.id", ondelete="CASCADE"),
+        primary_key=True,
         index=True,
     )
     skill: Mapped[Skill] = relationship(lazy="joined")
@@ -36,7 +39,9 @@ class CandidateProfile(TimestampMixin, Base):
 
     id: Mapped[uuid.UUID] = uuid_pk()
     user_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), unique=True,
+        UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        unique=True,
         nullable=False,
     )
     headline: Mapped[str | None] = mapped_column(String(200))
@@ -55,19 +60,24 @@ class CandidateProfile(TimestampMixin, Base):
     portfolio_url: Mapped[str | None] = mapped_column(String(500))
     linkedin_url: Mapped[str | None] = mapped_column(String(500))
     github_url: Mapped[str | None] = mapped_column(String(500))
-    preferred_titles: Mapped[list[str]] = mapped_column(ARRAY(String(160)), default=list,
-                                                        nullable=False)
-    preferred_industries: Mapped[list[str]] = mapped_column(ARRAY(String(120)), default=list,
-                                                            nullable=False)
-    preferred_countries: Mapped[list[str]] = mapped_column(ARRAY(String(2)), default=list,
-                                                           nullable=False)
+    preferred_titles: Mapped[list[str]] = mapped_column(
+        ARRAY(String(160)), default=list, nullable=False
+    )
+    preferred_industries: Mapped[list[str]] = mapped_column(
+        ARRAY(String(120)), default=list, nullable=False
+    )
+    preferred_countries: Mapped[list[str]] = mapped_column(
+        ARRAY(String(2)), default=list, nullable=False
+    )
     preferred_salary_min: Mapped[int | None] = mapped_column(Integer)
     preferred_salary_currency: Mapped[str | None] = mapped_column(String(3))
     preferred_salary_period: Mapped[str | None] = mapped_column(String(10))
-    employment_types: Mapped[list[str]] = mapped_column(ARRAY(String(20)), default=list,
-                                                        nullable=False)
-    workplace_types: Mapped[list[str]] = mapped_column(ARRAY(String(10)), default=list,
-                                                       nullable=False)
+    employment_types: Mapped[list[str]] = mapped_column(
+        ARRAY(String(20)), default=list, nullable=False
+    )
+    workplace_types: Mapped[list[str]] = mapped_column(
+        ARRAY(String(10)), default=list, nullable=False
+    )
     availability: Mapped[str | None] = mapped_column(String(40))
     resume_file_key: Mapped[str | None] = mapped_column(String(100))
 

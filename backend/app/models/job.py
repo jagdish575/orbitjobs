@@ -78,7 +78,9 @@ class JobSkill(Base):
         UUID(as_uuid=True), ForeignKey("jobs.id", ondelete="CASCADE"), primary_key=True
     )
     skill_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("skills.id", ondelete="CASCADE"), primary_key=True,
+        UUID(as_uuid=True),
+        ForeignKey("skills.id", ondelete="CASCADE"),
+        primary_key=True,
         index=True,
     )
     skill: Mapped[Skill] = relationship(lazy="joined")
@@ -88,18 +90,28 @@ class Job(TimestampMixin, Base):
     __tablename__ = "jobs"
     __table_args__ = (
         Index("ix_jobs_search_vector", "search_vector", postgresql_using="gin"),
-        Index("ix_jobs_title_trgm", "title", postgresql_using="gin",
-              postgresql_ops={"title": "gin_trgm_ops"}),
+        Index(
+            "ix_jobs_title_trgm",
+            "title",
+            postgresql_using="gin",
+            postgresql_ops={"title": "gin_trgm_ops"},
+        ),
         Index("ix_jobs_status_posted", "status", text("posted_at DESC")),
-        Index("ix_jobs_canonical_url", "canonical_url", unique=True,
-              postgresql_where=text("canonical_url IS NOT NULL")),
+        Index(
+            "ix_jobs_canonical_url",
+            "canonical_url",
+            unique=True,
+            postgresql_where=text("canonical_url IS NOT NULL"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = uuid_pk()
     slug: Mapped[str] = mapped_column(String(260), unique=True, nullable=False)
     title: Mapped[str] = mapped_column(String(250), nullable=False)
     company_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("companies.id", ondelete="RESTRICT"), nullable=False,
+        UUID(as_uuid=True),
+        ForeignKey("companies.id", ondelete="RESTRICT"),
+        nullable=False,
         index=True,
     )
     description: Mapped[str | None] = mapped_column(Text)
@@ -119,8 +131,9 @@ class Job(TimestampMixin, Base):
     salary_min: Mapped[int | None] = mapped_column(Integer)
     salary_max: Mapped[int | None] = mapped_column(Integer)
     salary_currency: Mapped[str | None] = mapped_column(String(3))
-    salary_period: Mapped[SalaryPeriod | None] = mapped_column(pg_enum(SalaryPeriod,
-                                                                       "salary_period"))
+    salary_period: Mapped[SalaryPeriod | None] = mapped_column(
+        pg_enum(SalaryPeriod, "salary_period")
+    )
     application_url: Mapped[str | None] = mapped_column(String(2000))
     source_url: Mapped[str | None] = mapped_column(String(2000), index=True)
     canonical_url: Mapped[str | None] = mapped_column(String(2000))

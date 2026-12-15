@@ -24,9 +24,21 @@ def test_upgrade_then_downgrade_roundtrip():
     command.upgrade(cfg, "head")
     tables = set(inspect(create_engine(SCRATCH_URL)).get_table_names())
     expected = {
-        "users", "user_roles", "user_sessions", "auth_tokens", "candidate_profiles", "skills",
-        "candidate_skills", "companies", "employer_profiles", "job_categories", "jobs",
-        "job_skills", "outbound_clicks", "newsletter_subscribers", "contact_messages",
+        "users",
+        "user_roles",
+        "user_sessions",
+        "auth_tokens",
+        "candidate_profiles",
+        "skills",
+        "candidate_skills",
+        "companies",
+        "employer_profiles",
+        "job_categories",
+        "jobs",
+        "job_skills",
+        "outbound_clicks",
+        "newsletter_subscribers",
+        "contact_messages",
         "audit_logs",
     }
     assert expected <= tables

@@ -21,8 +21,10 @@ from app.models import (
 
 SESSION_TTL = timedelta(days=14)
 ADMIN_SESSION_TTL = timedelta(hours=8)
-TOKEN_TTL = {TokenPurpose.verify_email: timedelta(hours=48),
-             TokenPurpose.reset_password: timedelta(minutes=60)}
+TOKEN_TTL = {
+    TokenPurpose.verify_email: timedelta(hours=48),
+    TokenPurpose.reset_password: timedelta(minutes=60),
+}
 # A real hash of a random string, so unknown emails cost the same time as known ones.
 _DUMMY_HASH = hash_password("dummy-password-for-timing-equalisation")
 
@@ -48,31 +50,47 @@ def find_user(db: Session, email: str) -> User | None:
     return db.scalar(select(User).where(User.email == email, User.deleted_at.is_(None)))
 
 
-def register(db: Session, *, email: str, password: str, full_name: str, role: str,
-             locale: str) -> Registration:
+def register(
+    db: Session, *, email: str, password: str, full_name: str, role: str, locale: str
+) -> Registration:
     existing = find_user(db, email)
     if existing:
         return Registration(user=existing, created=False, verify_token=None)
-    user = User(email=email, password_hash=hash_password(password), full_name=full_name,
-                preferred_locale=locale)
+    user = User(
+        email=email,
+        password_hash=hash_password(password),
+        full_name=full_name,
+        preferred_locale=locale,
+    )
     user.roles.append(UserRole(role=Role(role)))
     db.add(user)
     db.flush()
-    return Registration(user=user, created=True,
-                        verify_token=issue_token(db, user, TokenPurpose.verify_email))
+    return Registration(
+        user=user, created=True, verify_token=issue_token(db, user, TokenPurpose.verify_email)
+    )
 
 
 def issue_token(db: Session, user: User, purpose: TokenPurpose) -> str:
     raw, hashed = new_token()
-    db.add(AuthToken(user_id=user.id, purpose=purpose, token_hash=hashed,
-                     created_at=now(), expires_at=now() + TOKEN_TTL[purpose]))
+    db.add(
+        AuthToken(
+            user_id=user.id,
+            purpose=purpose,
+            token_hash=hashed,
+            created_at=now(),
+            expires_at=now() + TOKEN_TTL[purpose],
+        )
+    )
     db.flush()
     return raw
 
 
 def consume_token(db: Session, raw: str, purpose: TokenPurpose) -> User:
-    row = db.scalar(select(AuthToken).where(AuthToken.token_hash == hash_token(raw),
-                                            AuthToken.purpose == purpose).with_for_update())
+    row = db.scalar(
+        select(AuthToken)
+        .where(AuthToken.token_hash == hash_token(raw), AuthToken.purpose == purpose)
+        .with_for_update()
+    )
     if row is None or row.used_at is not None or row.expires_at <= now():
         raise AuthError("invalid_token")
     user = db.get(User, row.user_id)
@@ -80,9 +98,13 @@ def consume_token(db: Session, raw: str, purpose: TokenPurpose) -> User:
         raise AuthError("invalid_token")
     row.used_at = now()
     # One live token per purpose: using one invalidates its siblings.
-    db.execute(update(AuthToken).where(AuthToken.user_id == user.id,
-                                       AuthToken.purpose == purpose,
-                                       AuthToken.used_at.is_(None)).values(used_at=now()))
+    db.execute(
+        update(AuthToken)
+        .where(
+            AuthToken.user_id == user.id, AuthToken.purpose == purpose, AuthToken.used_at.is_(None)
+        )
+        .values(used_at=now())
+    )
     return user
 
 
@@ -118,13 +140,21 @@ def lock_account(db: Session, email: str, minutes: int = 15) -> None:
         user.locked_until = now() + timedelta(minutes=minutes)
 
 
-def create_session(db: Session, user: User, *, ip: str | None, user_agent: str | None,
-                   admin: bool = False) -> str:
+def create_session(
+    db: Session, user: User, *, ip: str | None, user_agent: str | None, admin: bool = False
+) -> str:
     raw, hashed = new_token()
     ttl = ADMIN_SESSION_TTL if admin else SESSION_TTL
-    db.add(UserSession(user_id=user.id, token_hash=hashed, ip=ip,
-                       user_agent=(user_agent or "")[:400], is_admin_session=admin,
-                       expires_at=now() + ttl))
+    db.add(
+        UserSession(
+            user_id=user.id,
+            token_hash=hashed,
+            ip=ip,
+            user_agent=(user_agent or "")[:400],
+            is_admin_session=admin,
+            expires_at=now() + ttl,
+        )
+    )
     db.flush()
     return raw
 
@@ -143,14 +173,19 @@ def resolve_session(db: Session, raw: str | None) -> User | None:
 
 def revoke_session(db: Session, raw: str | None) -> None:
     if raw:
-        db.execute(update(UserSession).where(UserSession.token_hash == hash_token(raw))
-                   .values(revoked_at=now()))
+        db.execute(
+            update(UserSession)
+            .where(UserSession.token_hash == hash_token(raw))
+            .values(revoked_at=now())
+        )
 
 
 def revoke_all_sessions(db: Session, user: User) -> None:
-    db.execute(update(UserSession).where(UserSession.user_id == user.id,
-                                         UserSession.revoked_at.is_(None))
-               .values(revoked_at=now()))
+    db.execute(
+        update(UserSession)
+        .where(UserSession.user_id == user.id, UserSession.revoked_at.is_(None))
+        .values(revoked_at=now())
+    )
 
 
 def reset_password(db: Session, raw: str, new_password: str) -> User:

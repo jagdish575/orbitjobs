@@ -57,18 +57,24 @@ def _currency(v: str | None) -> str | None:
 
 Blank = BeforeValidator(_blank_to_none)
 OptionalUrl = Annotated[str | None, Blank, AfterValidator(_http_url)]
-LinkedInUrl = Annotated[str | None, Blank, AfterValidator(_http_url),
-                        AfterValidator(_domain_url("linkedin.com"))]
-GitHubUrl = Annotated[str | None, Blank, AfterValidator(_http_url),
-                      AfterValidator(_domain_url("github.com"))]
+LinkedInUrl = Annotated[
+    str | None, Blank, AfterValidator(_http_url), AfterValidator(_domain_url("linkedin.com"))
+]
+GitHubUrl = Annotated[
+    str | None, Blank, AfterValidator(_http_url), AfterValidator(_domain_url("github.com"))
+]
 Country = Annotated[str | None, Blank, AfterValidator(_country)]
 CountryCode = Annotated[str, AfterValidator(_country)]
 Currency = Annotated[str | None, Blank, AfterValidator(_currency)]
 
 
 def short_text(max_length: int):
-    return Annotated[str | None, Blank, AfterValidator(lambda v: clean_line(v) if v else v),
-                     Field(default=None, max_length=max_length)]
+    return Annotated[
+        str | None,
+        Blank,
+        AfterValidator(lambda v: clean_line(v) if v else v),
+        Field(default=None, max_length=max_length),
+    ]
 
 
 def long_text(max_length: int):

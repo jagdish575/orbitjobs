@@ -24,8 +24,11 @@ def email_domain_matches(email: str, website: str | None) -> bool:
 
 def unique_company_slug(db: Session, name: str) -> str:
     base = slugify(name, max_length=200)
-    taken = set(db.scalars(select(Company.slug).where(
-        (Company.slug == base) | Company.slug.like(f"{base}-%"))))
+    taken = set(
+        db.scalars(
+            select(Company.slug).where((Company.slug == base) | Company.slug.like(f"{base}-%"))
+        )
+    )
     if base not in taken:
         return base
     n = 2
@@ -36,17 +39,30 @@ def unique_company_slug(db: Session, name: str) -> str:
 
 def upsert_employer_profile(db: Session, user: User, data: EmployerProfileIn) -> EmployerProfile:
     profile = db.get(EmployerProfile, user.id)
-    company_fields = {"name": data.company_name, "website": data.company_website,
-                      "industry": data.industry, "country": data.country, "city": data.city,
-                      "description": data.description}
+    company_fields = {
+        "name": data.company_name,
+        "website": data.company_website,
+        "industry": data.industry,
+        "country": data.country,
+        "city": data.city,
+        "description": data.description,
+    }
     if profile is None:
-        company = Company(slug=unique_company_slug(db, data.company_name), created_by=user.id,
-                          verification_status=VerificationStatus.pending, **company_fields)
+        company = Company(
+            slug=unique_company_slug(db, data.company_name),
+            created_by=user.id,
+            verification_status=VerificationStatus.pending,
+            **company_fields,
+        )
         db.add(company)
         db.flush()
-        profile = EmployerProfile(user_id=user.id, company_id=company.id,
-                                  recruiter_name=data.recruiter_name,
-                                  company_email=data.company_email, job_title=data.recruiter_title)
+        profile = EmployerProfile(
+            user_id=user.id,
+            company_id=company.id,
+            recruiter_name=data.recruiter_name,
+            company_email=data.company_email,
+            job_title=data.recruiter_title,
+        )
         db.add(profile)
     else:
         company = db.get(Company, profile.company_id)
@@ -60,16 +76,25 @@ def upsert_employer_profile(db: Session, user: User, data: EmployerProfileIn) ->
 
 
 def company_out(company: Company) -> CompanyOut:
-    return CompanyOut(name=company.name, slug=company.slug, website=company.website,
-                      industry=company.industry, country=company.country, city=company.city,
-                      description=company.description, logo_url=media_url(company.logo_key),
-                      verification_status=company.verification_status.value)
+    return CompanyOut(
+        name=company.name,
+        slug=company.slug,
+        website=company.website,
+        industry=company.industry,
+        country=company.country,
+        city=company.city,
+        description=company.description,
+        logo_url=media_url(company.logo_key),
+        verification_status=str(company.verification_status),
+    )
 
 
 def employer_out(db: Session, profile: EmployerProfile) -> EmployerProfileOut:
     company = db.get(Company, profile.company_id)
     return EmployerProfileOut(
-        recruiter_name=profile.recruiter_name, recruiter_title=profile.job_title,
+        recruiter_name=profile.recruiter_name,
+        recruiter_title=profile.job_title,
         company_email=profile.company_email,
         email_domain_matches=email_domain_matches(profile.company_email, company.website),
-        company=company_out(company))
+        company=company_out(company),
+    )
