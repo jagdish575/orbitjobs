@@ -17,6 +17,7 @@ function flatten(tree: Tree, prefix = ""): Record<string, string> {
   }, {});
 }
 
+const tags = (s: string) => [...s.matchAll(/<(\w+)>/g)].map((m) => m[1]).sort();
 const placeholders = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]))].sort();
 // Brand names, numbers and pure placeholders are legitimately identical across languages.
 const translatable = (s: string) => !/^[\s\d{}\p{P}\p{S}]*$/u.test(s.replace(/JobOrbit AI|\{\w+\}/g, ""));
@@ -37,6 +38,7 @@ describe("locale files", () => {
     const messages = flatten(load(locale));
     for (const [key, value] of Object.entries(en)) {
       expect(placeholders(messages[key] ?? ""), `${locale}:${key}`).toEqual(placeholders(value));
+      expect(tags(messages[key] ?? ""), `${locale}:${key} rich-text tags`).toEqual(tags(value));
     }
   });
 
