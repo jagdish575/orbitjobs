@@ -35,13 +35,265 @@ def create_admin(db: Session, *, email: str, full_name: str, password: str) -> U
     return user
 
 
+FIXTURE_COMPANIES = [
+    ("fixture-orbital-robotics", "Orbital Robotics (test data)", "Robotics", "DE", "Berlin"),
+    ("fixture-lumen-health", "Lumen Health (test data)", "Healthcare", "IN", "Pune"),
+    ("fixture-northwind-finance", "Northwind Finance (test data)", "Finance", "US", "Austin"),
+]
+# (slug, company index, title, category, workplace, employment, location, country, status,
+#  salary (min, max, currency, period) | None, skills, has_apply_url, days_ago)
+FIXTURE_JOBS = [
+    (
+        "fixture-python-developer",
+        0,
+        "Senior Python Developer",
+        "software-development",
+        "hybrid",
+        "full_time",
+        "Berlin, Germany",
+        "DE",
+        "active",
+        (70000, 90000, "EUR", "year"),
+        ["Python", "FastAPI", "PostgreSQL"],
+        True,
+        1,
+    ),
+    (
+        "fixture-ml-engineer",
+        0,
+        "Machine Learning Engineer",
+        "ai-machine-learning",
+        "remote",
+        "full_time",
+        "Remote, Europe",
+        "DE",
+        "active",
+        None,
+        ["Python", "PyTorch"],
+        True,
+        3,
+    ),
+    (
+        "fixture-staff-nurse",
+        1,
+        "Staff Nurse, ICU",
+        "healthcare",
+        "onsite",
+        "full_time",
+        "Pune, India",
+        "IN",
+        "active",
+        (600000, 900000, "INR", "year"),
+        ["Critical care"],
+        True,
+        2,
+    ),
+    (
+        "fixture-data-analyst",
+        1,
+        "Data Analyst",
+        "data-science",
+        "hybrid",
+        "contract",
+        "Pune, India",
+        "IN",
+        "verified",
+        None,
+        ["SQL", "Power BI"],
+        True,
+        6,
+    ),
+    (
+        "fixture-support-specialist",
+        2,
+        "Customer Support Specialist",
+        "customer-support",
+        "remote",
+        "part_time",
+        "Remote, US",
+        "US",
+        "active",
+        (22, 28, "USD", "hour"),
+        ["Zendesk"],
+        True,
+        0,
+    ),
+    (
+        "fixture-risk-analyst",
+        2,
+        "Credit Risk Analyst",
+        "finance",
+        "onsite",
+        "full_time",
+        "Austin, TX, United States",
+        "US",
+        "active",
+        (95000, 120000, "USD", "year"),
+        ["SQL", "Python"],
+        True,
+        12,
+    ),
+    (
+        "fixture-arabic-engineer",
+        0,
+        "مهندس برمجيات",
+        "software-development",
+        "remote",
+        "full_time",
+        "Remote",
+        "AE",
+        "active",
+        None,
+        ["Go"],
+        True,
+        4,
+    ),
+    (
+        "fixture-no-apply-link",
+        2,
+        "Operations Associate",
+        "operations",
+        "onsite",
+        "temporary",
+        "Austin, TX, United States",
+        "US",
+        "active",
+        None,
+        [],
+        False,
+        5,
+    ),
+    (
+        "fixture-expired-role",
+        1,
+        "Pharmacist",
+        "healthcare",
+        "onsite",
+        "full_time",
+        "Pune, India",
+        "IN",
+        "expired",
+        None,
+        [],
+        True,
+        40,
+    ),
+    (
+        "fixture-closed-role",
+        0,
+        "Embedded Engineer",
+        "engineering",
+        "onsite",
+        "full_time",
+        "Berlin, Germany",
+        "DE",
+        "closed",
+        None,
+        ["C++"],
+        True,
+        50,
+    ),
+]
+
+
+def e2e_fixtures(db: Session) -> int:
+    """Load clearly labelled test data for end-to-end tests. Refuses unless ENV=test."""
+    from datetime import timedelta
+
+    from sqlalchemy import select
+
+    from app.core.config import get_settings
+    from app.core.text import skill_key
+    from app.models import Company, Job, JobCategory, JobSkill, Skill, VerificationStatus
+
+    if get_settings().ENV != "test":
+        print("e2e-fixtures only runs with ENV=test.", file=sys.stderr)
+        raise SystemExit(2)
+    companies = []
+    for slug, name, industry, country, city in FIXTURE_COMPANIES:
+        company = db.scalar(select(Company).where(Company.slug == slug))
+        if company is None:
+            company = Company(
+                slug=slug,
+                name=name,
+                industry=industry,
+                country=country,
+                city=city,
+                website="https://example.com",
+                description="Fixture company used only by automated tests.",
+                verification_status=VerificationStatus.verified,
+            )
+            db.add(company)
+            db.flush()
+        companies.append(company)
+    created = 0
+    for (
+        slug,
+        ci,
+        title,
+        category,
+        workplace,
+        employment,
+        location,
+        country,
+        status,
+        salary,
+        skills,
+        has_apply,
+        days_ago,
+    ) in FIXTURE_JOBS:
+        if db.scalar(select(Job.id).where(Job.slug == slug)):
+            continue
+        when = now() - timedelta(days=days_ago)
+        job = Job(
+            slug=slug,
+            company_id=companies[ci].id,
+            title=title,
+            description=f"{title} at {companies[ci].name}.\n\nThis is fixture text for "
+            "automated tests. It is not a real vacancy.",
+            description_lang="ar" if slug == "fixture-arabic-engineer" else "en",
+            location_text=location,
+            country=country,
+            workplace_type=workplace,
+            employment_type=employment,
+            status=status,
+            application_url=f"https://example.com/apply/{slug}" if has_apply else None,
+            source_url=f"https://example.com/jobs/{slug}",
+            posted_at=when,
+            first_discovered_at=when,
+            last_verified_at=when,
+            category_id=db.scalar(select(JobCategory.id).where(JobCategory.slug == category)),
+        )
+        if salary:
+            job.salary_min, job.salary_max, job.salary_currency, job.salary_period = salary
+        for name in skills:
+            skill = db.scalar(select(Skill).where(Skill.slug == skill_key(name)))
+            if skill is None:
+                skill = Skill(name=name, slug=skill_key(name))
+                db.add(skill)
+                db.flush()
+            job.skills.append(JobSkill(skill_id=skill.id))
+        db.add(job)
+        created += 1
+    db.flush()
+    return created
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
     ca = sub.add_parser("create-admin", help="Create or promote a super administrator")
     ca.add_argument("--email", required=True)
     ca.add_argument("--name", default="Administrator")
+    sub.add_parser("e2e-fixtures", help="Load labelled test data (ENV=test only)")
     args = parser.parse_args(argv)
+
+    if args.command == "e2e-fixtures":
+        with SessionLocal() as db:
+            count = e2e_fixtures(db)
+            db.commit()
+        print(f"Loaded {count} fixture jobs.")
+        return 0
 
     if args.command == "create-admin":
         password = getpass.getpass("Password: ")
