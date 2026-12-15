@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — 來自全球雇主的已驗證職缺",
+    "description": "搜尋來自全球公司的已驗證、無重複的職缺，並直接在雇主自己的網站上應徵。"
+  },
+  "nav": {
+    "jobs": "職缺",
+    "remote": "遠端",
+    "companies": "公司",
+    "categories": "分類",
+    "resources": "職涯資源",
+    "signIn": "登入",
+    "signUp": "建立帳號",
+    "dashboard": "儀表板",
+    "profile": "個人檔案",
+    "settings": "設定",
+    "signOut": "登出",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單",
+    "skipToContent": "跳至主要內容",
+    "home": "JobOrbit AI 首頁"
+  },
+  "language": {
+    "label": "語言",
+    "change": "切換語言"
+  },
+  "footer": {
+    "tagline": "來自全球雇主的已驗證職缺。你一律在雇主自己的網站上應徵。",
+    "product": "產品",
+    "company": "公司",
+    "legal": "法律",
+    "about": "關於我們",
+    "contact": "聯絡我們",
+    "privacy": "隱私權政策",
+    "terms": "服務條款",
+    "cookies": "Cookie",
+    "forEmployers": "雇主專區",
+    "sources": "每則職缺都連結至原始來源。JobOrbit AI 不向求職者或雇主收取任何費用。",
+    "machineTranslated": "此語言為機器翻譯。歡迎協助我們改善。",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "載入中…",
+    "save": "儲存變更",
+    "saved": "已儲存變更",
+    "cancel": "取消",
+    "remove": "移除",
+    "add": "新增",
+    "edit": "編輯",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一頁",
+    "search": "搜尋",
+    "viewAll": "查看全部",
+    "optional": "選填",
+    "required": "必填",
+    "yes": "是",
+    "no": "否"
+  },
+  "errors": {
+    "generic": "發生錯誤，請稍後再試。",
+    "network": "無法連線至 JobOrbit AI。請檢查網路連線後重試。",
+    "notFoundTitle": "找不到頁面",
+    "notFoundBody": "你要找的頁面不存在或已移動。",
+    "goHome": "回到首頁",
+    "rateLimited": "嘗試次數過多，請等候幾分鐘後再試。",
+    "unauthenticated": "請登入以繼續。"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — verifierade jobb från arbetsgivare över hela världen",
+    "description": "Sök verifierade jobbannonser utan dubbletter från företag över hela världen och sök direkt på arbetsgivarens egen webbplats."
+  },
+  "nav": {
+    "jobs": "Jobb",
+    "remote": "Distans",
+    "companies": "Företag",
+    "categories": "Kategorier",
+    "resources": "Karriärtips",
+    "signIn": "Logga in",
+    "signUp": "Skapa konto",
+    "dashboard": "Översikt",
+    "profile": "Profil",
+    "settings": "Inställningar",
+    "signOut": "Logga ut",
+    "openMenu": "Öppna menyn",
+    "closeMenu": "Stäng menyn",
+    "skipToContent": "Hoppa till innehållet",
+    "home": "JobOrbit AI startsida"
+  },
+  "language": {
+    "label": "Språk",
+    "change": "Byt språk"
+  },
+  "footer": {
+    "tagline": "Verifierade tjänster från arbetsgivare över hela världen. Du söker alltid på arbetsgivarens egen webbplats.",
+    "product": "Produkt",
+    "company": "Företag",
+    "legal": "Juridiskt",
+    "about": "Om oss",
+    "contact": "Kontakt",
+    "privacy": "Integritetspolicy",
+    "terms": "Användarvillkor",
+    "cookies": "Cookies",
+    "forEmployers": "För arbetsgivare",
+    "sources": "Varje annons länkar till sin ursprungliga källa. JobOrbit AI tar inte betalt av kandidater eller arbetsgivare.",
+    "machineTranslated": "Det här språket är maskinöversatt. Hjälp oss att förbättra det.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Laddar…",
+    "save": "Spara ändringar",
+    "saved": "Ändringarna har sparats",
+    "cancel": "Avbryt",
+    "remove": "Ta bort",
+    "add": "Lägg till",
+    "edit": "Redigera",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "previous": "Föregående",
+    "search": "Sök",
+    "viewAll": "Visa alla",
+    "optional": "Valfritt",
+    "required": "Obligatoriskt",
+    "yes": "Ja",
+    "no": "Nej"
+  },
+  "errors": {
+    "generic": "Något gick fel. Försök igen om en stund.",
+    "network": "Det går inte att nå JobOrbit AI. Kontrollera anslutningen och försök igen.",
+    "notFoundTitle": "Sidan hittades inte",
+    "notFoundBody": "Sidan du letar efter finns inte eller har flyttats.",
+    "goHome": "Till startsidan",
+    "rateLimited": "För många försök. Vänta några minuter och försök igen.",
+    "unauthenticated": "Logga in för att fortsätta."
+  }
+}

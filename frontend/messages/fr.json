@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — offres vérifiées d'employeurs du monde entier",
+    "description": "Recherchez des offres d'emploi vérifiées et sans doublons d'entreprises du monde entier, et postulez directement sur le site de l'employeur."
+  },
+  "nav": {
+    "jobs": "Emplois",
+    "remote": "Télétravail",
+    "companies": "Entreprises",
+    "categories": "Catégories",
+    "resources": "Ressources carrière",
+    "signIn": "Se connecter",
+    "signUp": "Créer un compte",
+    "dashboard": "Tableau de bord",
+    "profile": "Profil",
+    "settings": "Paramètres",
+    "signOut": "Se déconnecter",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skipToContent": "Aller au contenu",
+    "home": "Accueil JobOrbit AI"
+  },
+  "language": {
+    "label": "Langue",
+    "change": "Changer de langue"
+  },
+  "footer": {
+    "tagline": "Des offres vérifiées d'employeurs du monde entier. Vous postulez toujours sur le site de l'employeur.",
+    "product": "Produit",
+    "company": "Entreprise",
+    "legal": "Mentions légales",
+    "about": "À propos",
+    "contact": "Contact",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "cookies": "Cookies",
+    "forEmployers": "Pour les employeurs",
+    "sources": "Chaque annonce renvoie à sa source d'origine. JobOrbit AI ne facture ni les candidats ni les employeurs.",
+    "machineTranslated": "Cette langue est traduite automatiquement. Aidez-nous à l'améliorer.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Chargement…",
+    "save": "Enregistrer",
+    "saved": "Modifications enregistrées",
+    "cancel": "Annuler",
+    "remove": "Supprimer",
+    "add": "Ajouter",
+    "edit": "Modifier",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "search": "Rechercher",
+    "viewAll": "Tout voir",
+    "optional": "Facultatif",
+    "required": "Obligatoire",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "errors": {
+    "generic": "Une erreur s'est produite. Réessayez dans un instant.",
+    "network": "Impossible de joindre JobOrbit AI. Vérifiez votre connexion et réessayez.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundBody": "La page que vous cherchez n'existe pas ou a été déplacée.",
+    "goHome": "Retour à l'accueil",
+    "rateLimited": "Trop de tentatives. Attendez quelques minutes et réessayez.",
+    "unauthenticated": "Connectez-vous pour continuer."
+  }
+}

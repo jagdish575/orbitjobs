@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — 世界中の雇用主による確認済みの求人",
+    "description": "世界中の企業による確認済みで重複のない求人を検索し、雇用主の公式サイトから直接応募できます。"
+  },
+  "nav": {
+    "jobs": "求人",
+    "remote": "リモート",
+    "companies": "企業",
+    "categories": "カテゴリー",
+    "resources": "キャリア情報",
+    "signIn": "ログイン",
+    "signUp": "アカウント作成",
+    "dashboard": "ダッシュボード",
+    "profile": "プロフィール",
+    "settings": "設定",
+    "signOut": "ログアウト",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "skipToContent": "本文へスキップ",
+    "home": "JobOrbit AI ホーム"
+  },
+  "language": {
+    "label": "言語",
+    "change": "言語を変更"
+  },
+  "footer": {
+    "tagline": "世界中の雇用主による確認済みの求人。応募は常に雇用主の公式サイトで行います。",
+    "product": "サービス",
+    "company": "会社情報",
+    "legal": "規約",
+    "about": "JobOrbit AI について",
+    "contact": "お問い合わせ",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "cookies": "Cookie",
+    "forEmployers": "採用担当者の方へ",
+    "sources": "すべての求人は元の掲載元にリンクしています。JobOrbit AI は求職者にも雇用主にも料金を請求しません。",
+    "machineTranslated": "この言語は機械翻訳です。改善にご協力ください。",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "読み込み中…",
+    "save": "変更を保存",
+    "saved": "変更を保存しました",
+    "cancel": "キャンセル",
+    "remove": "削除",
+    "add": "追加",
+    "edit": "編集",
+    "back": "戻る",
+    "next": "次へ",
+    "previous": "前へ",
+    "search": "検索",
+    "viewAll": "すべて表示",
+    "optional": "任意",
+    "required": "必須",
+    "yes": "はい",
+    "no": "いいえ"
+  },
+  "errors": {
+    "generic": "問題が発生しました。しばらくしてからもう一度お試しください。",
+    "network": "JobOrbit AI に接続できません。接続を確認してもう一度お試しください。",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundBody": "お探しのページは存在しないか、移動しました。",
+    "goHome": "ホームへ戻る",
+    "rateLimited": "試行回数が多すぎます。数分待ってからもう一度お試しください。",
+    "unauthenticated": "続行するにはログインしてください。"
+  }
+}

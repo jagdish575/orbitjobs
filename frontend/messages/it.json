@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — offerte verificate di datori di lavoro in tutto il mondo",
+    "description": "Cerca offerte di lavoro verificate e senza duplicati di aziende di tutto il mondo e candidati direttamente sul sito del datore di lavoro."
+  },
+  "nav": {
+    "jobs": "Offerte",
+    "remote": "Da remoto",
+    "companies": "Aziende",
+    "categories": "Categorie",
+    "resources": "Risorse per la carriera",
+    "signIn": "Accedi",
+    "signUp": "Crea account",
+    "dashboard": "Bacheca",
+    "profile": "Profilo",
+    "settings": "Impostazioni",
+    "signOut": "Esci",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "skipToContent": "Vai al contenuto",
+    "home": "Home di JobOrbit AI"
+  },
+  "language": {
+    "label": "Lingua",
+    "change": "Cambia lingua"
+  },
+  "footer": {
+    "tagline": "Offerte verificate di datori di lavoro in tutto il mondo. Ti candidi sempre sul sito del datore di lavoro.",
+    "product": "Prodotto",
+    "company": "Azienda",
+    "legal": "Note legali",
+    "about": "Chi siamo",
+    "contact": "Contatti",
+    "privacy": "Informativa sulla privacy",
+    "terms": "Termini di servizio",
+    "cookies": "Cookie",
+    "forEmployers": "Per i datori di lavoro",
+    "sources": "Ogni annuncio rimanda alla fonte originale. JobOrbit AI non addebita nulla a candidati o datori di lavoro.",
+    "machineTranslated": "Questa lingua è tradotta automaticamente. Aiutaci a migliorarla.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Caricamento…",
+    "save": "Salva modifiche",
+    "saved": "Modifiche salvate",
+    "cancel": "Annulla",
+    "remove": "Rimuovi",
+    "add": "Aggiungi",
+    "edit": "Modifica",
+    "back": "Indietro",
+    "next": "Avanti",
+    "previous": "Precedente",
+    "search": "Cerca",
+    "viewAll": "Vedi tutto",
+    "optional": "Facoltativo",
+    "required": "Obbligatorio",
+    "yes": "Sì",
+    "no": "No"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Riprova tra poco.",
+    "network": "Impossibile raggiungere JobOrbit AI. Controlla la connessione e riprova.",
+    "notFoundTitle": "Pagina non trovata",
+    "notFoundBody": "La pagina che cerchi non esiste o è stata spostata.",
+    "goHome": "Vai alla home",
+    "rateLimited": "Troppi tentativi. Attendi qualche minuto e riprova.",
+    "unauthenticated": "Accedi per continuare."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — geprüfte Stellen von Arbeitgebern weltweit",
+    "description": "Durchsuchen Sie geprüfte, duplikatfreie Stellenangebote von Unternehmen weltweit und bewerben Sie sich direkt auf der Website des Arbeitgebers."
+  },
+  "nav": {
+    "jobs": "Jobs",
+    "remote": "Remote",
+    "companies": "Unternehmen",
+    "categories": "Kategorien",
+    "resources": "Karriere-Ratgeber",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "dashboard": "Übersicht",
+    "profile": "Profil",
+    "settings": "Einstellungen",
+    "signOut": "Abmelden",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "skipToContent": "Zum Inhalt springen",
+    "home": "JobOrbit AI Startseite"
+  },
+  "language": {
+    "label": "Sprache",
+    "change": "Sprache ändern"
+  },
+  "footer": {
+    "tagline": "Geprüfte Stellen von Arbeitgebern weltweit. Sie bewerben sich immer auf der Website des Arbeitgebers.",
+    "product": "Produkt",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "cookies": "Cookies",
+    "forEmployers": "Für Arbeitgeber",
+    "sources": "Jede Anzeige verlinkt auf ihre Originalquelle. JobOrbit AI berechnet Bewerbern und Arbeitgebern nichts.",
+    "machineTranslated": "Diese Sprache ist maschinell übersetzt. Helfen Sie uns, sie zu verbessern.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Wird geladen…",
+    "save": "Änderungen speichern",
+    "saved": "Änderungen gespeichert",
+    "cancel": "Abbrechen",
+    "remove": "Entfernen",
+    "add": "Hinzufügen",
+    "edit": "Bearbeiten",
+    "back": "Zurück",
+    "next": "Weiter",
+    "previous": "Zurück",
+    "search": "Suchen",
+    "viewAll": "Alle anzeigen",
+    "optional": "Optional",
+    "required": "Pflichtfeld",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal.",
+    "network": "JobOrbit AI ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "notFoundTitle": "Seite nicht gefunden",
+    "notFoundBody": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "goHome": "Zur Startseite",
+    "rateLimited": "Zu viele Versuche. Warten Sie einige Minuten und versuchen Sie es erneut.",
+    "unauthenticated": "Melden Sie sich an, um fortzufahren."
+  }
+}

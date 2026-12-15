@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b1530;
+  --color-ink: #0e1a3a;
+  --color-electric: #2563ff;
+  --color-electric-deep: #1d4fd8;
+  --color-violet: #7c5cff;
+  --color-mist: #f3f5fa;
+  --color-line: #e3e7f0;
+  --color-muted: #4a5672;
+  --color-subtle: #6b7591;
+  --color-success: #0f7b4f;
+  --color-warning: #9a5b00;
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 1rem;
+  --shadow-lift: 0 1px 2px rgb(14 26 58 / 0.06), 0 8px 24px -12px rgb(14 26 58 / 0.18);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-electric) 22%, white);
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero orbit: one slow, continuous motion; stops for reduced-motion users. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit-ring {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: orbit-spin var(--orbit-duration, 120s) linear infinite;
+}
+.orbit-ring[data-reverse] {
+  animation-direction: reverse;
+}
+.orbit-counter {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: orbit-spin var(--orbit-duration, 120s) linear infinite reverse;
+}
+.orbit-ring[data-reverse] .orbit-counter {
+  animation-direction: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-counter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

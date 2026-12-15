@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — việc làm đã xác minh từ nhà tuyển dụng toàn cầu",
+    "description": "Tìm kiếm tin tuyển dụng đã xác minh, không trùng lặp từ các công ty trên khắp thế giới và ứng tuyển trực tiếp trên trang của nhà tuyển dụng."
+  },
+  "nav": {
+    "jobs": "Việc làm",
+    "remote": "Từ xa",
+    "companies": "Công ty",
+    "categories": "Danh mục",
+    "resources": "Tài nguyên nghề nghiệp",
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "dashboard": "Bảng điều khiển",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "signOut": "Đăng xuất",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "skipToContent": "Chuyển đến nội dung",
+    "home": "Trang chủ JobOrbit AI"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "change": "Đổi ngôn ngữ"
+  },
+  "footer": {
+    "tagline": "Tin tuyển dụng đã xác minh từ nhà tuyển dụng toàn cầu. Bạn luôn ứng tuyển trên trang của chính nhà tuyển dụng.",
+    "product": "Sản phẩm",
+    "company": "Công ty",
+    "legal": "Pháp lý",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản dịch vụ",
+    "cookies": "Cookie",
+    "forEmployers": "Dành cho nhà tuyển dụng",
+    "sources": "Mỗi tin đều liên kết đến nguồn gốc. JobOrbit AI không thu phí ứng viên hay nhà tuyển dụng.",
+    "machineTranslated": "Ngôn ngữ này được dịch máy. Hãy giúp chúng tôi cải thiện.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Đang tải…",
+    "save": "Lưu thay đổi",
+    "saved": "Đã lưu thay đổi",
+    "cancel": "Hủy",
+    "remove": "Xóa",
+    "add": "Thêm",
+    "edit": "Sửa",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "previous": "Trước",
+    "search": "Tìm kiếm",
+    "viewAll": "Xem tất cả",
+    "optional": "Không bắt buộc",
+    "required": "Bắt buộc",
+    "yes": "Có",
+    "no": "Không"
+  },
+  "errors": {
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại sau giây lát.",
+    "network": "Không thể kết nối JobOrbit AI. Hãy kiểm tra kết nối và thử lại.",
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundBody": "Trang bạn tìm không tồn tại hoặc đã được chuyển.",
+    "goHome": "Về trang chủ",
+    "rateLimited": "Quá nhiều lần thử. Hãy đợi vài phút rồi thử lại.",
+    "unauthenticated": "Đăng nhập để tiếp tục."
+  }
+}

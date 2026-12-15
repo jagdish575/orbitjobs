@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — lowongan terverifikasi dari pemberi kerja di seluruh dunia",
+    "description": "Cari lowongan kerja terverifikasi tanpa duplikat dari perusahaan di seluruh dunia, lalu lamar langsung di situs pemberi kerja."
+  },
+  "nav": {
+    "jobs": "Lowongan",
+    "remote": "Jarak jauh",
+    "companies": "Perusahaan",
+    "categories": "Kategori",
+    "resources": "Sumber karier",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "dashboard": "Dasbor",
+    "profile": "Profil",
+    "settings": "Pengaturan",
+    "signOut": "Keluar",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "skipToContent": "Langsung ke konten",
+    "home": "Beranda JobOrbit AI"
+  },
+  "language": {
+    "label": "Bahasa",
+    "change": "Ganti bahasa"
+  },
+  "footer": {
+    "tagline": "Lowongan terverifikasi dari pemberi kerja di seluruh dunia. Anda selalu melamar di situs pemberi kerja sendiri.",
+    "product": "Produk",
+    "company": "Perusahaan",
+    "legal": "Hukum",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan layanan",
+    "cookies": "Cookie",
+    "forEmployers": "Untuk pemberi kerja",
+    "sources": "Setiap lowongan tertaut ke sumber aslinya. JobOrbit AI tidak memungut biaya dari kandidat maupun pemberi kerja.",
+    "machineTranslated": "Bahasa ini diterjemahkan oleh mesin. Bantu kami memperbaikinya.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Memuat…",
+    "save": "Simpan perubahan",
+    "saved": "Perubahan disimpan",
+    "cancel": "Batal",
+    "remove": "Hapus",
+    "add": "Tambah",
+    "edit": "Ubah",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "previous": "Sebelumnya",
+    "search": "Cari",
+    "viewAll": "Lihat semua",
+    "optional": "Opsional",
+    "required": "Wajib",
+    "yes": "Ya",
+    "no": "Tidak"
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Coba lagi sebentar lagi.",
+    "network": "Tidak dapat terhubung ke JobOrbit AI. Periksa koneksi Anda dan coba lagi.",
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundBody": "Halaman yang Anda cari tidak ada atau telah dipindahkan.",
+    "goHome": "Ke beranda",
+    "rateLimited": "Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.",
+    "unauthenticated": "Masuk untuk melanjutkan."
+  }
+}

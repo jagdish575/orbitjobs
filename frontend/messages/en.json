@@ -1,0 +1,70 @@
+{
+  "_meta": { "status": "source" },
+  "meta": {
+    "title": "JobOrbit AI — verified jobs from employers worldwide",
+    "description": "Search verified, de-duplicated job openings from companies around the world, and apply directly on the employer's own site."
+  },
+  "nav": {
+    "jobs": "Jobs",
+    "remote": "Remote",
+    "companies": "Companies",
+    "categories": "Categories",
+    "resources": "Career resources",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "dashboard": "Dashboard",
+    "profile": "Profile",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "home": "JobOrbit AI home"
+  },
+  "language": {
+    "label": "Language",
+    "change": "Change language"
+  },
+  "footer": {
+    "tagline": "Verified openings from employers worldwide. You always apply on the employer's own site.",
+    "product": "Product",
+    "company": "Company",
+    "legal": "Legal",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookies",
+    "forEmployers": "For employers",
+    "sources": "Every listing links to its original source. JobOrbit AI does not charge candidates or employers.",
+    "machineTranslated": "This language is machine-translated. Help us improve it.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Loading…",
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "cancel": "Cancel",
+    "remove": "Remove",
+    "add": "Add",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "viewAll": "View all",
+    "optional": "Optional",
+    "required": "Required",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "errors": {
+    "generic": "Something went wrong. Try again in a moment.",
+    "network": "Can't reach JobOrbit AI. Check your connection and try again.",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you're looking for doesn't exist or has moved.",
+    "goHome": "Go to the homepage",
+    "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+    "unauthenticated": "Sign in to continue."
+  }
+}

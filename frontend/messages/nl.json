@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — geverifieerde vacatures van werkgevers wereldwijd",
+    "description": "Zoek geverifieerde vacatures zonder dubbele vermeldingen van bedrijven wereldwijd en solliciteer direct op de site van de werkgever."
+  },
+  "nav": {
+    "jobs": "Vacatures",
+    "remote": "Op afstand",
+    "companies": "Bedrijven",
+    "categories": "Categorieën",
+    "resources": "Loopbaanadvies",
+    "signIn": "Inloggen",
+    "signUp": "Account aanmaken",
+    "dashboard": "Dashboard",
+    "profile": "Profiel",
+    "settings": "Instellingen",
+    "signOut": "Uitloggen",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "skipToContent": "Naar de inhoud",
+    "home": "JobOrbit AI startpagina"
+  },
+  "language": {
+    "label": "Taal",
+    "change": "Taal wijzigen"
+  },
+  "footer": {
+    "tagline": "Geverifieerde vacatures van werkgevers wereldwijd. Je solliciteert altijd op de eigen site van de werkgever.",
+    "product": "Product",
+    "company": "Bedrijf",
+    "legal": "Juridisch",
+    "about": "Over ons",
+    "contact": "Contact",
+    "privacy": "Privacybeleid",
+    "terms": "Gebruiksvoorwaarden",
+    "cookies": "Cookies",
+    "forEmployers": "Voor werkgevers",
+    "sources": "Elke vacature linkt naar de oorspronkelijke bron. JobOrbit AI rekent niets aan kandidaten of werkgevers.",
+    "machineTranslated": "Deze taal is machinaal vertaald. Help ons hem te verbeteren.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Laden…",
+    "save": "Wijzigingen opslaan",
+    "saved": "Wijzigingen opgeslagen",
+    "cancel": "Annuleren",
+    "remove": "Verwijderen",
+    "add": "Toevoegen",
+    "edit": "Bewerken",
+    "back": "Terug",
+    "next": "Volgende",
+    "previous": "Vorige",
+    "search": "Zoeken",
+    "viewAll": "Alles bekijken",
+    "optional": "Optioneel",
+    "required": "Verplicht",
+    "yes": "Ja",
+    "no": "Nee"
+  },
+  "errors": {
+    "generic": "Er ging iets mis. Probeer het zo opnieuw.",
+    "network": "JobOrbit AI is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+    "notFoundTitle": "Pagina niet gevonden",
+    "notFoundBody": "De pagina die je zoekt bestaat niet of is verplaatst.",
+    "goHome": "Naar de startpagina",
+    "rateLimited": "Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.",
+    "unauthenticated": "Log in om verder te gaan."
+  }
+}

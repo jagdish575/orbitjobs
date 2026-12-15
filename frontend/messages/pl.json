@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — zweryfikowane oferty pracodawców z całego świata",
+    "description": "Przeglądaj zweryfikowane oferty pracy bez duplikatów od firm z całego świata i aplikuj bezpośrednio na stronie pracodawcy."
+  },
+  "nav": {
+    "jobs": "Oferty pracy",
+    "remote": "Zdalnie",
+    "companies": "Firmy",
+    "categories": "Kategorie",
+    "resources": "Poradniki kariery",
+    "signIn": "Zaloguj się",
+    "signUp": "Załóż konto",
+    "dashboard": "Pulpit",
+    "profile": "Profil",
+    "settings": "Ustawienia",
+    "signOut": "Wyloguj się",
+    "openMenu": "Otwórz menu",
+    "closeMenu": "Zamknij menu",
+    "skipToContent": "Przejdź do treści",
+    "home": "Strona główna JobOrbit AI"
+  },
+  "language": {
+    "label": "Język",
+    "change": "Zmień język"
+  },
+  "footer": {
+    "tagline": "Zweryfikowane oferty pracodawców z całego świata. Zawsze aplikujesz na stronie samego pracodawcy.",
+    "product": "Produkt",
+    "company": "Firma",
+    "legal": "Informacje prawne",
+    "about": "O nas",
+    "contact": "Kontakt",
+    "privacy": "Polityka prywatności",
+    "terms": "Warunki korzystania",
+    "cookies": "Pliki cookie",
+    "forEmployers": "Dla pracodawców",
+    "sources": "Każda oferta prowadzi do oryginalnego źródła. JobOrbit AI nie pobiera opłat od kandydatów ani pracodawców.",
+    "machineTranslated": "Ten język jest tłumaczony maszynowo. Pomóż nam go ulepszyć.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Ładowanie…",
+    "save": "Zapisz zmiany",
+    "saved": "Zmiany zapisane",
+    "cancel": "Anuluj",
+    "remove": "Usuń",
+    "add": "Dodaj",
+    "edit": "Edytuj",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "previous": "Poprzednia",
+    "search": "Szukaj",
+    "viewAll": "Zobacz wszystkie",
+    "optional": "Opcjonalne",
+    "required": "Wymagane",
+    "yes": "Tak",
+    "no": "Nie"
+  },
+  "errors": {
+    "generic": "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
+    "network": "Nie można połączyć się z JobOrbit AI. Sprawdź połączenie i spróbuj ponownie.",
+    "notFoundTitle": "Nie znaleziono strony",
+    "notFoundBody": "Strona, której szukasz, nie istnieje lub została przeniesiona.",
+    "goHome": "Przejdź do strony głównej",
+    "rateLimited": "Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.",
+    "unauthenticated": "Zaloguj się, aby kontynuować."
+  }
+}

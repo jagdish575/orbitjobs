@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — 来自全球雇主的已验证职位",
+    "description": "搜索来自全球公司的已验证、无重复的职位空缺，并直接在雇主自己的网站上申请。"
+  },
+  "nav": {
+    "jobs": "职位",
+    "remote": "远程",
+    "companies": "公司",
+    "categories": "分类",
+    "resources": "职业资源",
+    "signIn": "登录",
+    "signUp": "创建账户",
+    "dashboard": "控制台",
+    "profile": "个人资料",
+    "settings": "设置",
+    "signOut": "退出登录",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单",
+    "skipToContent": "跳到主要内容",
+    "home": "JobOrbit AI 首页"
+  },
+  "language": {
+    "label": "语言",
+    "change": "切换语言"
+  },
+  "footer": {
+    "tagline": "来自全球雇主的已验证职位。你始终在雇主自己的网站上申请。",
+    "product": "产品",
+    "company": "公司",
+    "legal": "法律",
+    "about": "关于我们",
+    "contact": "联系我们",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "cookies": "Cookie",
+    "forEmployers": "雇主专区",
+    "sources": "每条职位都链接到原始来源。JobOrbit AI 不向求职者或雇主收取任何费用。",
+    "machineTranslated": "此语言为机器翻译。欢迎帮助我们改进。",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "加载中…",
+    "save": "保存更改",
+    "saved": "已保存更改",
+    "cancel": "取消",
+    "remove": "移除",
+    "add": "添加",
+    "edit": "编辑",
+    "back": "返回",
+    "next": "下一步",
+    "previous": "上一页",
+    "search": "搜索",
+    "viewAll": "查看全部",
+    "optional": "可选",
+    "required": "必填",
+    "yes": "是",
+    "no": "否"
+  },
+  "errors": {
+    "generic": "出了点问题，请稍后再试。",
+    "network": "无法连接到 JobOrbit AI。请检查网络连接后重试。",
+    "notFoundTitle": "页面不存在",
+    "notFoundBody": "你要找的页面不存在或已被移动。",
+    "goHome": "返回首页",
+    "rateLimited": "尝试次数过多，请等待几分钟后再试。",
+    "unauthenticated": "请登录后继续。"
+  }
+}

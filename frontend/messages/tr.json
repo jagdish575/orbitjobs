@@ -1,0 +1,72 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "meta": {
+    "title": "JobOrbit AI — dünyanın dört bir yanındaki işverenlerden doğrulanmış ilanlar",
+    "description": "Dünyanın dört bir yanındaki şirketlerin doğrulanmış, tekrarsız iş ilanlarında arama yapın ve doğrudan işverenin kendi sitesinden başvurun."
+  },
+  "nav": {
+    "jobs": "İş ilanları",
+    "remote": "Uzaktan",
+    "companies": "Şirketler",
+    "categories": "Kategoriler",
+    "resources": "Kariyer kaynakları",
+    "signIn": "Giriş yap",
+    "signUp": "Hesap oluştur",
+    "dashboard": "Panel",
+    "profile": "Profil",
+    "settings": "Ayarlar",
+    "signOut": "Çıkış yap",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "skipToContent": "İçeriğe geç",
+    "home": "JobOrbit AI ana sayfa"
+  },
+  "language": {
+    "label": "Dil",
+    "change": "Dili değiştir"
+  },
+  "footer": {
+    "tagline": "Dünyanın dört bir yanındaki işverenlerden doğrulanmış ilanlar. Başvurunuzu her zaman işverenin kendi sitesinden yaparsınız.",
+    "product": "Ürün",
+    "company": "Şirket",
+    "legal": "Yasal",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "privacy": "Gizlilik politikası",
+    "terms": "Hizmet koşulları",
+    "cookies": "Çerezler",
+    "forEmployers": "İşverenler için",
+    "sources": "Her ilan orijinal kaynağına bağlanır. JobOrbit AI adaylardan veya işverenlerden ücret almaz.",
+    "machineTranslated": "Bu dil makine çevirisidir. Geliştirmemize yardım edin.",
+    "rights": "© {year} JobOrbit AI"
+  },
+  "common": {
+    "loading": "Yükleniyor…",
+    "save": "Değişiklikleri kaydet",
+    "saved": "Değişiklikler kaydedildi",
+    "cancel": "İptal",
+    "remove": "Kaldır",
+    "add": "Ekle",
+    "edit": "Düzenle",
+    "back": "Geri",
+    "next": "İleri",
+    "previous": "Önceki",
+    "search": "Ara",
+    "viewAll": "Tümünü gör",
+    "optional": "İsteğe bağlı",
+    "required": "Zorunlu",
+    "yes": "Evet",
+    "no": "Hayır"
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti. Birazdan tekrar deneyin.",
+    "network": "JobOrbit AI'a ulaşılamıyor. Bağlantınızı kontrol edip tekrar deneyin.",
+    "notFoundTitle": "Sayfa bulunamadı",
+    "notFoundBody": "Aradığınız sayfa yok ya da taşınmış.",
+    "goHome": "Ana sayfaya git",
+    "rateLimited": "Çok fazla deneme. Birkaç dakika bekleyip tekrar deneyin.",
+    "unauthenticated": "Devam etmek için giriş yapın."
+  }
+}
