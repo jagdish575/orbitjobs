@@ -79,3 +79,29 @@ class MeOut(BaseModel):
     email_verified: bool
     preferred_locale: str
     onboarding_complete: bool
+
+
+class AddRoleIn(BaseModel):
+    role: SelfServiceRole
+
+
+class MePatchIn(BaseModel):
+    full_name: str | None = Field(default=None, min_length=1, max_length=160)
+    preferred_locale: str | None = None
+
+    @field_validator("full_name")
+    @classmethod
+    def _name(cls, v: str | None) -> str | None:
+        if v is None:
+            return v
+        v = " ".join(v.split())
+        if not v:
+            raise ValueError("Name is required.")
+        return v
+
+    @field_validator("preferred_locale")
+    @classmethod
+    def _locale(cls, v: str | None) -> str | None:
+        if v is not None and v not in SUPPORTED_LOCALES:
+            raise ValueError("Unsupported locale.")
+        return v

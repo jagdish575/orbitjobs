@@ -1,12 +1,12 @@
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
-from app.api.deps import SESSION_COOKIE, client_ip, current_user
+from app.api.deps import SESSION_COOKIE, client_ip, current_user, require_verified
 from app.core.db import get_db
 from app.core.email import EmailSender, get_email_sender
 from app.core.security import verify_password
-from app.models import User
-from app.schemas.auth import MeOut, PasswordConfirmIn
+from app.models import Role, User, UserRole
+from app.schemas.auth import AddRoleIn, MeOut, MePatchIn, PasswordConfirmIn
 from app.services import auth as svc
 from app.services.audit import audit
 
@@ -41,3 +41,25 @@ def delete_me(body: PasswordConfirmIn, request: Request, background: BackgroundT
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, path="/")
     return response
+
+
+@router.patch("", response_model=MeOut)
+def patch_me(body: MePatchIn, user: User = Depends(current_user),
+             db: Session = Depends(get_db)) -> MeOut:
+    if body.full_name is not None:
+        user.full_name = body.full_name
+    if body.preferred_locale is not None:
+        user.preferred_locale = body.preferred_locale
+    db.commit()
+    return me_out(db, user)
+
+
+@router.post("/roles", response_model=MeOut)
+def add_role(body: AddRoleIn, request: Request, user: User = Depends(require_verified),
+             db: Session = Depends(get_db)) -> MeOut:
+    if body.role not in user.role_names:
+        user.roles.append(UserRole(role=Role(body.role)))
+        audit(db, "user.add_role", actor_id=user.id, target_type="user",
+              target_id=str(user.id), ip=client_ip(request), role=body.role)
+        db.commit()
+    return me_out(db, user)
