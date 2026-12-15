@@ -30,7 +30,7 @@ export function LanguageSwitcher({ signedIn }: { signedIn: boolean }) {
         value={locale}
         disabled={pending}
         onChange={(e) => change(e.target.value as Locale)}
-        className="h-9 max-w-[9.5rem] cursor-pointer appearance-none rounded-[var(--radius-control)] bg-transparent ps-8 pe-3 text-sm text-muted ring-1 ring-inset ring-line hover:text-ink focus:outline-none focus:ring-2 focus:ring-electric"
+        className="h-9 w-[6.75rem] cursor-pointer sm:w-auto sm:max-w-[9.5rem] appearance-none rounded-[var(--radius-control)] bg-transparent ps-8 pe-3 text-sm text-muted ring-1 ring-inset ring-line hover:text-ink focus:outline-none focus:ring-2 focus:ring-electric"
       >
         {locales.map((code) => (
           <option key={code} value={code} lang={code}>{localeNames[code]}</option>

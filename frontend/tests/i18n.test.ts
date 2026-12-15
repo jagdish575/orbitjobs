@@ -17,7 +17,7 @@ function flatten(tree: Tree, prefix = ""): Record<string, string> {
   }, {});
 }
 
-const placeholders = (s: string) => [...s.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();
+const placeholders = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]))].sort();
 // Brand names, numbers and pure placeholders are legitimately identical across languages.
 const translatable = (s: string) => !/^[\s\d{}\p{P}\p{S}]*$/u.test(s.replace(/JobOrbit AI|\{\w+\}/g, ""));
 

@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "source" },
+  "_meta": {
+    "status": "source"
+  },
   "meta": {
     "title": "JobOrbit AI — verified jobs from employers worldwide",
     "description": "Search verified, de-duplicated job openings from companies around the world, and apply directly on the employer's own site."
@@ -66,5 +68,95 @@
     "goHome": "Go to the homepage",
     "rateLimited": "Too many attempts. Wait a few minutes and try again.",
     "unauthenticated": "Sign in to continue."
+  },
+  "home": {
+    "heroTitle": "Real jobs, straight from the employer.",
+    "heroBody": "JobOrbit AI gathers openings from company career pages and public job feeds, removes duplicates and checks they're still open. When you apply, you go to the employer's own page.",
+    "searchWhat": "Role, skill or company",
+    "searchWhere": "City, country or “remote”",
+    "searchButton": "Search jobs",
+    "orbitCenter": "{count, plural, =0 {First verified jobs arriving soon} one {# open role} other {# open roles}}",
+    "orbitLabel": "Job categories orbiting JobOrbit AI",
+    "categoriesTitle": "Browse by category",
+    "categoryCount": "{count, plural, =0 {No open roles yet} one {# open role} other {# open roles}}",
+    "latestTitle": "Latest verified jobs",
+    "latestEmpty": "No jobs have been published yet",
+    "latestEmptyBody": "Our discovery engine adds verified openings every day. Create a profile and we'll be ready when matching jobs arrive.",
+    "remoteTitle": "Remote opportunities",
+    "remoteEmpty": "No remote jobs yet",
+    "companiesTitle": "Companies hiring now",
+    "companiesEmpty": "No companies listed yet",
+    "companyJobs": "{count, plural, =0 {No open roles} one {# open role} other {# open roles}}",
+    "statsTitle": "JobOrbit AI today",
+    "statsActive": "Open roles",
+    "statsCompanies": "Hiring companies",
+    "statsCountries": "Countries",
+    "statsWeek": "Added in the last 7 days",
+    "howTitle": "How a job reaches you",
+    "how1Title": "Collected from permitted sources",
+    "how1Body": "Company career pages and public job feeds whose terms allow it. Never behind logins or paywalls.",
+    "how2Title": "Duplicates removed",
+    "how2Body": "The same vacancy posted in several places becomes one listing, with every source kept on record.",
+    "how3Title": "Checked that it's still open",
+    "how3Body": "We revisit the original posting and mark jobs expired or closed when the employer takes them down.",
+    "how4Title": "You apply on the employer's site",
+    "how4Body": "Apply takes you to the original application page. We never stand between you and the employer.",
+    "aiTitle": "Matching that explains itself",
+    "aiBody": "Resume parsing and job matching are coming next. Each match will show which skills line up, which are missing and how your experience compares, so you can judge it yourself.",
+    "aiCta": "Build your profile",
+    "resourcesTitle": "Career resources",
+    "resourcesAll": "All career resources",
+    "newsletterTitle": "New jobs, once a week",
+    "newsletterBody": "A short weekly email with newly verified roles. Unsubscribe whenever you like.",
+    "newsletterEmail": "Email address",
+    "newsletterButton": "Subscribe",
+    "newsletterDone": "Check your inbox to confirm your subscription.",
+    "loadFailed": "This section couldn't load. Refresh the page to try again."
+  },
+  "categories": {
+    "software-development": "Software development",
+    "ai-machine-learning": "AI and machine learning",
+    "data-science": "Data science",
+    "it-infrastructure": "IT and infrastructure",
+    "cybersecurity": "Cybersecurity",
+    "product-management": "Product management",
+    "design": "Design",
+    "finance": "Finance",
+    "banking": "Banking",
+    "accounting": "Accounting",
+    "marketing": "Marketing",
+    "sales": "Sales",
+    "customer-support": "Customer support",
+    "healthcare": "Healthcare",
+    "education": "Education",
+    "engineering": "Engineering",
+    "manufacturing": "Manufacturing",
+    "hospitality": "Hospitality",
+    "retail": "Retail",
+    "logistics": "Logistics",
+    "human-resources": "Human resources",
+    "legal": "Legal",
+    "operations": "Operations",
+    "government": "Government",
+    "other": "Other"
+  },
+  "jobEnums": {
+    "workplace": {
+      "onsite": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "employment": {
+      "full_time": "Full-time",
+      "part_time": "Part-time",
+      "contract": "Contract",
+      "internship": "Internship",
+      "temporary": "Temporary"
+    },
+    "period": {
+      "year": "per year",
+      "month": "per month",
+      "hour": "per hour"
+    }
   }
 }

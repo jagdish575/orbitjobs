@@ -22,7 +22,7 @@ export async function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link href="/" aria-label={t("home")} className="shrink-0 text-navy">
           <Wordmark />
         </Link>
@@ -33,7 +33,7 @@ export async function Navbar() {
             </Link>
           ))}
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
           <Suspense fallback={<span className="h-9 w-24" />}>
             <LanguageSwitcher signedIn={!!me} />
           </Suspense>

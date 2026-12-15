@@ -16,3 +16,4 @@ playwright-report/
 test-results/
 media/
 frontend/next-env.d.ts
+.playwright-mcp/

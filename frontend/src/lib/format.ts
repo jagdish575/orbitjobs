@@ -32,3 +32,12 @@ export function countryName(code: string | null, locale: string): string | null 
     return code;
   }
 }
+
+export function relativeTime(value: string | null | undefined, locale: string, now = Date.now()): string {
+  if (!value) return "";
+  const diffDays = Math.round((new Date(value).getTime() - now) / 86_400_000);
+  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  if (Math.abs(diffDays) < 1) return rtf.format(0, "day");
+  if (Math.abs(diffDays) < 30) return rtf.format(diffDays, "day");
+  return rtf.format(Math.round(diffDays / 30), "month");
+}
