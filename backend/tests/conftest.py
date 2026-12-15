@@ -24,8 +24,9 @@ from app.main import create_app  # noqa: E402
 def _migrated_schema() -> None:
     from pathlib import Path
 
-    from alembic import command
     from alembic.config import Config
+
+    from alembic import command
 
     backend = Path(__file__).resolve().parents[1]
     cfg = Config(str(backend / "alembic.ini"))

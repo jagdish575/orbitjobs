@@ -25,7 +25,7 @@ class Role(enum.StrEnum):
 
 class TokenPurpose(enum.StrEnum):
     verify_email = "verify_email"
-    reset_password = "reset_password"
+    reset_password = "reset_password"  # noqa: S105 (enum label)
 
 
 class User(TimestampMixin, Base):

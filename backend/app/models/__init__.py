@@ -1,7 +1,14 @@
 from app.models.company import Company, EmployerProfile, VerificationStatus
 from app.models.job import (
-    PUBLIC_STATUSES, VISIBLE_DETAIL_STATUSES, EmploymentType, Job, JobCategory, JobSkill,
-    JobStatus, SalaryPeriod, WorkplaceType,
+    PUBLIC_STATUSES,
+    VISIBLE_DETAIL_STATUSES,
+    EmploymentType,
+    Job,
+    JobCategory,
+    JobSkill,
+    JobStatus,
+    SalaryPeriod,
+    WorkplaceType,
 )
 from app.models.misc import AuditLog, ContactMessage, NewsletterSubscriber, OutboundClick
 from app.models.profile import CandidateProfile, CandidateSkill, Skill

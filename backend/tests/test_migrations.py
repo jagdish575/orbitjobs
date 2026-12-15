@@ -1,9 +1,10 @@
 import os
 from pathlib import Path
 
-from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, inspect
+
+from alembic import command
 
 BACKEND = Path(__file__).resolve().parents[1]
 SCRATCH_URL = os.environ["DATABASE_URL"].rsplit("/", 1)[0] + "/joborbit_migrate"

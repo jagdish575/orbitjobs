@@ -3,7 +3,15 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
-    Computed, DateTime, ForeignKey, Index, Integer, String, Text, func, text,
+    Computed,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import TSVECTOR, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
