@@ -214,7 +214,8 @@
     "resend": "पुष्टि ईमेल फिर भेजें",
     "resent": "नया पुष्टि ईमेल भेजा जा रहा है।",
     "newsletterConfirmed": "आपकी सदस्यता हो गई। पहला ईमेल अगले हफ़्ते आएगा।",
-    "newsletterTitle": "न्यूज़लेटर सदस्यता"
+    "newsletterTitle": "न्यूज़लेटर सदस्यता",
+    "showPassword": "पासवर्ड दिखाएँ"
   },
   "onboarding": {
     "title": "स्वागत है, {name}",

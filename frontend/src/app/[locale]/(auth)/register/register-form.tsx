@@ -63,7 +63,7 @@ export function RegisterForm({ initialRole }: { initialRole: RoleName | null }) 
         {(id, d) => <Input id={id} aria-describedby={d} type="email" autoComplete="email" aria-invalid={!!errors.email} {...form.register("email")} />}
       </Field>
       <Field label={t("password")} hint={t("passwordHint")} error={fieldError(errors.password?.message)}>
-        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("password")} aria-invalid={!!errors.password} {...form.register("password")} />}
+        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("showPassword")} aria-invalid={!!errors.password} {...form.register("password")} />}
       </Field>
       <div>
         <label className="flex items-start gap-2.5 text-sm text-muted">

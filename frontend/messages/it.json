@@ -214,7 +214,8 @@
     "resend": "Invia di nuovo l'email di conferma",
     "resent": "Una nuova email di conferma è in arrivo.",
     "newsletterConfirmed": "Iscrizione completata. La prima email arriverà la prossima settimana.",
-    "newsletterTitle": "Iscrizione alla newsletter"
+    "newsletterTitle": "Iscrizione alla newsletter",
+    "showPassword": "Mostra password"
   },
   "onboarding": {
     "title": "Benvenuto, {name}",

@@ -214,7 +214,8 @@
     "resend": "Gửi lại email xác nhận",
     "resent": "Email xác nhận mới đang được gửi.",
     "newsletterConfirmed": "Bạn đã đăng ký. Email đầu tiên sẽ đến vào tuần sau.",
-    "newsletterTitle": "Đăng ký bản tin"
+    "newsletterTitle": "Đăng ký bản tin",
+    "showPassword": "Hiện mật khẩu"
   },
   "onboarding": {
     "title": "Chào mừng, {name}",

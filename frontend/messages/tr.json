@@ -214,7 +214,8 @@
     "resend": "Onay e-postasını yeniden gönder",
     "resent": "Yeni bir onay e-postası yolda.",
     "newsletterConfirmed": "Abone oldunuz. İlk e-posta gelecek hafta gelecek.",
-    "newsletterTitle": "Bülten aboneliği"
+    "newsletterTitle": "Bülten aboneliği",
+    "showPassword": "Şifreyi göster"
   },
   "onboarding": {
     "title": "Hoş geldiniz, {name}",

@@ -214,7 +214,8 @@
     "resend": "إعادة إرسال رسالة التأكيد",
     "resent": "رسالة تأكيد جديدة في الطريق.",
     "newsletterConfirmed": "تم اشتراكك. تصل أول رسالة الأسبوع المقبل.",
-    "newsletterTitle": "الاشتراك في النشرة"
+    "newsletterTitle": "الاشتراك في النشرة",
+    "showPassword": "إظهار كلمة المرور"
   },
   "onboarding": {
     "title": "مرحبًا، {name}",

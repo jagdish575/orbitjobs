@@ -214,7 +214,8 @@
     "resend": "ਪੁਸ਼ਟੀ ਈਮੇਲ ਮੁੜ ਭੇਜੋ",
     "resent": "ਨਵੀਂ ਪੁਸ਼ਟੀ ਈਮੇਲ ਭੇਜੀ ਜਾ ਰਹੀ ਹੈ।",
     "newsletterConfirmed": "ਤੁਹਾਡੀ ਗਾਹਕੀ ਹੋ ਗਈ। ਪਹਿਲੀ ਈਮੇਲ ਅਗਲੇ ਹਫ਼ਤੇ ਆਵੇਗੀ।",
-    "newsletterTitle": "ਨਿਊਜ਼ਲੈਟਰ ਗਾਹਕੀ"
+    "newsletterTitle": "ਨਿਊਜ਼ਲੈਟਰ ਗਾਹਕੀ",
+    "showPassword": "ਪਾਸਵਰਡ ਵਿਖਾਓ"
   },
   "onboarding": {
     "title": "ਜੀ ਆਇਆਂ ਨੂੰ, {name}",

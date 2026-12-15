@@ -214,7 +214,8 @@
     "resend": "重新寄送確認信",
     "resent": "新的確認信正在寄送中。",
     "newsletterConfirmed": "訂閱成功。第一封信將於下週寄達。",
-    "newsletterTitle": "電子報訂閱"
+    "newsletterTitle": "電子報訂閱",
+    "showPassword": "顯示密碼"
   },
   "onboarding": {
     "title": "歡迎，{name}",

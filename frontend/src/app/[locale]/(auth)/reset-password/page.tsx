@@ -58,10 +58,10 @@ function ResetForm() {
         </Alert>
       )}
       <Field label={t("newPassword")} hint={t("passwordHint")} error={fieldError(errors.password?.message)}>
-        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("newPassword")} {...form.register("password")} />}
+        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("showPassword")} {...form.register("password")} />}
       </Field>
       <Field label={t("confirmPassword")} error={fieldError(errors.confirm?.message)}>
-        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("confirmPassword")} {...form.register("confirm")} />}
+        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="new-password" toggleLabel={t("showPassword")} {...form.register("confirm")} />}
       </Field>
       <Button type="submit" size="lg" className="w-full" loading={form.formState.isSubmitting}>{t("resetButton")}</Button>
     </form>

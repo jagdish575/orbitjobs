@@ -41,7 +41,7 @@ export function LoginForm({ next }: { next: string | null }) {
         {(id, d) => <Input id={id} aria-describedby={d} type="email" autoComplete="email" aria-invalid={!!errors.email} {...form.register("email")} />}
       </Field>
       <Field label={t("password")} error={fieldError(errors.password?.message)}>
-        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="current-password" toggleLabel={t("password")} aria-invalid={!!errors.password} {...form.register("password")} />}
+        {(id, d) => <PasswordInput id={id} aria-describedby={d} autoComplete="current-password" toggleLabel={t("showPassword")} aria-invalid={!!errors.password} {...form.register("password")} />}
       </Field>
       <div className="flex justify-end">
         <Link href="/forgot-password" className="text-sm font-medium text-electric hover:underline">{t("forgot")}</Link>

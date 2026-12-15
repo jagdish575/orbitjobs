@@ -1,0 +1,55 @@
+# Database schema
+
+PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`).
+Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `timestamptz`.
+
+## Phase 1 tables
+
+| Table | Purpose | Notable columns and constraints |
+|---|---|---|
+| `users` | accounts | `email citext UNIQUE`, `password_hash` (Argon2id), `preferred_locale`, `email_verified_at`, `status` (active/suspended/deleted), `failed_login_count`, `locked_until`, `mfa_secret` (reserved), `deleted_at` |
+| `user_roles` | role grants | `role` (candidate/employer/admin/super_admin), `UNIQUE(user_id, role)` |
+| `user_sessions` | sign-in sessions | `token_hash UNIQUE` (SHA-256 of the cookie value), `ip inet`, `user_agent`, `is_admin_session`, `expires_at`, `revoked_at` |
+| `auth_tokens` | email verification and password reset | `purpose`, `token_hash UNIQUE`, `expires_at` (48 h / 60 min), `used_at` (single use) |
+| `candidate_profiles` | candidate profile, one per user | headline, phone, country (ISO-3166 alpha-2), city, title, years, summary, `experience/education/certifications jsonb`, links, preference arrays, salary preference, availability, `photo_key`, `resume_file_key` (Phase 3) |
+| `skills` | skill vocabulary | `slug UNIQUE` (case/space-insensitive, keeps `+ # .` so C++ ≠ C) |
+| `candidate_skills` | profile ↔ skill | composite PK |
+| `companies` | employer organisations | `slug UNIQUE`, website, industry, country, city, description, `logo_key`, `verification_status` (unverified/pending/verified/rejected), trigram index on `name` |
+| `employer_profiles` | recruiter ↔ company | PK `user_id`, `company_id`, recruiter name/title, company email |
+| `job_categories` | fixed taxonomy, seeded by migration 0002 | `slug UNIQUE`, `name_key` (i18n key) — 25 categories |
+| `jobs` | canonical job records | `slug UNIQUE`, title, company, description + `description_lang`, location, country, workplace/employment enums, experience range, salary range + currency + period, `application_url`, `source_url`, `canonical_url` (partial UNIQUE), `content_hash`, `status` (pending_verification/verified/active/expired/closed/rejected/needs_review), `posted_at`, `first_discovered_at`, `last_verified_at`, generated `search_vector tsvector` |
+| `job_skills` | job ↔ skill | composite PK |
+| `outbound_clicks` | Apply clicks | `job_id`, optional `user_id`, `ip_hash` (HMAC-SHA256 with SECRET_KEY) |
+| `newsletter_subscribers` | double opt-in list | `email citext UNIQUE`, `confirm_token_hash`, `confirmed_at`, `unsubscribed_at` |
+| `contact_messages` | contact form | name, email, subject, message |
+| `audit_logs` | security and admin actions | `actor_id`, `action`, `target_type/id`, `details jsonb`, `ip` |
+
+## Indexes on `jobs`
+
+GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `country`;
+`company_id`; `category_id`; `source_url`; `content_hash`; partial unique `canonical_url`.
+
+`search_vector` = title (weight A) + location (B) + description (C), `simple` configuration.
+
+## Public visibility rules
+
+- Listed in search: `status IN (active, verified)`.
+- Detail page reachable: listed statuses plus `expired`, `closed` (shown with a notice, `noindex`).
+- Companies listed: at least one public job, or `verification_status = verified`.
+
+## Tables planned for later phases
+
+Phase 2: `job_sources`, `job_source_records`, `job_duplicates`, `job_processing_logs`,
+`job_verification_logs`, `agent_configurations`, `agent_runs`, `agent_tasks`, `agent_logs`,
+`ai_usage`. Phase 3: `resumes`, `resume_extractions`, `saved_jobs`, `job_alerts`,
+`job_applications`, `notification_preferences`, `email_notifications`, `email_delivery_logs`.
+Phase 4–5: `system_settings`, `subscription_plans`, `subscriptions`, `billing_records`,
+`advertising_settings`, `social_posts`. Each arrives with the migration of the phase that uses it.
+
+## Migrations
+
+```
+cd backend && uv run alembic upgrade head      # apply
+uv run alembic downgrade -1                    # roll back one step
+```
+`tests/test_migrations.py` upgrades, downgrades to base and upgrades again on a scratch database.

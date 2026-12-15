@@ -214,7 +214,8 @@
     "resend": "Wyślij ponownie e-mail potwierdzający",
     "resent": "Nowy e-mail potwierdzający jest w drodze.",
     "newsletterConfirmed": "Subskrypcja aktywna. Pierwszy e-mail dotrze w przyszłym tygodniu.",
-    "newsletterTitle": "Subskrypcja newslettera"
+    "newsletterTitle": "Subskrypcja newslettera",
+    "showPassword": "Pokaż hasło"
   },
   "onboarding": {
     "title": "Witaj, {name}",

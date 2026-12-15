@@ -214,7 +214,8 @@
     "resend": "Skicka bekräftelsemejlet igen",
     "resent": "Ett nytt bekräftelsemejl är på väg.",
     "newsletterConfirmed": "Du prenumererar nu. Första mejlet kommer nästa vecka.",
-    "newsletterTitle": "Prenumeration på nyhetsbrev"
+    "newsletterTitle": "Prenumeration på nyhetsbrev",
+    "showPassword": "Visa lösenord"
   },
   "onboarding": {
     "title": "Välkommen, {name}",

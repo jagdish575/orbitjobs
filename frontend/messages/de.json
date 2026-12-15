@@ -214,7 +214,8 @@
     "resend": "Bestätigungs-E-Mail erneut senden",
     "resent": "Eine neue Bestätigungs-E-Mail ist unterwegs.",
     "newsletterConfirmed": "Sie sind angemeldet. Die erste E-Mail kommt nächste Woche.",
-    "newsletterTitle": "Newsletter-Abonnement"
+    "newsletterTitle": "Newsletter-Abonnement",
+    "showPassword": "Passwort anzeigen"
   },
   "onboarding": {
     "title": "Willkommen, {name}",

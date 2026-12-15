@@ -214,7 +214,8 @@
     "resend": "Bevestigingsmail opnieuw sturen",
     "resent": "Er is een nieuwe bevestigingsmail onderweg.",
     "newsletterConfirmed": "Je bent aangemeld. De eerste e-mail komt volgende week.",
-    "newsletterTitle": "Aanmelding nieuwsbrief"
+    "newsletterTitle": "Aanmelding nieuwsbrief",
+    "showPassword": "Wachtwoord tonen"
   },
   "onboarding": {
     "title": "Welkom, {name}",

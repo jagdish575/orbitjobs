@@ -214,7 +214,8 @@
     "resend": "Send bekræftelsesmail igen",
     "resent": "En ny bekræftelsesmail er på vej.",
     "newsletterConfirmed": "Du er tilmeldt. Den første mail kommer i næste uge.",
-    "newsletterTitle": "Tilmelding til nyhedsbrev"
+    "newsletterTitle": "Tilmelding til nyhedsbrev",
+    "showPassword": "Vis adgangskode"
   },
   "onboarding": {
     "title": "Velkommen, {name}",

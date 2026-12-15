@@ -214,7 +214,8 @@
     "resend": "Kirim ulang email konfirmasi",
     "resent": "Email konfirmasi baru sedang dikirim.",
     "newsletterConfirmed": "Anda sudah berlangganan. Email pertama tiba minggu depan.",
-    "newsletterTitle": "Langganan buletin"
+    "newsletterTitle": "Langganan buletin",
+    "showPassword": "Tampilkan kata sandi"
   },
   "onboarding": {
     "title": "Selamat datang, {name}",

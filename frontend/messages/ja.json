@@ -214,7 +214,8 @@
     "resend": "確認メールを再送信",
     "resent": "新しい確認メールを送信しました。",
     "newsletterConfirmed": "登録が完了しました。最初のメールは来週届きます。",
-    "newsletterTitle": "ニュースレター登録"
+    "newsletterTitle": "ニュースレター登録",
+    "showPassword": "パスワードを表示"
   },
   "onboarding": {
     "title": "ようこそ、{name} さん",

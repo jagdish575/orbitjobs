@@ -214,7 +214,8 @@
     "resend": "Send bekreftelses-e-post på nytt",
     "resent": "En ny bekreftelses-e-post er på vei.",
     "newsletterConfirmed": "Du abonnerer nå. Første e-post kommer neste uke.",
-    "newsletterTitle": "Abonnement på nyhetsbrev"
+    "newsletterTitle": "Abonnement på nyhetsbrev",
+    "showPassword": "Vis passord"
   },
   "onboarding": {
     "title": "Velkommen, {name}",

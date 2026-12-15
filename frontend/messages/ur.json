@@ -214,7 +214,8 @@
     "resend": "تصدیقی ای میل دوبارہ بھیجیں",
     "resent": "نئی تصدیقی ای میل بھیجی جا رہی ہے۔",
     "newsletterConfirmed": "آپ کی رکنیت ہو گئی۔ پہلی ای میل اگلے ہفتے آئے گی۔",
-    "newsletterTitle": "نیوز لیٹر رکنیت"
+    "newsletterTitle": "نیوز لیٹر رکنیت",
+    "showPassword": "پاس ورڈ دکھائیں"
   },
   "onboarding": {
     "title": "خوش آمدید، {name}",

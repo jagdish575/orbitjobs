@@ -214,7 +214,8 @@
     "resend": "Reenviar correo de confirmación",
     "resent": "Un nuevo correo de confirmación está en camino.",
     "newsletterConfirmed": "Ya estás suscrito. El primer correo llegará la próxima semana.",
-    "newsletterTitle": "Suscripción al boletín"
+    "newsletterTitle": "Suscripción al boletín",
+    "showPassword": "Mostrar contraseña"
   },
   "onboarding": {
     "title": "Te damos la bienvenida, {name}",

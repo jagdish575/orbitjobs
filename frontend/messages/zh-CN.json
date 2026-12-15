@@ -214,7 +214,8 @@
     "resend": "重新发送确认邮件",
     "resent": "新的确认邮件正在发送。",
     "newsletterConfirmed": "订阅成功。第一封邮件将在下周送达。",
-    "newsletterTitle": "订阅简报"
+    "newsletterTitle": "订阅简报",
+    "showPassword": "显示密码"
   },
   "onboarding": {
     "title": "欢迎，{name}",

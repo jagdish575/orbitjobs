@@ -214,7 +214,8 @@
     "resend": "확인 이메일 다시 보내기",
     "resent": "새 확인 이메일을 보냈습니다.",
     "newsletterConfirmed": "구독되었습니다. 첫 이메일은 다음 주에 도착합니다.",
-    "newsletterTitle": "뉴스레터 구독"
+    "newsletterTitle": "뉴스레터 구독",
+    "showPassword": "비밀번호 표시"
   },
   "onboarding": {
     "title": "환영합니다, {name}님",

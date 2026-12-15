@@ -214,7 +214,8 @@
     "resend": "Resend confirmation email",
     "resent": "A new confirmation email is on its way.",
     "newsletterConfirmed": "You're subscribed. The first email arrives next week.",
-    "newsletterTitle": "Newsletter subscription"
+    "newsletterTitle": "Newsletter subscription",
+    "showPassword": "Show password"
   },
   "onboarding": {
     "title": "Welcome, {name}",
