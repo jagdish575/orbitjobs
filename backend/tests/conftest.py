@@ -20,6 +20,20 @@ from app.core.redis import get_redis  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _migrated_schema() -> None:
+    from pathlib import Path
+
+    from alembic import command
+    from alembic.config import Config
+
+    backend = Path(__file__).resolve().parents[1]
+    cfg = Config(str(backend / "alembic.ini"))
+    cfg.set_main_option("script_location", str(backend / "alembic"))
+    cfg.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"])
+    command.upgrade(cfg, "head")
+
+
 @pytest.fixture
 def redis_client() -> Iterator[redis_lib.Redis]:
     client = redis_lib.Redis.from_url(os.environ["REDIS_URL"], decode_responses=True)
