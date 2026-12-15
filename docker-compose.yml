@@ -1,0 +1,58 @@
+name: joborbit
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-joborbit}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-joborbit_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-joborbit}
+    ports: ["127.0.0.1:5434:5432"]
+    volumes: ["pgdata:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6381:6379"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["127.0.0.1:1026:1025", "127.0.0.1:8026:8025"]
+
+  backend:
+    build: ./backend
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-joborbit}:${POSTGRES_PASSWORD:-joborbit_dev}@postgres:5432/${POSTGRES_DB:-joborbit}
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      MEDIA_ROOT: /data/media
+    volumes: ["media:/data/media"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+    profiles: ["app"]
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+    depends_on: [backend]
+    ports: ["127.0.0.1:3000:3000"]
+    profiles: ["app"]
+
+volumes:
+  pgdata:
+  redisdata:
+  media:
