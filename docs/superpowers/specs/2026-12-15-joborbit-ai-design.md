@@ -100,13 +100,13 @@ no imports from `api/`.
 - **Dedup:** URL canonicalisation → content hash → trigram fuzzy (title/company/location) →
   embedding cosine (local sentence-transformers, EURI embeddings as optional provider).
   Same company identity required to merge; ambiguous pairs go to `needs_review`.
-- **Apply Now:** `/api/jobs/{id}/apply` records the click then 302s to the stored original URL;
+- **Apply Now:** `/api/jobs/{slug}/apply` records the click then 302s to the stored original URL;
   the button label names the destination domain.
 
 ## Phase 1 scope (next)
 
-Repo scaffold, compose (postgres, redis, backend, frontend), migrations for the full schema
-(tables needed in later phases created now where cheap, to avoid churn), auth (register,
+Repo scaffold, compose (postgres, redis, backend, frontend), migrations for the Phase 1 tables
+(each later phase adds its own migration; no empty tables ahead of their code), auth (register,
 verify, login/logout, forgot/reset, delete account), onboarding role choice, candidate profile
 with completion %, employer registration + company, job search and job detail with Apply
 redirect, companies and categories pages, homepage with real stats, i18n with 30 locales,
