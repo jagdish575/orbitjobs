@@ -1,0 +1,3 @@
+Hi $name,
+
+Your JobOrbit AI account has been deleted and your profile data removed.

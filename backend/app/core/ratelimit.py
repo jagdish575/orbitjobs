@@ -25,6 +25,14 @@ class RateLimiter:
             return True
         return int(count) <= self.limit
 
+    def exceeded(self) -> bool:
+        """True when the window's count has already reached the limit (does not count a hit)."""
+        try:
+            value = self.client.get(self.key)
+        except redis.RedisError:
+            return False
+        return value is not None and int(value) >= self.limit
+
     def reset(self) -> None:
         try:
             self.client.delete(self.key)

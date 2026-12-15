@@ -1,8 +1,9 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import health
+from app.api import auth, health, me
 from app.core.config import get_settings
+from app.core.csrf import CSRFMiddleware
 from app.core.logging import configure_logging
 
 SECURITY_HEADERS = {
@@ -22,6 +23,7 @@ def create_app() -> FastAPI:
         docs_url="/api/docs" if settings.ENV != "production" else None,
         openapi_url="/api/openapi.json" if settings.ENV != "production" else None,
     )
+    app.add_middleware(CSRFMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.FRONTEND_ORIGIN],
@@ -41,7 +43,8 @@ def create_app() -> FastAPI:
             )
         return response
 
-    app.include_router(health.router, prefix="/api")
+    for module in (health, auth, me):
+        app.include_router(module.router, prefix="/api")
     return app
 
 

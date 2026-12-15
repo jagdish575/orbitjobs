@@ -55,10 +55,20 @@ def db() -> Iterator[Session]:
 
 
 @pytest.fixture
-def app(db: Session, redis_client: redis_lib.Redis):
+def outbox():
+    from app.core.email import FakeEmailSender
+
+    return FakeEmailSender()
+
+
+@pytest.fixture
+def app(db: Session, redis_client: redis_lib.Redis, outbox):
+    from app.core.email import get_email_sender
+
     application = create_app()
     application.dependency_overrides[get_db] = lambda: db
     application.dependency_overrides[get_redis] = lambda: redis_client
+    application.dependency_overrides[get_email_sender] = lambda: outbox
     return application
 
 

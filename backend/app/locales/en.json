@@ -1,0 +1,11 @@
+{
+  "email_subjects": {
+    "verify_email": "Confirm your email for JobOrbit AI",
+    "account_exists": "You already have a JobOrbit AI account",
+    "reset_password": "Reset your JobOrbit AI password",
+    "password_changed": "Your JobOrbit AI password was changed",
+    "account_deleted": "Your JobOrbit AI account was deleted",
+    "newsletter_confirm": "Confirm your JobOrbit AI newsletter subscription",
+    "contact_received": "New contact message"
+  }
+}
