@@ -54,3 +54,37 @@ export type CompanyCard = {
 export type CompanyDetail = { company: CompanyCard; website: string | null; description: string | null; jobs: JobCard[] };
 export type Category = { slug: string; name_key: string; active_jobs: number };
 export type Stats = { active_jobs: number; companies: number; countries: number; jobs_added_7d: number };
+
+export type ExperienceEntry = { title: string; company: string; location: string; start: string; end: string; current: boolean; description: string };
+export type EducationEntry = { institution: string; degree: string; field: string; start_year: string; end_year: string };
+export type CertificationEntry = { name: string; issuer: string; year: string; url: string };
+
+export type CandidateProfile = {
+  full_name: string;
+  email: string;
+  photo_url: string | null;
+  completion_percent: number;
+  headline: string | null;
+  phone: string | null;
+  country: string | null;
+  city: string | null;
+  current_title: string | null;
+  years_experience: number | null;
+  summary: string | null;
+  experience: Partial<Record<keyof ExperienceEntry, string | boolean | null>>[];
+  education: Partial<Record<keyof EducationEntry, string | number | null>>[];
+  certifications: Partial<Record<keyof CertificationEntry, string | number | null>>[];
+  skills: string[];
+  portfolio_url: string | null;
+  linkedin_url: string | null;
+  github_url: string | null;
+  preferred_titles: string[];
+  preferred_industries: string[];
+  preferred_countries: string[];
+  preferred_salary_min: number | null;
+  preferred_salary_currency: string | null;
+  preferred_salary_period: string | null;
+  employment_types: string[];
+  workplace_types: string[];
+  availability: string | null;
+};

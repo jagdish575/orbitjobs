@@ -1,7 +1,7 @@
 from typing import Annotated
 from urllib.parse import urlsplit
 
-from pydantic import AfterValidator, BeforeValidator, Field
+from pydantic import AfterValidator, BeforeValidator
 
 from app.core.countries import COUNTRY_CODES, CURRENCY_CODES
 from app.core.text import clean_line
@@ -68,14 +68,25 @@ CountryCode = Annotated[str, AfterValidator(_country)]
 Currency = Annotated[str | None, Blank, AfterValidator(_currency)]
 
 
+def _max_len(limit: int) -> AfterValidator:
+    """Length limit that ignores None (Field(max_length) raises TypeError on None)."""
+
+    def check(v: str | None) -> str | None:
+        if v is not None and len(v) > limit:
+            raise ValueError(f"Must be {limit} characters or fewer.")
+        return v
+
+    return AfterValidator(check)
+
+
 def short_text(max_length: int):
     return Annotated[
         str | None,
         Blank,
         AfterValidator(lambda v: clean_line(v) if v else v),
-        Field(default=None, max_length=max_length),
+        _max_len(max_length),
     ]
 
 
 def long_text(max_length: int):
-    return Annotated[str | None, Blank, Field(default=None, max_length=max_length)]
+    return Annotated[str | None, Blank, _max_len(max_length)]

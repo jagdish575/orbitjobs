@@ -96,3 +96,11 @@ def test_email_domain_match_rules():
     assert not email_domain_matches("a@gmail.com", "https://acme.io")
     assert not email_domain_matches("a@notacme.io", "https://acme.io")
     assert not email_domain_matches("a@acme.io", None)
+
+
+def test_optional_fields_accept_null(client, outbox):
+    verified_user(client, outbox, email="ravi@acme.io", role="employer")
+    payload = {**ACME, "industry": None, "city": None, "description": None,
+               "recruiter_title": None, "company_website": None, "country": None}
+    response = client.put("/api/employer/profile", json=payload)
+    assert response.status_code == 200, response.text

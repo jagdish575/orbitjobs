@@ -142,3 +142,17 @@ def test_media_key_traversal_rejected(client):
 def test_employer_only_user_forbidden(client, outbox):
     verified_user(client, outbox, role="employer")
     assert client.get("/api/candidate/profile").status_code == 403
+
+
+def test_profile_fields_accept_null(client, outbox):
+    verified_user(client, outbox)
+    payload = {"headline": None, "summary": None, "city": None, "experience": [
+        {"title": "Dev", "company": "A", "location": None, "description": None}]}
+    response = client.put("/api/candidate/profile", json=payload)
+    assert response.status_code == 200, response.text
+
+
+def test_text_length_still_enforced(client, outbox):
+    verified_user(client, outbox)
+    assert client.put("/api/candidate/profile", json={"summary": "x" * 3001}).status_code == 422
+    assert client.put("/api/candidate/profile", json={"headline": "x" * 201}).status_code == 422

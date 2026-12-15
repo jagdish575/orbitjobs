@@ -1,12 +1,14 @@
 import { render } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import messages from "../messages/en.json";
 
 export function renderIntl(ui: ReactElement, locale = "en") {
-  return render(
+  // `wrapper` keeps the provider in place across rerender().
+  const Wrapper = ({ children }: { children: ReactNode }) => (
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
-      {ui}
-    </NextIntlClientProvider>,
+      {children}
+    </NextIntlClientProvider>
   );
+  return render(ui, { wrapper: Wrapper });
 }
