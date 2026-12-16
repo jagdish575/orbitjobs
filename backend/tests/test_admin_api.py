@@ -163,3 +163,12 @@ def test_records_rejects_unknown_status(admin_client):
 def test_sources_rejects_unknown_kind(admin_client):
     assert admin_client.get("/api/admin/sources", params={"kind": "bogus"}).status_code == 422
     assert admin_client.get("/api/admin/sources", params={"kind": "lever"}).status_code == 200
+
+
+def test_source_patch_refuses_settings_that_do_nothing(admin_client):
+    sid = admin_client.post(
+        "/api/admin/sources", json={"kind": "lever", "identifier": "pace", "company_name": "P"}
+    ).json()["id"]
+    # pacing is per host for every source (agents.net.PacedFetch), not a per-source setting
+    r = admin_client.patch(f"/api/admin/sources/{sid}", json={"min_interval_s": 30})
+    assert r.status_code == 422

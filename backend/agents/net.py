@@ -8,6 +8,8 @@ and connect), redirects are followed manually and re-validated, and bodies are s
 import ipaddress
 import json
 import socket
+import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
@@ -146,3 +148,34 @@ def fetch_json(url: str, **kwargs: Any) -> Any:
         return json.loads(result.body)
     except (ValueError, UnicodeDecodeError):
         raise FetchError("bad_json", url) from None
+
+
+class PacedFetch:
+    """Wraps a fetch function so requests to the same host start at least `min_interval_s`
+    apart. Many boards share one host (every Greenhouse board is boards-api.greenhouse.io,
+    every Lever apply page is jobs.lever.co), so pacing is per host, not per source."""
+
+    def __init__(
+        self,
+        fetch: Callable[..., Any],
+        min_interval_s: float = 1.0,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self.fetch = fetch
+        self.min_interval_s = min_interval_s
+        self._clock = clock
+        self._sleep = sleep
+        self._last: dict[str, float] = {}
+        self._lock = threading.Lock()
+
+    def __call__(self, url: str, *args: Any, **kwargs: Any) -> Any:
+        host = (urlsplit(url).hostname or "").lower()
+        with self._lock:
+            last = self._last.get(host)
+            if last is not None:
+                wait = self.min_interval_s - (self._clock() - last)
+                if wait > 0:
+                    self._sleep(wait)
+            self._last[host] = self._clock()
+        return self.fetch(url, *args, **kwargs)

@@ -52,7 +52,6 @@ class SourcePatch(BaseModel):
 
     enabled: bool | None = None
     priority: int | None = Field(default=None, ge=1, le=1000)
-    min_interval_s: int | None = Field(default=None, ge=1, le=3600)
 
 
 class SourceOut(BaseModel):

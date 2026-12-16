@@ -147,3 +147,50 @@ def test_timeout_maps_to_fetch_error():
     with pytest.raises(FetchError) as err:
         safe_fetch("https://good.example/slow", resolver=resolver({}))
     assert err.value.code == "timeout"
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 100.0
+        self.slept: list[float] = []
+
+    def clock(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.slept.append(round(seconds, 3))
+        self.now += seconds
+
+
+def test_paced_fetch_spaces_requests_to_the_same_host():
+    from agents.net import PacedFetch
+
+    t = FakeClock()
+    calls = []
+    paced = PacedFetch(
+        lambda url, **kw: calls.append((url, kw)) or url,
+        min_interval_s=1.0,
+        clock=t.clock,
+        sleep=t.sleep,
+    )
+    paced("https://jobs.lever.co/a/1", accept="text/html")
+    t.now += 0.25
+    paced("https://jobs.lever.co/b/2")
+    paced("https://boards.greenhouse.io/c/3")
+    t.now += 5
+    paced("https://jobs.lever.co/a/4")
+    assert t.slept == [0.75]
+    assert [u for u, _ in calls] == [
+        "https://jobs.lever.co/a/1",
+        "https://jobs.lever.co/b/2",
+        "https://boards.greenhouse.io/c/3",
+        "https://jobs.lever.co/a/4",
+    ]
+    assert calls[0][1] == {"accept": "text/html"}
+
+
+def test_worker_fetchers_are_paced():
+    from agents.net import PacedFetch
+    from workers import runtime
+
+    assert isinstance(runtime.fetch, PacedFetch) and isinstance(runtime.verify_fetch, PacedFetch)

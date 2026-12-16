@@ -6,7 +6,7 @@ from contextlib import contextmanager
 
 from sqlalchemy import select
 
-from agents.net import fetch_json, safe_fetch
+from agents.net import PacedFetch, fetch_json, safe_fetch
 from app.core.db import SessionLocal
 from app.core.redis import get_redis
 
@@ -15,8 +15,9 @@ CANCEL_KEY = "agent:cancel"
 HEARTBEAT_KEY = "worker:heartbeat"
 LOCK_TTL_S = 3600
 
-fetch = fetch_json
-verify_fetch = safe_fetch
+# One request per host per second, across feeds and apply-link checks.
+fetch = PacedFetch(fetch_json)
+verify_fetch = PacedFetch(safe_fetch)
 
 
 @contextmanager
