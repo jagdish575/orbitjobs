@@ -20,9 +20,8 @@ class LeverAdapter(Adapter):
         categories = item.get("categories") or {}
         sections = [item.get("descriptionPlain") or html_to_text(item.get("description"))]
         for block in item.get("lists") or []:
-            sections.append(
-                f"{block.get('text', '')}\n{html_to_text('<ul>' + (block.get('content') or '') + '</ul>')}"
-            )
+            items = html_to_text(f"<ul>{block.get('content') or ''}</ul>")
+            sections.append(f"{block.get('text', '')}\n{items}")
         sections.append(item.get("additionalPlain") or html_to_text(item.get("additional")))
         salary = item.get("salaryRange") or {}
         job = RawJob(
