@@ -213,3 +213,52 @@ def send_queued_emails_task(batch: int = 100) -> int:
         sent = send_due(db, batch=batch)
         db.commit()
         return sent
+
+
+def _produce(fn, *args) -> int:
+    with runtime.get_session() as db:
+        count = fn(db, *args)
+        db.commit()
+        return count
+
+
+@celery_app.task
+def alerts_instant_task() -> int:
+    from app.notifications.producers import run_alerts
+
+    return _produce(run_alerts, "instant")
+
+
+@celery_app.task
+def alerts_daily_task() -> int:
+    from app.notifications.producers import run_alerts
+
+    return _produce(run_alerts, "daily")
+
+
+@celery_app.task
+def alerts_weekly_task() -> int:
+    from app.notifications.producers import run_alerts
+
+    return _produce(run_alerts, "weekly")
+
+
+@celery_app.task
+def digest_daily_task() -> int:
+    from app.notifications.producers import run_digests
+
+    return _produce(run_digests, "daily")
+
+
+@celery_app.task
+def digest_weekly_task() -> int:
+    from app.notifications.producers import run_digests
+
+    return _produce(run_digests, "weekly")
+
+
+@celery_app.task
+def reminders_task() -> int:
+    from app.notifications.producers import run_reminders
+
+    return _produce(run_reminders)

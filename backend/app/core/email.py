@@ -134,8 +134,7 @@ def _contact(context: dict) -> OutgoingEmail:
 
 
 _PAGE = (
-    "margin:0;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,sans-serif;"
-    "color:#0E1A3A"
+    "margin:0;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#0E1A3A"
 )
 _CARD = "background:#fff;border-radius:12px;padding:32px"
 _MUTED = "font-size:13px;color:#64748b"
@@ -189,9 +188,7 @@ def render(template: str, locale: str, context: dict) -> OutgoingEmail:
             text_parts.append(f"{word(args[0], False)}: {url}")
         elif block == "paste":
             url = str(context.get(args[0], ""))
-            html_parts.append(
-                f'<p style="{_MUTED}">{common("or_paste", True)} {escape(url)}</p>'
-            )
+            html_parts.append(f'<p style="{_MUTED}">{common("or_paste", True)} {escape(url)}</p>')
         elif block == "small":
             html_parts.append(f'<p style="{_MUTED}">{word(args[0], True)}</p>')
             text_parts.append(word(args[0], False))

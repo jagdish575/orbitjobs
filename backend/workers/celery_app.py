@@ -1,4 +1,5 @@
 from celery import Celery
+from celery.schedules import crontab
 
 from app.core.config import get_settings
 
@@ -22,5 +23,33 @@ celery_app.conf.update(
         "publish": {"task": "workers.tasks.publish_task", "schedule": 30 * 60},
         "verify": {"task": "workers.tasks.verify_task", "schedule": 60 * 60},
         "heartbeat": {"task": "workers.tasks.heartbeat", "schedule": 60},
+        # Phase 3: email. Times are UTC.
+        "send-emails": {"task": "workers.tasks.send_queued_emails_task", "schedule": 60},
+        "alerts-instant": {"task": "workers.tasks.alerts_instant_task", "schedule": 15 * 60},
+        "alerts-daily": {
+            "task": "workers.tasks.alerts_daily_task",
+            "schedule": crontab(hour=7, minute=0),
+        },
+        "alerts-weekly": {
+            "task": "workers.tasks.alerts_weekly_task",
+            "schedule": crontab(hour=7, minute=0, day_of_week=1),
+        },
+        "digest-daily": {
+            "task": "workers.tasks.digest_daily_task",
+            "schedule": crontab(hour=7, minute=0),
+        },
+        "digest-weekly": {
+            "task": "workers.tasks.digest_weekly_task",
+            "schedule": crontab(hour=7, minute=0, day_of_week=1),
+        },
+        "reminders": {"task": "workers.tasks.reminders_task", "schedule": crontab(minute=20)},
+        "wipe-resume-text": {
+            "task": "workers.tasks.wipe_resume_text_task",
+            "schedule": crontab(hour=3, minute=0),
+        },
+        "tag-job-skills": {
+            "task": "workers.tasks.tag_job_skills_task",
+            "schedule": crontab(hour=4, minute=0),
+        },
     },
 )
