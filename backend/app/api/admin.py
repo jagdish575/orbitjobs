@@ -23,6 +23,8 @@ from app.models import (
     JobProcessingLog,
     JobSource,
     JobSourceRecord,
+    RecordStatus,
+    SourceKind,
     User,
 )
 from app.schemas.admin import (
@@ -194,7 +196,7 @@ def _page(page: int, page_size: int):
 @router.get("/sources")
 def list_sources(
     enabled: bool | None = None,
-    kind: str | None = None,
+    kind: SourceKind | None = None,
     q: str | None = Query(None, max_length=100),
     page: int = Query(1, ge=1, le=1000),
     page_size: int = Query(50, ge=1, le=200),
@@ -389,7 +391,7 @@ def get_run(run_id: uuid.UUID, _: User = Depends(admin_only), db: Session = Depe
 
 @router.get("/records")
 def list_records(
-    status: str | None = None,
+    status: RecordStatus | None = None,
     source_id: uuid.UUID | None = None,
     page: int = Query(1, ge=1, le=1000),
     page_size: int = Query(50, ge=1, le=200),

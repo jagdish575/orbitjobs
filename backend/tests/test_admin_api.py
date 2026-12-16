@@ -153,3 +153,13 @@ def test_runs_records_and_report(admin_client, db):
     assert (
         admin_client.get("/api/admin/runs/00000000-0000-0000-0000-000000000000").status_code == 404
     )
+
+
+def test_records_rejects_unknown_status(admin_client):
+    assert admin_client.get("/api/admin/records", params={"status": "bogus"}).status_code == 422
+    assert admin_client.get("/api/admin/records", params={"status": "failed"}).status_code == 200
+
+
+def test_sources_rejects_unknown_kind(admin_client):
+    assert admin_client.get("/api/admin/sources", params={"kind": "bogus"}).status_code == 422
+    assert admin_client.get("/api/admin/sources", params={"kind": "lever"}).status_code == 200
