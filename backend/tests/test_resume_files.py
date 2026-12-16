@@ -172,3 +172,19 @@ def test_get_scanner_fails_closed():
     assert get_scanner(optional) is None
     configured = base.model_copy(update={"CLAMAV_HOST": "clamav", "CLAMAV_PORT": 3310})
     assert isinstance(get_scanner(configured), ClamdScanner)
+
+
+CLAMD = __import__("os").environ.get("CLAMD_TEST_HOST", "")
+
+
+@pytest.mark.skipif(not CLAMD, reason="set CLAMD_TEST_HOST=host:port to test against a real clamd")
+def test_real_clamd_finds_eicar_and_passes_clean_files():
+    host, _, port = CLAMD.partition(":")
+    scanner = ClamdScanner(host, int(port or 3310), timeout=30)
+    scanner.scan(pdf_bytes())  # a clean file passes
+    # The EICAR test string: harmless by design, detected by every scanner. Built at runtime
+    # so this source file is never flagged itself.
+    eicar = "X5O!P%@AP[4\\PZX54(P^)7CC)7}$" + "EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+    with pytest.raises(ResumeFileError) as err:
+        scanner.scan(eicar.encode())
+    assert err.value.code == "infected"

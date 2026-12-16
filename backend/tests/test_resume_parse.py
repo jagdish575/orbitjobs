@@ -150,3 +150,24 @@ def test_extract_text_from_real_files():
     out = BytesIO()
     writer.write(out)
     assert extract_text(out.getvalue(), "pdf") == ""
+
+
+NO_HEADINGS = """Priya Raman
+priya.raman@example.org
++91 98765 43210
+Chennai, India
+I lead data teams and like turning messy logistics data into dashboards people use.
+2019 to now I am Analytics Lead at Kaveri Freight, where I built the demand forecasting models.
+Tools I use daily: Python, SQL, Tableau and Apache Airflow.
+"""
+
+
+def test_sentences_are_not_taken_for_a_job_title():
+    r = parse_resume(NO_HEADINGS)
+    assert r.full_name == "Priya Raman" and r.country == "IN"
+    assert r.current_title is None
+
+
+def test_short_line_near_the_name_is_the_title():
+    r = parse_resume("Priya Raman\nAnalytics Lead\npriya@example.org\nChennai, India\n")
+    assert r.current_title == "Analytics Lead"

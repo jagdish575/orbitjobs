@@ -429,6 +429,18 @@ def _looks_like_name(line: str) -> bool:
     )
 
 
+def _looks_like_title(line: str) -> bool:
+    """A job title is a short label, not a sentence: at most 8 words, no digits, no colon, and
+    no sentence-ending punctuation."""
+    return (
+        len(line) <= 80
+        and len(line.split()) <= 8
+        and not any(ch.isdigit() for ch in line)
+        and ":" not in line
+        and not line.rstrip().endswith((".", "!", "?"))
+    )
+
+
 def _contact(line: str) -> bool:
     return bool(_EMAIL.search(line) or _URL.fullmatch(line.strip()) or _phone_in(line))
 
@@ -650,12 +662,7 @@ def parse_resume(text: str) -> ParsedResume:
             result.country = guess_country(piece)
             result.city = piece.split(",")[0].strip()[:120] or None
             continue
-        if (
-            result.full_name
-            and result.current_title is None
-            and len(piece) <= 80
-            and not any(ch.isdigit() for ch in piece)
-        ):
+        if result.full_name and result.current_title is None and _looks_like_title(piece):
             result.current_title = piece
 
     result.summary = " ".join(sections["summary"])[:3000] or None

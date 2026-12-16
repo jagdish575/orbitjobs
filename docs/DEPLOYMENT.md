@@ -6,7 +6,7 @@ Target: one Linux server running Docker Compose. Nginx (or Caddy) in front termi
 
 ```
 cp .env.example .env                       # then set SECRET_KEY
-docker compose up -d postgres redis mailpit
+docker compose up -d postgres redis mailpit clamav   # clamav: ~1–1.5 GB RAM, first start downloads signatures
 cd backend && uv sync && uv run alembic upgrade head
 uv run python -m app.cli create-admin --email you@example.com
 uv run python -m app.cli seed-sources             # starter job boards, all disabled
@@ -21,8 +21,8 @@ Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 63
 
 ```
 docker compose exec -T postgres psql -U joborbit -c "CREATE DATABASE joborbit_test"   # once
-cd backend && uv run pytest            # 356 tests
-cd frontend && npm test && npm run lint # 158 unit tests
+cd backend && uv run pytest            # 579 tests (one needs CLAMD_TEST_HOST=127.0.0.1:3310 to test real clamd)
+cd frontend && npm test && npm run lint # 181 unit tests
 ```
 
 ### Running end-to-end tests
@@ -34,7 +34,7 @@ export ENV=test DATABASE_URL=postgresql+psycopg://joborbit:joborbit_dev@localhos
 uv run alembic upgrade head && uv run python -m app.cli e2e-fixtures
 uv run uvicorn app.main:app --port 8000 &
 cd ../frontend && npm run dev &
-npx playwright test                    # 47 tests at 1440, 768 and 375 px, uses system Chrome
+npx playwright test                    # 49 tests at 1440, 768 and 375 px, uses system Chrome
 ```
 Fixture data is labelled "(test data)" and never loads unless `ENV=test`.
 
@@ -75,6 +75,19 @@ Both images build and the backend container's health check passes (verified 2026
 
 Stopping: **Pause** and **Stop** both end the current run at the next record and run nothing new
 until you resume or start again; manual runs are refused meanwhile. `docker compose stop worker` waits up to 60 s for the current record to finish.
+
+## Resumes and email
+
+- **Scanning.** The `clamav` service must be healthy before resumes can be uploaded; until then
+  the resume page explains that uploads are paused. Give the server at least 1.5 GB of free RAM
+  for it. The e2e backend can run with `CLAMAV_HOST=127.0.0.1` (real scanning) or, in test only,
+  `RESUME_SCAN_REQUIRED=false`.
+- **Email.** Everything goes through the SMTP settings. The worker sends queued mail every minute
+  and beat runs alerts, digests and reminders (see ARCHITECTURE.md). Use a provider with
+  DKIM/SPF set up for your domain. **Bounce and complaint webhooks are not built yet** (user
+  decision, 2026-12-16): only permanent SMTP rejections at send time suppress an address.
+- **Defaults.** Digests and reminders are off for every account until the user turns them on, so
+  enabling the worker sends nothing new to existing users.
 
 ## Rollback
 

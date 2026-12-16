@@ -46,6 +46,33 @@ Base path `/api`. JSON in and out. Interactive docs at `/api/docs` outside produ
 | POST | `/newsletter/confirm` | – | `{token}` |
 | POST | `/contact` | – | `{name, email, subject, message≤5000, website (honeypot)}` → 202 |
 
+## Candidate endpoints (Phase 3)
+
+All need a verified candidate session (403 otherwise) and CSRF on writes; another user's ids → 404.
+
+| Method | Path | Notes |
+|---|---|---|
+| POST | `/candidate/resumes` | multipart `file` (PDF/DOCX ≤ 5 MB), form `use_ai` (default false) → 201 `{resume, extraction}`. 422 codes: `too_large`, `unsupported_type`, `encrypted`, `active_content`, `macros`, `archive_too_large`, `too_many_pages`, `infected`, `unreadable`; 503 `scan_unavailable`; 409 `resume_limit` (5); 429 after 10 uploads an hour |
+| GET | `/candidate/resumes` | list |
+| PATCH / DELETE | `/candidate/resumes/{id}` | `{is_primary: true}` / delete file and extraction |
+| GET | `/candidate/resumes/{id}/file` | owner download, `Content-Disposition: attachment` |
+| GET | `/candidate/resumes/{id}/extraction` | `{fields, sources, ai_used, ai_unavailable, scan_status, current}` |
+| POST | `/candidate/resumes/{id}/apply` | `{fields: {…}, lists: {skills: add\|replace, …}}`; only these fields change; profile rules apply (422) |
+| POST | `/candidate/resumes/{id}/discard` | wipes the text |
+| GET | `/jobs/{slug}/match` | `{available: true, percent, factors[], matching_skills, missing_skills, note}` or `{available: false, hint: "add_skills_title"}` |
+| POST | `/candidate/matches` | `{slugs ≤ 50}` → `{slug: percent \| null}` |
+| GET | `/candidate/recommended` | open jobs from 30 days scoring ≥ 50, best first, with `match_percent` |
+| PUT / DELETE | `/candidate/saved/{slug}` | save (open jobs only) / unsave; `GET /candidate/saved` lists with `open` |
+| POST / GET | `/candidate/views/{slug}`, `/candidate/views?limit=` | recently viewed, last 50 kept |
+| GET | `/candidate/applications?status=` | the candidate's own tracker |
+| PUT / DELETE | `/candidate/applications/{slug}` | `{status, notes?}` |
+| GET | `/candidate/summary` | saved count, applications by status, recent views, has_resume |
+| GET / POST | `/candidate/alerts` | `{name, query (search filters only), frequency?, min_match?}`; at most 10 (409 `alert_limit`) |
+| PATCH / DELETE | `/candidate/alerts/{id}` | |
+| GET / PUT | `/candidate/notifications` | `{digest: off\|daily\|weekly, reminders, alert_default}` |
+| GET | `/email/unsubscribe?token=` | preview, changes nothing |
+| POST | `/email/unsubscribe` | token in the query or form body; no session or CSRF (RFC 8058 one-click); 400 `invalid_token` |
+
 ## Admin endpoints (Phase 2)
 
 All require an `admin` or `super_admin` session; every change is written to `audit_logs`.
@@ -66,6 +93,7 @@ Actions that start work answer `202 {"status": "queued", "task": "<name>"}` and 
 | GET | `/admin/runs`, `/admin/runs/{id}` | run history with counts; one run with its logs and per-record processing steps |
 | GET | `/admin/records` | `status, source_id, page, page_size`; unknown `status` → 422 |
 | GET | `/admin/ai` | provider, model, key `set`/`not set` (never the key), status (`not_configured`, `auth_failed`, `quota_exhausted`, `budget_reached`, `idle`, `ok`, `degraded`), today's requests, tokens, cost, errors, p50/p95 latency |
+| PATCH | `/admin/companies/{id}/verification` | `{status: verified\|rejected, note?}`; emails the company's employers; audited (pulled forward from Phase 4) |
 | GET | `/admin/reports/daily?date=YYYY-MM-DD` | target, discovered, extracted, rejected, duplicates, published, awaiting verification, sources ok/failed, AI failures, tokens and cost, duration, per source |
 
 ## CLI
@@ -75,4 +103,5 @@ python -m app.cli create-admin --email you@example.com --name "Your Name"   # pr
 ENV=test python -m app.cli e2e-fixtures                                     # refuses unless ENV=test
 python -m app.cli seed-sources      # loads the 91 starter boards, disabled; safe to repeat
 python -m app.cli check-sources     # fetches every source once and prints its job count
+ENV=test python -m app.cli e2e-run-alerts   # tests only: publish a fixture job, send instant alerts
 ```

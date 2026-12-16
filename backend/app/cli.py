@@ -298,6 +298,64 @@ def e2e_fixtures(db: Session) -> int:
     return created
 
 
+def e2e_run_alerts(db: Session, transport=None) -> dict:
+    """End-to-end tests only: publish one labelled fixture job now, run the instant alerts and
+    send the queued emails, so a test can follow an alert into Mailpit. Refuses unless ENV=test."""
+    import uuid
+    from datetime import UTC, datetime
+
+    from sqlalchemy import select
+
+    from app.core.config import get_settings
+    from app.core.email import smtp_transport
+    from app.models import Company, Job
+    from app.notifications.producers import run_alerts
+    from app.notifications.sender import send_due
+
+    if get_settings().ENV != "test":
+        print("e2e-run-alerts only runs with ENV=test.", file=sys.stderr)
+        raise SystemExit(2)
+    company = db.scalar(select(Company).where(Company.slug == FIXTURE_COMPANIES[0][0]))
+    if company is None:
+        company = Company(
+            slug="fixture-alerts",
+            name="Fixture Alerts Co (test data)",
+            verification_status="verified",
+        )
+        db.add(company)
+        db.flush()
+    token = uuid.uuid4().hex[:6]
+    now = datetime.now(UTC)
+    for leftover in db.scalars(select(Job).where(Job.slug.like("fixture-alert-job-%"))):
+        leftover.status = "closed"
+    job = Job(
+        slug=f"fixture-alert-job-{token}",
+        company_id=company.id,
+        title=f"Fixture alert job {token} (test data)",
+        description="Fixture alert job (test data). Published by e2e-run-alerts for automated "
+        "tests. It is not a real vacancy.",
+        description_lang="en",
+        location_text="Berlin, Germany",
+        country="DE",
+        workplace_type="remote",
+        employment_type="full_time",
+        status="active",
+        application_url=f"https://example.com/apply/fixture-alert-{token}",
+        source_url=f"https://example.com/jobs/fixture-alert-{token}",
+        posted_at=now,
+        first_discovered_at=now,
+        last_verified_at=now,
+        published_at=now,
+    )
+    db.add(job)
+    db.flush()
+    queued = run_alerts(db, "instant", now)
+    sent = send_due(db, transport=transport or smtp_transport, now=now)
+    job.status = "closed"  # used once; keeps the fixture counts other tests rely on
+    db.flush()
+    return {"queued": queued, "sent": sent}
+
+
 STARTER_FILE = (
     __import__("pathlib").Path(__file__).resolve().parent / "data" / "starter_sources.json"
 )
@@ -362,6 +420,9 @@ def main(argv: list[str] | None = None) -> int:
     ca.add_argument("--name", default="Administrator")
     sub.add_parser("e2e-fixtures", help="Load labelled test data (ENV=test only)")
     sub.add_parser("seed-sources", help="Load the starter job sources (disabled)")
+    sub.add_parser(
+        "e2e-run-alerts", help="Publish a fixture job and send instant alerts (ENV=test only)"
+    )
     sub.add_parser("check-sources", help="Fetch every source once and report job counts")
     args = parser.parse_args(argv)
 
@@ -375,6 +436,12 @@ def main(argv: list[str] | None = None) -> int:
         with SessionLocal() as db:
             for name, count, error in check_sources(db):
                 print(f"{name:40} {count:5}  {error or ''}")
+        return 0
+    if args.command == "e2e-run-alerts":
+        with SessionLocal() as db:
+            result = e2e_run_alerts(db)
+            db.commit()
+        print(f"Queued {result['queued']} alert emails, sent {result['sent']}.")
         return 0
     if args.command == "e2e-fixtures":
         with SessionLocal() as db:

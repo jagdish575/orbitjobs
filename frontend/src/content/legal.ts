@@ -3,7 +3,7 @@
  * OPERATOR_DETAILS must be completed with the real legal entity before public launch,
  * and the texts should be reviewed by counsel for the launch jurisdictions.
  */
-export const LEGAL_UPDATED = "2026-12-15";
+export const LEGAL_UPDATED = "2026-12-16";
 export const OPERATOR_DETAILS = "[Operator legal name, registered address and jurisdiction — to be completed before launch]";
 
 export type LegalDoc = { title: string; sections: { heading: string; paragraphs: string[] }[] };
@@ -21,6 +21,17 @@ export const privacy: LegalDoc = {
         "Security and audit records: account actions such as registration, sign-in, password reset and account deletion are logged with the time and IP address.",
         "Outbound clicks: when you press Apply we record which job was clicked and a keyed hash of your IP address (not the address itself), and your account if you are signed in.",
         "Newsletter and contact: your email address and language if you subscribe, and the name, email and message you send through the contact form.",
+        "Job activity you choose to keep: saved jobs, the last 50 jobs you viewed, the applications you record with their status and notes, and your job alerts and email settings.",
+        "Email records: for each alert, digest or reminder we send, the time, the type of email, the jobs it listed and whether delivery succeeded.",
+      ],
+    },
+    {
+      heading: "Resumes",
+      paragraphs: [
+        "If you upload a resume we store the file privately; only you can download it. Every file is scanned for viruses before we read it, and files that fail the scan are deleted at once.",
+        "We read the text of the resume to suggest profile details. Nothing is added to your profile until you review the suggestions and choose Save to profile.",
+        "AI help is optional and off unless you tick it for an upload. When you tick it, the text of that resume (up to 12,000 characters) is sent to our AI provider to suggest missing details. We record only how many tokens the request used, never its content.",
+        "We keep the text we read from a resume only until you review it, and never longer than 7 days. The file stays until you delete it or delete your account.",
       ],
     },
     {
@@ -33,7 +44,7 @@ export const privacy: LegalDoc = {
     {
       heading: "Who we share it with",
       paragraphs: [
-        "Our hosting provider stores the service's data. Our email provider delivers the emails we send you. They process data only on our instructions.",
+        "Our hosting provider stores the service's data. Our email provider delivers the emails we send you. When you choose AI help for a resume, our AI provider (EURI by Euron) receives that resume's text to return suggestions. They process data only on our instructions.",
         "When you press Apply you leave JobOrbit AI for the employer's own site. What you share there is governed by that employer's privacy policy, not this one.",
       ],
     },
@@ -43,12 +54,14 @@ export const privacy: LegalDoc = {
         "Sessions expire after 14 days (8 hours for administrators). Password-reset links expire after 60 minutes and confirmation links after 48 hours.",
         "When you delete your account we remove your profile and company link immediately, sign you out everywhere and replace your name and email with placeholders. Audit records keep the anonymised account reference so security history stays intact.",
         "Contact messages are kept for up to 24 months. Newsletter records are kept until you unsubscribe.",
+        "Account deletion also removes your resumes and their files, saved and viewed jobs, recorded applications, alerts, email settings and any emails not yet sent. Records of emails already sent keep only the anonymised account reference.",
       ],
     },
     {
       heading: "Your rights",
       paragraphs: [
         "You can view and edit your profile at any time, change your language, and delete your account from Settings. You can also contact us to request a copy of your data, a correction, or to object to processing.",
+        "Alerts, digests and reminders are off unless you turn them on. Every one of these emails has a one-click unsubscribe link, and you can change all of them in Settings.",
       ],
     },
     { heading: "Children", paragraphs: ["JobOrbit AI is not intended for people under 16."] },

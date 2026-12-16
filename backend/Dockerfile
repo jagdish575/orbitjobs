@@ -5,7 +5,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 COPY . .
-RUN useradd --create-home --uid 10001 app && mkdir -p /data/media && chown app /data/media
+RUN useradd --create-home --uid 10001 app && mkdir -p /data/media /data/resumes && chown app /data/media /data/resumes && chmod 700 /data/resumes
 USER app
 # Proxy headers are trusted only from FORWARDED_ALLOW_IPS (uvicorn env var, default 127.0.0.1).
 EXPOSE 8000

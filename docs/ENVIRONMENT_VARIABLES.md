@@ -24,10 +24,16 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `EURI_EMBED_MODEL` | no | `text-embedding-3-small` | embeddings for the last dedup layer |
 | `EURI_TIMEOUT_S` | no | `30` | per request |
 | `EURI_MAX_RETRIES` | no | `3` | attempts per call, with backoff after 429, 5xx, timeouts and network errors; 401 (bad key) and 403 (quota, then paused until the next UTC day) are not retried |
+| `RESUME_ROOT` | yes | `./private/resumes` | private resume files (Docker volume `resumes` at `/data/resumes`); never served by `/api/media` |
+| `CLAMAV_HOST`, `CLAMAV_PORT` | prod | empty, `3310` | clamd for upload scanning; Compose sets `clamav`. Empty with scanning required → uploads answer 503 |
+| `RESUME_SCAN_REQUIRED` | no | `true` | `false` is accepted only with `ENV=development` or `test`; such resumes are marked "not scanned" |
+| `EMAIL_PROVIDER` | no | `smtp` | the only value today. Provider bounce webhooks are not built; permanent SMTP rejections are tracked |
+| `EMAIL_UNSUBSCRIBE_BASE` | no | empty | base URL for unsubscribe links; empty uses `FRONTEND_ORIGIN` |
 | `EURI_PRICE_IN_PER_1K`, `EURI_PRICE_OUT_PER_1K` | no | `0` | USD per 1,000 tokens, for the cost column in `ai_usage`; 0 for free-tier models |
 
 The daily token budget is not an environment variable: admins set it in the console
-(`ai_daily_token_budget`, default 8,000 of the free tier's 10,000).
+(`ai_daily_token_budget`, default 8,000 of the free tier's 10,000). Resume extraction has its own
+share, `ai_resume_daily_tokens` (default 2,000), which discovery cannot spend.
 
 ## Frontend
 

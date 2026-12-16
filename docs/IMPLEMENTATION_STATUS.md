@@ -1,6 +1,43 @@
 # Implementation status
 
-Last updated: 2026-12-16 · Branch `phase-2-discovery` (built on `phase-1-foundation`; neither merged)
+Last updated: 2026-12-16 · Branch `phase-3-candidate` (on `phase-2-discovery` on `phase-1-foundation`; none merged)
+
+## Verification run for Phase 3
+
+| Suite | Result |
+|---|---|
+| Backend pytest | **578 passed, 1 skipped** (the skipped test needs a real clamd; it passes with `CLAMD_TEST_HOST=127.0.0.1:3310`, EICAR detected, clean file passed) |
+| Frontend Vitest | **181 passed** (30-locale completeness includes all new strings) |
+| Playwright e2e | **49 passed** at 1440, 768 and 375 px, with real ClamAV: resume upload → review → profile, match panel, save, apply → track, alert from a search → email in Mailpit → one-click unsubscribe |
+| ESLint / ruff / tsc | clean |
+| `next build` | succeeds, all candidate routes and `/email/unsubscribe` |
+| Migrations | 0005 upgrade → downgrade → upgrade in the test suite |
+| Live AI | one resume extraction with the real EURI key: summary, experience, education and years filled by AI, 591 tokens, 8 s; `ai_usage` holds counts only |
+| Live skills check | the curated list on 552 real jobs: 7.2 skills per job after company boilerplate is removed (12 before, inflated by footers) |
+| Manual browser checks | resume review (en), job page match panel, search with match badges and save buttons, recommended jobs in Arabic (RTL) |
+
+## Phase 3 — Candidate intelligence: done
+
+- [x] Resume upload (PDF, DOCX) with content checks, ClamAV scanning (fails closed), private storage, owner download, 5 per user
+- [x] Rule-based parsing (contact, links, sections in about 10 languages, experience, education, certifications, projects, skills)
+- [x] Opt-in AI help with its own token budget; fields marked as AI suggestions
+- [x] "Review your extracted information before saving." — every field editable, add or replace per list, nothing saved without approval
+- [x] Explainable matching (6 weighted factors, no score without data), match panel and badges, recommended jobs
+- [x] Saved jobs, recently viewed, application tracking, profile projects
+- [x] Job alerts (instant/daily/weekly/off) created from any search
+- [x] Email engine: queue, delivery log, retries, suppression on permanent rejection, opt-in digests and reminders, caps, one-click unsubscribe, welcome and company-verification emails, all 13 emails in 30 locales
+- [x] Privacy policy section on resumes and AI help
+
+### Known limits in Phase 3
+
+- **Bounces and complaints:** provider webhooks are not built (email is configuration only by
+  decision). Permanent SMTP rejections are tracked; bounces reported later by a provider are not.
+- Transactional emails still send inside the request and log failures only to the application
+  log, not to `email_delivery_logs`.
+- Parsing is rule-based; unusual layouts need the opt-in AI or manual editing. Degrees are not
+  scored in matching.
+- The free AI tier allows only a few AI-assisted resumes a day (2,000-token share).
+- Translations of new pages and emails are machine-made, like the rest of the UI.
 
 ## Verification run for Phase 2
 
@@ -85,7 +122,7 @@ Last updated: 2026-12-16 · Branch `phase-2-discovery` (built on `phase-1-founda
 | Employer registration works | ✅ Phase 1 (e2e) |
 | User roles are enforced | ✅ Phase 1 (backend dependencies + tests) |
 | Candidate profile is editable | ✅ Phase 1 (e2e) |
-| Resume upload and parsing work | ⏳ Phase 3 |
+| Resume upload and parsing work | ✅ Phase 3 (e2e with real ClamAV) |
 | English and language switching work | ✅ Phase 1 (e2e incl. RTL) |
 | Job search works | ✅ Phase 1 (e2e) |
 | Company pages work | ✅ Phase 1 |
@@ -100,23 +137,22 @@ Last updated: 2026-12-16 · Branch `phase-2-discovery` (built on `phase-1-founda
 | Admin can manage sources and jobs | ◐ Sources in Phase 2; job moderation Phase 4 |
 | Admin can manage users and companies | ⏳ Phase 4 (admin accounts exist via CLI) |
 | AI API monitoring works | ✅ Phase 2 (`/admin/ai`, usage table; live state shows the revoked key as `auth_failed`) |
-| AI matching works | ⏳ Phase 3 |
-| Email notifications work | ◐ Transactional emails (verify, reset, account exists, password changed, deleted, newsletter confirm) work via SMTP; alerts and digests are Phase 3 |
+| AI matching works | ✅ Phase 3 (explainable rule-based score; AI used for resume extraction) |
+| Email notifications work | ✅ Phase 3 (alerts, digests, reminders, welcome, company verification; e2e through Mailpit); bounce webhooks deferred |
 | Employer dashboard works | ◐ Company status and editing done; job posting and analytics Phase 4 |
 | Subscription architecture exists, billing disabled | ⏳ Phase 5 |
 | AdSense placements ready but disabled | ⏳ Phase 5 |
 | Website is responsive | ✅ e2e overflow checks at 375/768/1440 |
-| Security tests pass | ◐ Phase 1 and 2 security tests pass (incl. SSRF); resume scanning arrives in Phase 3 |
+| Security tests pass | ✅ Phases 1–3 (auth, SSRF, upload checks, malware scan, token scoping, prompt-injection delimiters) |
 | Performance is tested | ⏳ Phase 5 (Lighthouse budgets) |
 | Deployment documentation is complete | ◐ Single-server guide written; CI/CD Phase 5 |
 | Database backups are configured | ⏳ Phase 5 |
 
 ## Blocked on credentials or decisions
 
-- **EURI API key**: the key in the local `.env` has been deleted on EURI's side (calls return
-  401 with "This API key was deleted"). Create a new key at euron.one/euri and set
-  `EURI_API_KEY`. Until then AI gap-filling and the embeddings layer are off; nothing is faked.
-- **SMTP provider** for production email.
+- **EURI API key**: a new key was set on 2026-12-16 and verified (chat and embeddings answer 200).
+- **Email provider** for production (SMTP credentials) and, later, its bounce webhook.
+- **ClamAV** needs about 1.5 GB of RAM on the server.
 - **Operator legal details** for the privacy policy and terms.
 - **Source approval**: all 91 starter boards ship disabled. Someone has to read each board's
   terms and switch on the accepted ones in Admin → Sources.

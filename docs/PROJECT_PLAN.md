@@ -13,8 +13,8 @@ Live status: [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
 | Phase | Scope | State |
 |---|---|---|
 | 1. Foundation and website | Stack, schema, auth, onboarding, candidate and employer profiles, 30 locales, job search and detail, original-URL Apply, public and legal pages, tests | Done (see status) |
-| 2. AI job discovery engine | EURI provider, source adapters (Greenhouse, Lever, Ashby, Remotive, Arbeitnow), SSRF-safe fetcher, extraction, four-layer dedup, verification, Celery schedules, daily 50-job target, admin agent controls, daily report | Not started |
-| 3. Candidate intelligence | Resume upload (PDF/DOCX) and parsing with review-before-save, explainable matching, saved jobs, alerts, application tracking, email notification engine with digests, unsubscribe and bounce handling | Not started |
+| 2. AI job discovery engine | EURI provider, source adapters (Greenhouse, Lever, Ashby; RemoteOK built but blocked until attribution renders), SSRF-safe fetcher, extraction, four-layer dedup, verification, Celery schedules, daily 50-job target, admin agent controls, daily report | Done, branch `phase-2-discovery` (unmerged) |
+| 3. Candidate intelligence | Resume upload (PDF/DOCX) and parsing with review-before-save, explainable matching, saved jobs, alerts, application tracking, email notification engine with digests and unsubscribe (bounce webhooks deferred: email is SMTP configuration only) | Done, branch `phase-3-candidate` (unmerged) |
 | 4. Employer and admin | Employer job posting with validation, recruiter accounts, analytics; super-admin dashboards for users, jobs, companies, agents, AI monitoring, email, audit logs, system health; MFA | Not started |
 | 5. Production launch | SEO (sitemaps, structured data, landing pages), AdSense placements behind a flag, social publishing drafts with approval, subscription data model behind a flag, CI/CD, backups, monitoring, security hardening, performance budgets | Not started |
 

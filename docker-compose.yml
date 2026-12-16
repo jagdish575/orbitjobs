@@ -28,6 +28,19 @@ services:
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:1026:1025", "127.0.0.1:8026:8025"]
 
+  # Virus scanning for resume uploads (clamd over TCP). Uploads are refused while it is down.
+  # Needs about 1–1.5 GB of RAM; the first start downloads signatures and takes a few minutes.
+  clamav:
+    image: clamav/clamav:stable
+    ports: ["127.0.0.1:3310:3310"]
+    volumes: ["clamav:/var/lib/clamav"]
+    healthcheck:
+      test: ["CMD", "clamdcheck.sh"]
+      interval: 60s
+      timeout: 10s
+      start_period: 600s
+      retries: 3
+
   backend:
     build: ./backend
     env_file: [.env]
@@ -37,13 +50,17 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       MEDIA_ROOT: /data/media
+      RESUME_ROOT: /data/resumes
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: "3310"
       # Trust X-Forwarded-For only from containers on the private app network (the frontend
       # proxy). The public-facing proxy must overwrite, not append, X-Forwarded-For.
       FORWARDED_ALLOW_IPS: 172.28.0.0/24
-    volumes: ["media:/data/media"]
+    volumes: ["media:/data/media", "resumes:/data/resumes"]
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
+      clamav: {condition: service_started}
     ports: ["127.0.0.1:8000:8000"]
     profiles: ["app"]
 
@@ -95,3 +112,5 @@ volumes:
   pgdata:
   redisdata:
   media:
+  resumes:   # private: never served; owner downloads go through the API
+  clamav:

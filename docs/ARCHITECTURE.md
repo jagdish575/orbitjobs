@@ -28,6 +28,8 @@ Celery beat ──► Celery worker ──► employer ATS feeds (Greenhouse, Le
 | `backend/app/services` | business logic: auth, profiles, companies, job search, uploads, audit |
 | `backend/app/api` | thin FastAPI routers |
 | `backend/app/cli.py` | operator commands: `create-admin`, `e2e-fixtures`, `seed-sources`, `check-sources` |
+| `backend/app/resume`, `backend/app/notifications` | resume checks, scanning, storage and parsing; email queue, sender, tokens and producers |
+| `backend/app/data/skills.json` | the curated skill list used for job tags and matching |
 | `backend/app/data/starter_sources.json` | 91 public employer job boards, checked live on 2026-12-16, loaded disabled |
 | `backend/alembic` | migrations |
 | `backend/agents` | discovery: SSRF-safe fetcher (`net.py`), source adapters, normalisation, classification, dedup, apply-link verification, the pipeline, daily report |
@@ -101,3 +103,29 @@ verify (hourly): active jobs re-checked after verify_interval_minutes; 2 × gone
   when the next run starts. After 3 AI calls in a row fail, the run stops calling AI.
 - **The LLM only returns data.** Its JSON is validated field by field; it never runs SQL,
   changes permissions or deletes jobs.
+
+## Candidate intelligence (Phase 3)
+
+```
+upload ─► content checks (PDF/DOCX by bytes; no scripts, macros, encryption, zip bombs)
+       ─► ClamAV (clamd INSTREAM; refused with 503 while it is down) ─► private file store
+       ─► text (pypdf / python-docx) ─► rule parser (sections in ~10 languages, curated skills)
+       ─► optional AI help (opt-in per upload, own 2,000-token budget, one 20 s attempt)
+       ─► extraction shown for review ─► only ticked fields are written to the profile
+```
+
+- **Skills.** 735 curated skills with aliases (`app/data/skills.json`). Only these tag jobs, at the
+  end of each discovery run. Sentences repeated across most of a company's jobs (footers, legal
+  text) are ignored, so they never become requirements.
+- **Matching** (`app/services/matching.py`) is pure Python: skills 40, title 20, experience 15,
+  location/workplace 15, employment 5, salary 5. A factor needs data on both sides; with fewer
+  than two factors there is no score. Recommendations score the 2,000 newest open jobs and are
+  cached in Redis for 10 minutes per profile.
+- **Email engine** (`app/notifications/`): producers queue rows in `email_notifications` with a
+  dedupe key; a Celery task sends them every minute, logs each attempt, retries after 1, 5 and
+  30 minutes, and suppresses an address after a 550/551/553 rejection. Account mail is sent
+  straight away; everything else is opt-in, capped at 4 a day, never repeats a job, and carries a
+  one-click unsubscribe (RFC 8058). Bodies come from `backend/app/locales/<locale>.json`.
+- **Schedules (UTC):** emails every minute, instant alerts every 15 minutes, daily alerts and
+  digests 07:00, weekly Monday 07:00, reminders hourly, resume text wipe 03:00, skill backfill
+  04:00.

@@ -1,6 +1,6 @@
 # Database schema
 
-PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`, `0003_discovery`, `0004_review_reason`).
+PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`, `0003_discovery`, `0004_review_reason`, `0005_candidate`).
 Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `timestamptz`.
 
 ## Phase 1 tables
@@ -11,7 +11,7 @@ Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `tim
 | `user_roles` | role grants | `role` (candidate/employer/admin/super_admin), `UNIQUE(user_id, role)` |
 | `user_sessions` | sign-in sessions | `token_hash UNIQUE` (SHA-256 of the cookie value), `ip inet`, `user_agent`, `is_admin_session`, `expires_at`, `revoked_at` |
 | `auth_tokens` | email verification and password reset | `purpose`, `token_hash UNIQUE`, `expires_at` (48 h / 60 min), `used_at` (single use) |
-| `candidate_profiles` | candidate profile, one per user | headline, phone, country (ISO-3166 alpha-2), city, title, years, summary, `experience/education/certifications jsonb`, links, preference arrays, salary preference, availability, `photo_key`, `resume_file_key` (Phase 3) |
+| `candidate_profiles` | candidate profile, one per user | headline, phone, country (ISO-3166 alpha-2), city, title, years, summary, `experience/education/certifications jsonb`, links, preference arrays, salary preference, availability, `photo_key`, `resume_file_key` (unused), `projects jsonb` (0005) |
 | `skills` | skill vocabulary | `slug UNIQUE` (case/space-insensitive, keeps `+ # .` so C++ ≠ C) |
 | `candidate_skills` | profile ↔ skill | composite PK |
 | `companies` | employer organisations | `slug UNIQUE`, website, industry, country, city, description, `logo_key`, `verification_status` (unverified/pending/verified/rejected), trigram index on `name` |
@@ -41,6 +41,24 @@ Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `tim
 `jobs` gains `published_at`, `source_id` (FK `fk_jobs_source_id`) and `external_id`, and in
 migration 0004 `review_reason` (`duplicate`, `apply_blocked`, `verify_errors`; null outside `needs_review`).
 
+## Phase 3 tables (migration 0005)
+
+| Table | Purpose | Notable columns and constraints |
+|---|---|---|
+| `resumes` | uploaded files (stored under `RESUME_ROOT`, never served publicly) | `file_key UNIQUE`, `original_name`, `mime`, `size_bytes`, `scan_status` (clean/skipped), `is_primary` |
+| `resume_extractions` | parsed suggestions for review | `resume_id UNIQUE`, `fields jsonb`, `sources jsonb` (rules/ai per field), `raw_text` (wiped after review or 7 days), `ai_used`, `ai_unavailable`, `status` (pending/applied/discarded) |
+| `saved_jobs`, `job_views` | saved and recently viewed jobs | PK `(user_id, job_id)`; views trimmed to the last 50 |
+| `job_applications` | the candidate's own tracker | `UNIQUE(user_id, job_id)`, `status` (applied/interviewing/offer/rejected/withdrawn), `notes ≤2000` |
+| `job_alerts` | saved searches | `query jsonb` (search filters), `frequency` (instant/daily/weekly/off), `min_match`, `last_run_at` |
+| `notification_preferences` | one row per user, opt-in defaults | `digest` off/daily/weekly (default off), `reminders` (default false), `alert_default`, `reminders_sent`, `last_reminder_at` |
+| `email_notifications` | the outgoing queue | `dedupe_key UNIQUE`, `kind`, `locale`, `context jsonb`, `transactional`, `status` (queued/sent/failed/suppressed/skipped), `attempts`, `scheduled_for`, `sent_at` |
+| `email_delivery_logs` | every send attempt | `smtp_code`, `message`, `latency_ms` |
+| `email_suppressions` | addresses that rejected mail permanently | `email citext UNIQUE`, `reason` |
+| `notification_jobs` | jobs already emailed to a user | PK `(user_id, job_id)` |
+
+`jobs.skills_version` and `agent_configurations.ai_resume_daily_tokens` (default 2,000) are added
+in the same migration.
+
 ## Indexes on `jobs`
 
 GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `country`;
@@ -56,8 +74,6 @@ GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `cou
 
 ## Tables planned for later phases
 
-Phase 3: `resumes`, `resume_extractions`, `saved_jobs`, `job_alerts`,
-`job_applications`, `notification_preferences`, `email_notifications`, `email_delivery_logs`.
 Phase 4–5: `system_settings`, `subscription_plans`, `subscriptions`, `billing_records`,
 `advertising_settings`, `social_posts`. Each arrives with the migration of the phase that uses it.
 

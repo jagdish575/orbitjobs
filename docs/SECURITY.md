@@ -40,10 +40,21 @@
 | Company identity | discovered jobs never attach to an unverified employer-registered company, so a look-alike sign-up cannot take over a real employer's listings | `agents/pipeline.py` |
 | Job descriptions | HTML from feeds converted to plain text before storage; rendered as text | `agents/normalize.py` |
 
-## Planned
+## Implemented in Phase 3
 
-- **Phase 3:** PDF/DOCX validation and malware scanning (ClamAV) for resumes, resume content
-  excluded from logs, retention rules.
+| Area | Control | Where |
+|---|---|---|
+| Resume files | type decided by content, ≤ 5 MB; PDFs with JavaScript, launch actions, embedded files, RichMedia or XFA refused; encrypted PDFs and > 50 pages refused; DOCX with macros, > 1,000 entries, > 50 MB uncompressed (from headers, never by unpacking) or unsafe paths refused | `app/resume/files.py` |
+| Malware | every upload scanned by clamd before it is read or stored; an infected file is dropped; uploads fail closed (503) when the scanner is down or not configured — only development and test may switch scanning off, and such files are labelled "not scanned" | `app/resume/clamav.py`, `core/config.py` |
+| Storage | resumes under `RESUME_ROOT` (outside media, mode 0600), random names, owner-only download as an attachment with `nosniff`; deleted with the resume or the account | `app/resume/storage.py`, `api/resumes.py` |
+| Resume privacy | resume text never logged (errors carry codes); text wiped after review or 7 days; AI help opt-in per upload; `ai_usage` stores counts only | `services/resumes.py`, `ai_engine/` |
+| Prompt injection | resume text sent inside `<resume>` delimiters, capped at 12,000 characters, with a system prompt saying it is data; answers validated field by field and entry by entry | `ai_engine/services.py`, `ai_engine/schemas.py` |
+| Profile changes | nothing from a resume reaches the profile without the candidate's apply request; the same profile validation applies | `services/resumes.py` |
+| Unsubscribe tokens | HMAC-signed (SECRET_KEY) user + kind + scope; an alert scope is checked against its owner; tampered tokens → 400 | `app/notifications/tokens.py`, `api/email.py` |
+| Email abuse | opt-in by default, at most 4 non-transactional emails a user a day and one instant alert an hour, never the same job twice, nothing for unverified or suppressed addresses | `app/notifications/` |
+| Company identity | discovered jobs never attach to an unverified employer-registered company | `agents/pipeline.py` |
+
+## Planned
 - **Phase 4:** separate admin sign-in, TOTP MFA, shorter admin sessions (already 8 h), admin
   action audit views.
 - **Phase 5:** CSP with nonces, dependency scanning in CI (`pip-audit`, `npm audit`), backups
