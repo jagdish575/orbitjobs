@@ -40,6 +40,15 @@ def test_upgrade_then_downgrade_roundtrip():
         "newsletter_subscribers",
         "contact_messages",
         "audit_logs",
+        "job_sources",
+        "job_source_records",
+        "job_duplicates",
+        "job_processing_logs",
+        "job_verification_logs",
+        "agent_configurations",
+        "agent_runs",
+        "agent_logs",
+        "ai_usage",
     }
     assert expected <= tables
     command.downgrade(cfg, "base")

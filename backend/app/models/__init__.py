@@ -1,4 +1,18 @@
 from app.models.company import Company, EmployerProfile, VerificationStatus
+from app.models.discovery import (
+    AgentConfiguration,
+    AgentLog,
+    AgentRun,
+    AgentState,
+    AiUsage,
+    JobDuplicate,
+    JobProcessingLog,
+    JobSource,
+    JobSourceRecord,
+    JobVerificationLog,
+    RecordStatus,
+    SourceKind,
+)
 from app.models.job import (
     PUBLIC_STATUSES,
     VISIBLE_DETAIL_STATUSES,
@@ -15,6 +29,18 @@ from app.models.profile import CandidateProfile, CandidateSkill, Skill
 from app.models.user import AuthToken, Role, TokenPurpose, User, UserRole, UserSession, UserStatus
 
 __all__ = [
+    "AgentConfiguration",
+    "AgentLog",
+    "AgentRun",
+    "AgentState",
+    "AiUsage",
+    "JobDuplicate",
+    "JobProcessingLog",
+    "JobSource",
+    "JobSourceRecord",
+    "JobVerificationLog",
+    "RecordStatus",
+    "SourceKind",
     "AuditLog",
     "AuthToken",
     "CandidateProfile",

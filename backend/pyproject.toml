@@ -16,10 +16,19 @@ dependencies = [
   "httpx==0.29.0",
   "python-multipart>=0.0.20",
   "pillow>=11",
+  "celery[redis]==5.7.0",
+  "rapidfuzz==3.14.7",
+  "beautifulsoup4==4.15.0",
+  "lxml==6.2.1",
 ]
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff>=0.9", "mypy>=1.15"]
+dev = [
+    "pytest==9.2.0",
+    "ruff>=0.9",
+    "mypy>=1.15",
+    "respx==0.23.1",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
