@@ -2,9 +2,11 @@
 
 import uuid
 from datetime import UTC, date, datetime
+from typing import Literal
 
 import redis
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -493,3 +495,63 @@ def report(
     out["day"] = data.day.isoformat()
     out["ai_cost_usd"] = float(data.ai_cost_usd)
     return out
+
+
+# -- company verification (pulled forward from Phase 4 so its email is real) --------------------
+
+
+class CompanyVerificationIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: Literal["verified", "rejected"]
+    note: str | None = Field(default=None, max_length=500)
+
+
+@router.patch("/companies/{company_id}/verification")
+def verify_company(
+    company_id: uuid.UUID,
+    body: CompanyVerificationIn,
+    request: Request,
+    user: User = Depends(admin_only),
+    db: Session = Depends(get_db),
+):
+    from app.core.config import get_settings
+    from app.models import Company, EmployerProfile
+    from app.notifications.queue import enqueue
+
+    company = db.get(Company, company_id)
+    if company is None:
+        raise HTTPException(404)
+    company.verification_status = body.status
+    changed_at = datetime.now(UTC).isoformat(timespec="seconds")
+    origin = get_settings().FRONTEND_ORIGIN
+    employers = db.scalars(
+        select(User)
+        .join(EmployerProfile, EmployerProfile.user_id == User.id)
+        .where(EmployerProfile.company_id == company.id)
+    ).all()
+    for employer in employers:
+        locale = employer.preferred_locale or "en"
+        link = (
+            f"{origin}/{locale}/companies/{company.slug}"
+            if body.status == "verified"
+            else f"{origin}/{locale}/employer/company"
+        )
+        enqueue(
+            db,
+            user=employer,
+            kind=f"company_{body.status}",
+            context={"company": company.name, "note": body.note or "", "link": link},
+            dedupe_key=f"company:{company.id}:{body.status}:{changed_at}:{employer.id}",
+        )
+    audit(
+        db,
+        "company.verification",
+        actor_id=user.id,
+        target_type="company",
+        target_id=str(company.id),
+        ip=client_ip(request),
+        status=body.status,
+    )
+    db.commit()
+    return {"id": str(company.id), "verification_status": body.status, "notified": len(employers)}

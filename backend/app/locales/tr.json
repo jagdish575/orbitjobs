@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Merhaba {name},",
+    "or_paste": "Ya da bu bağlantıyı yapıştırın:",
+    "footer_account": "Bu e-postayı JobOrbit AI hesabınızdaki bir işlem nedeniyle aldınız.",
+    "footer_requested": "Bu e-postayı JobOrbit AI ayarlarınızda istediğiniz için alıyorsunuz.",
+    "unsubscribe": "Bu e-postalardan çık",
+    "preferences": "E-posta tercihleri",
+    "view_job": "İlanı gör",
+    "match": "%{percent} eşleşme"
+  },
+  "verify_email": {
+    "subject": "JobOrbit AI için e-postanızı onaylayın",
+    "intro": "JobOrbit AI hesabınızın kurulumunu tamamlamak için e-posta adresinizi onaylayın.",
+    "cta": "E-postayı onayla",
+    "note": "Bu bağlantı 48 saat içinde geçersiz olur. Hesap oluşturmadıysanız bu e-postayı yok sayın."
+  },
+  "account_exists": {
+    "subject": "Zaten bir JobOrbit AI hesabınız var",
+    "intro": "Birisi bu e-posta adresiyle JobOrbit AI hesabı açmaya çalıştı ama zaten bir hesabınız var.",
+    "cta": "Giriş yap",
+    "reset": "Şifrenizi mi unuttunuz? Buradan sıfırlayın:",
+    "note": "Bu siz değilseniz bir şey yapmanıza gerek yok."
+  },
+  "reset_password": {
+    "subject": "JobOrbit AI şifrenizi sıfırlayın",
+    "intro": "JobOrbit AI şifrenizi bu bağlantıyla sıfırlayın.",
+    "cta": "Şifreyi sıfırla",
+    "note": "60 dakika içinde geçersiz olur ve bir kez çalışır. Bunu siz istemediyseniz bu e-postayı yok sayın."
+  },
+  "password_changed": {
+    "subject": "JobOrbit AI şifreniz değiştirildi",
+    "intro": "JobOrbit AI şifreniz az önce değiştirildi ve tüm cihazlarda oturum kapatıldı.",
+    "note": "Bu siz değilseniz şifrenizi hemen sıfırlayın:"
+  },
+  "account_deleted": {
+    "subject": "JobOrbit AI hesabınız silindi",
+    "intro": "JobOrbit AI hesabınız silindi ve profil verileriniz kaldırıldı."
+  },
+  "newsletter_confirm": {
+    "subject": "JobOrbit AI bülten aboneliğinizi onaylayın",
+    "intro": "JobOrbit AI bültenine aboneliğinizi onaylayın.",
+    "cta": "Aboneliği onayla",
+    "note": "Kaydolmadıysanız bu e-postayı yok sayın."
+  },
+  "welcome": {
+    "subject": "JobOrbit AI'ya hoş geldiniz",
+    "intro": "E-postanız onaylandı. JobOrbit AI'dan en iyi şekilde yararlanmak için:",
+    "step1": "Profilinizi bir dakikada doldurmak için özgeçmişinizi yükleyin.",
+    "step2": "Her ilanın size ne kadar uyduğunu görmek için becerilerinizi ekleyin.",
+    "step3": "Yeni ilanları e-postayla almak için bir uyarı oluşturun.",
+    "cta": "Panelinizi açın"
+  },
+  "job_alert": {
+    "subject": "“{alert}” için yeni ilanlar",
+    "intro": "“{alert}” uyarınıza uyan yeni ilanlar: {count}",
+    "cta": "Tüm sonuçları gör"
+  },
+  "digest_daily": {
+    "subject": "Bugün profilinize uyan ilanlar",
+    "intro": "Bugün profilinize uyan yeni ilanlar: {count}",
+    "cta": "Önerilen ilanları gör"
+  },
+  "digest_weekly": {
+    "subject": "Bu hafta profilinize uyan ilanlar",
+    "intro": "Bu hafta profilinize uyan yeni ilanlar: {count}",
+    "cta": "Önerilen ilanları gör"
+  },
+  "profile_reminder": {
+    "subject": "JobOrbit AI profilinizi tamamlayın",
+    "intro": "Profiliniz %{percent} tamamlandı. Eksiksiz bir profil daha iyi eşleşmeler sağlar.",
+    "cta": "Profilinizi tamamlayın"
+  },
+  "company_verified": {
+    "subject": "{company}, JobOrbit AI'da doğrulandı",
+    "intro": "İyi haber: {company} artık doğrulandı ve şirket sayfasında doğrulama rozeti görünüyor.",
+    "cta": "Şirket sayfasını gör"
+  },
+  "company_rejected": {
+    "subject": "{company} doğrulanamadı",
+    "intro": "{company} henüz doğrulanamadı.",
+    "reason": "Neden: {note}",
+    "cta": "Şirket bilgilerini güncelle"
+  }
+}

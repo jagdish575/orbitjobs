@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Hej {name},",
+    "or_paste": "Eller indsæt dette link:",
+    "footer_account": "Du modtager dette på grund af aktivitet på din JobOrbit AI-konto.",
+    "footer_requested": "Du modtager dette, fordi du har bedt om det i dine JobOrbit AI-indstillinger.",
+    "unsubscribe": "Afmeld disse e-mails",
+    "preferences": "E-mailindstillinger",
+    "view_job": "Se job",
+    "match": "{percent} % match"
+  },
+  "verify_email": {
+    "subject": "Bekræft din e-mail til JobOrbit AI",
+    "intro": "Bekræft din e-mailadresse for at gøre din JobOrbit AI-konto færdig.",
+    "cta": "Bekræft e-mail",
+    "note": "Linket udløber om 48 timer. Hvis du ikke har oprettet en konto, kan du se bort fra denne e-mail."
+  },
+  "account_exists": {
+    "subject": "Du har allerede en JobOrbit AI-konto",
+    "intro": "Nogen forsøgte at oprette en JobOrbit AI-konto med denne e-mailadresse, men du har allerede en.",
+    "cta": "Log ind",
+    "reset": "Glemt din adgangskode? Nulstil den her:",
+    "note": "Hvis det ikke var dig, skal du ikke gøre noget."
+  },
+  "reset_password": {
+    "subject": "Nulstil din JobOrbit AI-adgangskode",
+    "intro": "Nulstil din JobOrbit AI-adgangskode med dette link.",
+    "cta": "Nulstil adgangskode",
+    "note": "Det udløber om 60 minutter og virker én gang. Hvis du ikke har bedt om det, kan du se bort fra denne e-mail."
+  },
+  "password_changed": {
+    "subject": "Din JobOrbit AI-adgangskode er ændret",
+    "intro": "Din JobOrbit AI-adgangskode er netop blevet ændret, og alle enheder er logget ud.",
+    "note": "Hvis det ikke var dig, så nulstil din adgangskode med det samme:"
+  },
+  "account_deleted": {
+    "subject": "Din JobOrbit AI-konto er slettet",
+    "intro": "Din JobOrbit AI-konto er slettet, og dine profildata er fjernet."
+  },
+  "newsletter_confirm": {
+    "subject": "Bekræft dit abonnement på JobOrbit AI-nyhedsbrevet",
+    "intro": "Bekræft dit abonnement på JobOrbit AI-nyhedsbrevet.",
+    "cta": "Bekræft abonnement",
+    "note": "Hvis du ikke har tilmeldt dig, kan du se bort fra denne e-mail."
+  },
+  "welcome": {
+    "subject": "Velkommen til JobOrbit AI",
+    "intro": "Din e-mail er bekræftet. Sådan får du mest ud af JobOrbit AI:",
+    "step1": "Upload dit cv for at udfylde din profil på et minut.",
+    "step2": "Tilføj dine kompetencer for at se, hvor godt hvert job passer til dig.",
+    "step3": "Opret en jobagent for at få nye job på e-mail.",
+    "cta": "Åbn dit dashboard"
+  },
+  "job_alert": {
+    "subject": "Nye job til “{alert}”",
+    "intro": "Nye job til din jobagent “{alert}”: {count}",
+    "cta": "Se alle resultater"
+  },
+  "digest_daily": {
+    "subject": "Dagens job, der passer til din profil",
+    "intro": "Nye job, der passer til din profil i dag: {count}",
+    "cta": "Se anbefalede job"
+  },
+  "digest_weekly": {
+    "subject": "Ugens job, der passer til din profil",
+    "intro": "Nye job, der passer til din profil i denne uge: {count}",
+    "cta": "Se anbefalede job"
+  },
+  "profile_reminder": {
+    "subject": "Gør din JobOrbit AI-profil færdig",
+    "intro": "Din profil er {percent} % udfyldt. En komplet profil giver bedre match.",
+    "cta": "Udfyld din profil"
+  },
+  "company_verified": {
+    "subject": "{company} er verificeret på JobOrbit AI",
+    "intro": "Gode nyheder: {company} er nu verificeret, og virksomhedssiden viser verificeringsmærket.",
+    "cta": "Se virksomhedssiden"
+  },
+  "company_rejected": {
+    "subject": "{company} kunne ikke verificeres",
+    "intro": "Vi kunne endnu ikke verificere {company}.",
+    "reason": "Årsag: {note}",
+    "cta": "Opdater virksomhedsoplysninger"
+  }
+}

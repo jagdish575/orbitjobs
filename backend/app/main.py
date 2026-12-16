@@ -8,6 +8,7 @@ from app.api import (
     candidate,
     candidate_jobs,
     companies,
+    email,
     employer,
     health,
     jobs,
@@ -38,7 +39,7 @@ def create_app() -> FastAPI:
         docs_url="/api/docs" if settings.ENV != "production" else None,
         openapi_url="/api/openapi.json" if settings.ENV != "production" else None,
     )
-    app.add_middleware(CSRFMiddleware)
+    app.add_middleware(CSRFMiddleware, exempt_paths={email.UNSUBSCRIBE_PATH})
     app.add_middleware(NulByteGuard)
     app.add_middleware(
         CORSMiddleware,
@@ -66,6 +67,7 @@ def create_app() -> FastAPI:
         candidate,
         candidate_jobs,
         resumes,
+        email,
         employer,
         media,
         jobs,

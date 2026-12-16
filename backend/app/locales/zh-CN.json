@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "{name}，你好：",
+    "or_paste": "或粘贴此链接：",
+    "footer_account": "你收到这封邮件，是因为你的 JobOrbit AI 账户有相关操作。",
+    "footer_requested": "你收到这封邮件，是因为你在 JobOrbit AI 设置中选择了接收。",
+    "unsubscribe": "退订此类邮件",
+    "preferences": "邮件偏好设置",
+    "view_job": "查看职位",
+    "match": "匹配度 {percent}%"
+  },
+  "verify_email": {
+    "subject": "确认你在 JobOrbit AI 的邮箱",
+    "intro": "请确认你的邮箱地址，以完成 JobOrbit AI 账户设置。",
+    "cta": "确认邮箱",
+    "note": "此链接 48 小时后失效。如果你没有创建账户，请忽略此邮件。"
+  },
+  "account_exists": {
+    "subject": "你已经有 JobOrbit AI 账户",
+    "intro": "有人尝试用此邮箱创建 JobOrbit AI 账户，但你已经有一个账户。",
+    "cta": "登录",
+    "reset": "忘记密码？在这里重置：",
+    "note": "如果不是你本人操作，无需处理。"
+  },
+  "reset_password": {
+    "subject": "重置你的 JobOrbit AI 密码",
+    "intro": "通过此链接重置你的 JobOrbit AI 密码。",
+    "cta": "重置密码",
+    "note": "链接 60 分钟后失效，且只能使用一次。如果你没有申请，请忽略此邮件。"
+  },
+  "password_changed": {
+    "subject": "你的 JobOrbit AI 密码已更改",
+    "intro": "你的 JobOrbit AI 密码刚刚被更改，所有设备均已退出登录。",
+    "note": "如果不是你本人操作，请立即重置密码："
+  },
+  "account_deleted": {
+    "subject": "你的 JobOrbit AI 账户已删除",
+    "intro": "你的 JobOrbit AI 账户已删除，个人资料数据已清除。"
+  },
+  "newsletter_confirm": {
+    "subject": "确认订阅 JobOrbit AI 简报",
+    "intro": "请确认你对 JobOrbit AI 简报的订阅。",
+    "cta": "确认订阅",
+    "note": "如果你没有订阅，请忽略此邮件。"
+  },
+  "welcome": {
+    "subject": "欢迎使用 JobOrbit AI",
+    "intro": "你的邮箱已确认。这样使用 JobOrbit AI 效果最好：",
+    "step1": "上传简历，一分钟填好个人资料。",
+    "step2": "添加技能，查看每个职位与你的匹配程度。",
+    "step3": "创建提醒，通过邮件接收新职位。",
+    "cta": "打开你的控制台"
+  },
+  "job_alert": {
+    "subject": "“{alert}”的新职位",
+    "intro": "与提醒“{alert}”匹配的新职位：{count} 个",
+    "cta": "查看全部结果"
+  },
+  "digest_daily": {
+    "subject": "今天与你的资料匹配的职位",
+    "intro": "今天与你的资料匹配的新职位：{count} 个",
+    "cta": "查看推荐职位"
+  },
+  "digest_weekly": {
+    "subject": "本周与你的资料匹配的职位",
+    "intro": "本周与你的资料匹配的新职位：{count} 个",
+    "cta": "查看推荐职位"
+  },
+  "profile_reminder": {
+    "subject": "完善你的 JobOrbit AI 资料",
+    "intro": "你的资料已完成 {percent}%。资料越完整，匹配越准确。",
+    "cta": "完善资料"
+  },
+  "company_verified": {
+    "subject": "{company} 已在 JobOrbit AI 通过认证",
+    "intro": "好消息：{company} 已通过认证，公司页面会显示认证标识。",
+    "cta": "查看公司页面"
+  },
+  "company_rejected": {
+    "subject": "{company} 未能通过认证",
+    "intro": "我们暂时无法认证 {company}。",
+    "reason": "原因：{note}",
+    "cta": "更新公司信息"
+  }
+}

@@ -1,6 +1,0 @@
-Hi $name,
-
-Confirm your email address to finish setting up your JobOrbit AI account:
-$link
-
-This link expires in 48 hours. If you did not create an account, ignore this email.

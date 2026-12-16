@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "{name} 様",
+    "or_paste": "またはこのリンクを貼り付けてください：",
+    "footer_account": "このメールは、JobOrbit AI アカウントでの操作によりお送りしています。",
+    "footer_requested": "このメールは、JobOrbit AI の設定でご希望いただいたためお送りしています。",
+    "unsubscribe": "これらのメールの配信を停止",
+    "preferences": "メール設定",
+    "view_job": "求人を見る",
+    "match": "マッチ度 {percent}%"
+  },
+  "verify_email": {
+    "subject": "JobOrbit AI のメールアドレスを確認してください",
+    "intro": "JobOrbit AI アカウントの設定を完了するには、メールアドレスを確認してください。",
+    "cta": "メールアドレスを確認",
+    "note": "このリンクの有効期限は48時間です。アカウントを作成していない場合は、このメールを無視してください。"
+  },
+  "account_exists": {
+    "subject": "JobOrbit AI アカウントはすでにお持ちです",
+    "intro": "このメールアドレスで JobOrbit AI アカウントの作成が試みられましたが、すでにアカウントをお持ちです。",
+    "cta": "ログイン",
+    "reset": "パスワードをお忘れですか？こちらから再設定できます：",
+    "note": "心当たりがない場合は、何もする必要はありません。"
+  },
+  "reset_password": {
+    "subject": "JobOrbit AI のパスワードを再設定",
+    "intro": "このリンクから JobOrbit AI のパスワードを再設定してください。",
+    "cta": "パスワードを再設定",
+    "note": "有効期限は60分で、1回だけ使えます。リクエストしていない場合は、このメールを無視してください。"
+  },
+  "password_changed": {
+    "subject": "JobOrbit AI のパスワードが変更されました",
+    "intro": "JobOrbit AI のパスワードが変更され、すべての端末からログアウトしました。",
+    "note": "心当たりがない場合は、すぐにパスワードを再設定してください："
+  },
+  "account_deleted": {
+    "subject": "JobOrbit AI アカウントを削除しました",
+    "intro": "JobOrbit AI アカウントを削除し、プロフィールのデータを消去しました。"
+  },
+  "newsletter_confirm": {
+    "subject": "JobOrbit AI ニュースレターの購読を確認してください",
+    "intro": "JobOrbit AI ニュースレターの購読を確認してください。",
+    "cta": "購読を確認",
+    "note": "登録した覚えがない場合は、このメールを無視してください。"
+  },
+  "welcome": {
+    "subject": "JobOrbit AI へようこそ",
+    "intro": "メールアドレスの確認が完了しました。JobOrbit AI を最大限に活用するには：",
+    "step1": "履歴書をアップロードすると、1分でプロフィールが入力できます。",
+    "step2": "スキルを追加すると、各求人とのマッチ度がわかります。",
+    "step3": "アラートを作成すると、新着求人がメールで届きます。",
+    "cta": "ダッシュボードを開く"
+  },
+  "job_alert": {
+    "subject": "「{alert}」の新着求人",
+    "intro": "アラート「{alert}」に一致する新着求人：{count}件",
+    "cta": "すべての結果を見る"
+  },
+  "digest_daily": {
+    "subject": "今日のプロフィールに合う求人",
+    "intro": "今日のプロフィールに合う新着求人：{count}件",
+    "cta": "おすすめの求人を見る"
+  },
+  "digest_weekly": {
+    "subject": "今週のプロフィールに合う求人",
+    "intro": "今週のプロフィールに合う新着求人：{count}件",
+    "cta": "おすすめの求人を見る"
+  },
+  "profile_reminder": {
+    "subject": "JobOrbit AI のプロフィールを完成させましょう",
+    "intro": "プロフィールの完成度は {percent}% です。完成したプロフィールほどマッチ精度が上がります。",
+    "cta": "プロフィールを完成させる"
+  },
+  "company_verified": {
+    "subject": "{company} は JobOrbit AI で認証されました",
+    "intro": "朗報です。{company} は認証済みとなり、企業ページに認証バッジが表示されます。",
+    "cta": "企業ページを見る"
+  },
+  "company_rejected": {
+    "subject": "{company} を認証できませんでした",
+    "intro": "現時点では {company} を認証できませんでした。",
+    "reason": "理由：{note}",
+    "cta": "企業情報を更新"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Ciao {name},",
+    "or_paste": "Oppure incolla questo link:",
+    "footer_account": "Ricevi questa email per un’attività sul tuo account JobOrbit AI.",
+    "footer_requested": "Ricevi questa email perché l’hai richiesta nelle impostazioni di JobOrbit AI.",
+    "unsubscribe": "Annulla l’iscrizione a queste email",
+    "preferences": "Preferenze email",
+    "view_job": "Vedi offerta",
+    "match": "Corrispondenza {percent}%"
+  },
+  "verify_email": {
+    "subject": "Conferma la tua email per JobOrbit AI",
+    "intro": "Conferma il tuo indirizzo email per completare la configurazione del tuo account JobOrbit AI.",
+    "cta": "Conferma email",
+    "note": "Questo link scade tra 48 ore. Se non hai creato un account, ignora questa email."
+  },
+  "account_exists": {
+    "subject": "Hai già un account JobOrbit AI",
+    "intro": "Qualcuno ha provato a creare un account JobOrbit AI con questo indirizzo email, ma ne hai già uno.",
+    "cta": "Accedi",
+    "reset": "Password dimenticata? Reimpostala qui:",
+    "note": "Se non sei stato tu, non devi fare nulla."
+  },
+  "reset_password": {
+    "subject": "Reimposta la tua password JobOrbit AI",
+    "intro": "Reimposta la tua password JobOrbit AI con questo link.",
+    "cta": "Reimposta password",
+    "note": "Scade tra 60 minuti e funziona una sola volta. Se non l’hai richiesto, ignora questa email."
+  },
+  "password_changed": {
+    "subject": "La tua password JobOrbit AI è stata modificata",
+    "intro": "La tua password JobOrbit AI è appena stata modificata e tutti i dispositivi sono stati disconnessi.",
+    "note": "Se non sei stato tu, reimposta subito la password:"
+  },
+  "account_deleted": {
+    "subject": "Il tuo account JobOrbit AI è stato eliminato",
+    "intro": "Il tuo account JobOrbit AI è stato eliminato e i dati del profilo sono stati rimossi."
+  },
+  "newsletter_confirm": {
+    "subject": "Conferma l’iscrizione alla newsletter di JobOrbit AI",
+    "intro": "Conferma la tua iscrizione alla newsletter di JobOrbit AI.",
+    "cta": "Conferma iscrizione",
+    "note": "Se non ti sei iscritto, ignora questa email."
+  },
+  "welcome": {
+    "subject": "Benvenuto su JobOrbit AI",
+    "intro": "La tua email è confermata. Ecco come sfruttare al meglio JobOrbit AI:",
+    "step1": "Carica il tuo curriculum per compilare il profilo in un minuto.",
+    "step2": "Aggiungi le tue competenze per vedere quanto ogni offerta fa per te.",
+    "step3": "Crea un avviso per ricevere le nuove offerte via email.",
+    "cta": "Apri la tua dashboard"
+  },
+  "job_alert": {
+    "subject": "Nuove offerte per “{alert}”",
+    "intro": "Nuove offerte per il tuo avviso “{alert}”: {count}",
+    "cta": "Vedi tutti i risultati"
+  },
+  "digest_daily": {
+    "subject": "Le offerte di oggi adatte al tuo profilo",
+    "intro": "Nuove offerte per il tuo profilo oggi: {count}",
+    "cta": "Vedi le offerte consigliate"
+  },
+  "digest_weekly": {
+    "subject": "Le offerte della settimana adatte al tuo profilo",
+    "intro": "Nuove offerte per il tuo profilo questa settimana: {count}",
+    "cta": "Vedi le offerte consigliate"
+  },
+  "profile_reminder": {
+    "subject": "Completa il tuo profilo JobOrbit AI",
+    "intro": "Il tuo profilo è completo al {percent}%. Un profilo completo ti dà corrispondenze migliori.",
+    "cta": "Completa il profilo"
+  },
+  "company_verified": {
+    "subject": "{company} è verificata su JobOrbit AI",
+    "intro": "Buone notizie: {company} ora è verificata e la sua pagina mostra il badge di verifica.",
+    "cta": "Vedi la pagina dell’azienda"
+  },
+  "company_rejected": {
+    "subject": "Non è stato possibile verificare {company}",
+    "intro": "Non siamo ancora riusciti a verificare {company}.",
+    "reason": "Motivo: {note}",
+    "cta": "Aggiorna i dati aziendali"
+  }
+}

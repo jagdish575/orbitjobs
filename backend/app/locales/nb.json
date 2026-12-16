@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Hei {name},",
+    "or_paste": "Eller lim inn denne lenken:",
+    "footer_account": "Du får dette på grunn av aktivitet på JobOrbit AI-kontoen din.",
+    "footer_requested": "Du får dette fordi du ba om det i JobOrbit AI-innstillingene dine.",
+    "unsubscribe": "Meld deg av disse e-postene",
+    "preferences": "E-postinnstillinger",
+    "view_job": "Se stilling",
+    "match": "{percent} % treff"
+  },
+  "verify_email": {
+    "subject": "Bekreft e-posten din for JobOrbit AI",
+    "intro": "Bekreft e-postadressen din for å fullføre JobOrbit AI-kontoen.",
+    "cta": "Bekreft e-post",
+    "note": "Lenken utløper om 48 timer. Hvis du ikke opprettet en konto, kan du se bort fra denne e-posten."
+  },
+  "account_exists": {
+    "subject": "Du har allerede en JobOrbit AI-konto",
+    "intro": "Noen prøvde å opprette en JobOrbit AI-konto med denne e-postadressen, men du har allerede en.",
+    "cta": "Logg inn",
+    "reset": "Glemt passordet? Tilbakestill det her:",
+    "note": "Hvis det ikke var deg, trenger du ikke gjøre noe."
+  },
+  "reset_password": {
+    "subject": "Tilbakestill JobOrbit AI-passordet ditt",
+    "intro": "Tilbakestill JobOrbit AI-passordet ditt med denne lenken.",
+    "cta": "Tilbakestill passord",
+    "note": "Den utløper om 60 minutter og virker én gang. Hvis du ikke ba om dette, kan du se bort fra e-posten."
+  },
+  "password_changed": {
+    "subject": "JobOrbit AI-passordet ditt er endret",
+    "intro": "JobOrbit AI-passordet ditt ble nettopp endret, og alle enheter ble logget ut.",
+    "note": "Hvis det ikke var deg, tilbakestill passordet med en gang:"
+  },
+  "account_deleted": {
+    "subject": "JobOrbit AI-kontoen din er slettet",
+    "intro": "JobOrbit AI-kontoen din er slettet, og profildataene dine er fjernet."
+  },
+  "newsletter_confirm": {
+    "subject": "Bekreft abonnementet på JobOrbit AI-nyhetsbrevet",
+    "intro": "Bekreft abonnementet ditt på JobOrbit AI-nyhetsbrevet.",
+    "cta": "Bekreft abonnement",
+    "note": "Hvis du ikke meldte deg på, kan du se bort fra denne e-posten."
+  },
+  "welcome": {
+    "subject": "Velkommen til JobOrbit AI",
+    "intro": "E-posten din er bekreftet. Slik får du mest ut av JobOrbit AI:",
+    "step1": "Last opp CV-en din for å fylle ut profilen på et minutt.",
+    "step2": "Legg til ferdighetene dine for å se hvor godt hver stilling passer deg.",
+    "step3": "Opprett et søkevarsel for å få nye stillinger på e-post.",
+    "cta": "Åpne oversikten din"
+  },
+  "job_alert": {
+    "subject": "Nye stillinger for «{alert}»",
+    "intro": "Nye stillinger for søkevarselet «{alert}»: {count}",
+    "cta": "Se alle resultater"
+  },
+  "digest_daily": {
+    "subject": "Dagens stillinger som passer profilen din",
+    "intro": "Nye stillinger som passer profilen din i dag: {count}",
+    "cta": "Se anbefalte stillinger"
+  },
+  "digest_weekly": {
+    "subject": "Ukens stillinger som passer profilen din",
+    "intro": "Nye stillinger som passer profilen din denne uken: {count}",
+    "cta": "Se anbefalte stillinger"
+  },
+  "profile_reminder": {
+    "subject": "Fullfør JobOrbit AI-profilen din",
+    "intro": "Profilen din er {percent} % fullført. En komplett profil gir bedre treff.",
+    "cta": "Fullfør profilen"
+  },
+  "company_verified": {
+    "subject": "{company} er verifisert på JobOrbit AI",
+    "intro": "Gode nyheter: {company} er nå verifisert, og firmasiden viser verifiseringsmerket.",
+    "cta": "Se firmasiden"
+  },
+  "company_rejected": {
+    "subject": "{company} kunne ikke verifiseres",
+    "intro": "Vi kunne ikke verifisere {company} ennå.",
+    "reason": "Årsak: {note}",
+    "cta": "Oppdater firmaopplysninger"
+  }
+}

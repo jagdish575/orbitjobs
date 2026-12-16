@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Hallo {name},",
+    "or_paste": "Oder kopieren Sie diesen Link:",
+    "footer_account": "Sie erhalten diese E-Mail wegen einer Aktivität in Ihrem JobOrbit-AI-Konto.",
+    "footer_requested": "Sie erhalten diese E-Mail, weil Sie sie in Ihren JobOrbit-AI-Einstellungen angefordert haben.",
+    "unsubscribe": "Diese E-Mails abbestellen",
+    "preferences": "E-Mail-Einstellungen",
+    "view_job": "Stelle ansehen",
+    "match": "{percent} % Übereinstimmung"
+  },
+  "verify_email": {
+    "subject": "Bestätigen Sie Ihre E-Mail-Adresse für JobOrbit AI",
+    "intro": "Bestätigen Sie Ihre E-Mail-Adresse, um die Einrichtung Ihres JobOrbit-AI-Kontos abzuschließen.",
+    "cta": "E-Mail bestätigen",
+    "note": "Dieser Link ist 48 Stunden gültig. Wenn Sie kein Konto erstellt haben, ignorieren Sie diese E-Mail."
+  },
+  "account_exists": {
+    "subject": "Sie haben bereits ein JobOrbit-AI-Konto",
+    "intro": "Jemand wollte mit dieser E-Mail-Adresse ein JobOrbit-AI-Konto erstellen, aber Sie haben bereits eines.",
+    "cta": "Anmelden",
+    "reset": "Passwort vergessen? Hier zurücksetzen:",
+    "note": "Wenn Sie das nicht waren, müssen Sie nichts tun."
+  },
+  "reset_password": {
+    "subject": "Setzen Sie Ihr JobOrbit-AI-Passwort zurück",
+    "intro": "Setzen Sie Ihr JobOrbit-AI-Passwort mit diesem Link zurück.",
+    "cta": "Passwort zurücksetzen",
+    "note": "Der Link ist 60 Minuten gültig und funktioniert einmal. Wenn Sie das nicht angefordert haben, ignorieren Sie diese E-Mail."
+  },
+  "password_changed": {
+    "subject": "Ihr JobOrbit-AI-Passwort wurde geändert",
+    "intro": "Ihr JobOrbit-AI-Passwort wurde soeben geändert und alle Geräte wurden abgemeldet.",
+    "note": "Wenn Sie das nicht waren, setzen Sie Ihr Passwort sofort zurück:"
+  },
+  "account_deleted": {
+    "subject": "Ihr JobOrbit-AI-Konto wurde gelöscht",
+    "intro": "Ihr JobOrbit-AI-Konto wurde gelöscht und Ihre Profildaten wurden entfernt."
+  },
+  "newsletter_confirm": {
+    "subject": "Bestätigen Sie Ihr JobOrbit-AI-Newsletter-Abonnement",
+    "intro": "Bestätigen Sie Ihr Abonnement des JobOrbit-AI-Newsletters.",
+    "cta": "Abonnement bestätigen",
+    "note": "Wenn Sie sich nicht angemeldet haben, ignorieren Sie diese E-Mail."
+  },
+  "welcome": {
+    "subject": "Willkommen bei JobOrbit AI",
+    "intro": "Ihre E-Mail-Adresse ist bestätigt. So holen Sie das Beste aus JobOrbit AI heraus:",
+    "step1": "Laden Sie Ihren Lebenslauf hoch, um Ihr Profil in einer Minute auszufüllen.",
+    "step2": "Fügen Sie Ihre Kenntnisse hinzu, um zu sehen, wie gut jede Stelle zu Ihnen passt.",
+    "step3": "Erstellen Sie einen Suchauftrag, um neue Stellen per E-Mail zu erhalten.",
+    "cta": "Zum Dashboard"
+  },
+  "job_alert": {
+    "subject": "Neue Stellen für „{alert}“",
+    "intro": "Neue Stellen für Ihren Suchauftrag „{alert}“: {count}",
+    "cta": "Alle Ergebnisse ansehen"
+  },
+  "digest_daily": {
+    "subject": "Heutige Stellen, die zu Ihrem Profil passen",
+    "intro": "Neue passende Stellen heute: {count}",
+    "cta": "Empfohlene Stellen ansehen"
+  },
+  "digest_weekly": {
+    "subject": "Stellen dieser Woche, die zu Ihrem Profil passen",
+    "intro": "Neue passende Stellen diese Woche: {count}",
+    "cta": "Empfohlene Stellen ansehen"
+  },
+  "profile_reminder": {
+    "subject": "Vervollständigen Sie Ihr JobOrbit-AI-Profil",
+    "intro": "Ihr Profil ist zu {percent} % vollständig. Ein vollständiges Profil sorgt für bessere Treffer.",
+    "cta": "Profil vervollständigen"
+  },
+  "company_verified": {
+    "subject": "{company} ist auf JobOrbit AI verifiziert",
+    "intro": "Gute Nachricht: {company} ist jetzt verifiziert und die Unternehmensseite zeigt das Verifiziert-Abzeichen.",
+    "cta": "Unternehmensseite ansehen"
+  },
+  "company_rejected": {
+    "subject": "{company} konnte nicht verifiziert werden",
+    "intro": "Wir konnten {company} noch nicht verifizieren.",
+    "reason": "Grund: {note}",
+    "cta": "Unternehmensdaten aktualisieren"
+  }
+}

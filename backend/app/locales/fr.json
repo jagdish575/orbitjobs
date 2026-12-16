@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Bonjour {name},",
+    "or_paste": "Ou collez ce lien :",
+    "footer_account": "Vous recevez cet e-mail en raison d’une activité sur votre compte JobOrbit AI.",
+    "footer_requested": "Vous recevez cet e-mail parce que vous l’avez demandé dans vos paramètres JobOrbit AI.",
+    "unsubscribe": "Se désabonner de ces e-mails",
+    "preferences": "Préférences e-mail",
+    "view_job": "Voir l’offre",
+    "match": "Correspondance : {percent} %"
+  },
+  "verify_email": {
+    "subject": "Confirmez votre e-mail pour JobOrbit AI",
+    "intro": "Confirmez votre adresse e-mail pour terminer la configuration de votre compte JobOrbit AI.",
+    "cta": "Confirmer l’e-mail",
+    "note": "Ce lien expire dans 48 heures. Si vous n’avez pas créé de compte, ignorez cet e-mail."
+  },
+  "account_exists": {
+    "subject": "Vous avez déjà un compte JobOrbit AI",
+    "intro": "Quelqu’un a essayé de créer un compte JobOrbit AI avec cette adresse e-mail, mais vous en avez déjà un.",
+    "cta": "Se connecter",
+    "reset": "Mot de passe oublié ? Réinitialisez-le ici :",
+    "note": "Si ce n’était pas vous, aucune action n’est nécessaire."
+  },
+  "reset_password": {
+    "subject": "Réinitialisez votre mot de passe JobOrbit AI",
+    "intro": "Réinitialisez votre mot de passe JobOrbit AI avec ce lien.",
+    "cta": "Réinitialiser le mot de passe",
+    "note": "Il expire dans 60 minutes et ne fonctionne qu’une fois. Si vous n’avez rien demandé, ignorez cet e-mail."
+  },
+  "password_changed": {
+    "subject": "Votre mot de passe JobOrbit AI a été modifié",
+    "intro": "Votre mot de passe JobOrbit AI vient d’être modifié et tous les appareils ont été déconnectés.",
+    "note": "Si ce n’était pas vous, réinitialisez votre mot de passe immédiatement :"
+  },
+  "account_deleted": {
+    "subject": "Votre compte JobOrbit AI a été supprimé",
+    "intro": "Votre compte JobOrbit AI a été supprimé et les données de votre profil effacées."
+  },
+  "newsletter_confirm": {
+    "subject": "Confirmez votre abonnement à la newsletter JobOrbit AI",
+    "intro": "Confirmez votre abonnement à la newsletter JobOrbit AI.",
+    "cta": "Confirmer l’abonnement",
+    "note": "Si vous ne vous êtes pas inscrit, ignorez cet e-mail."
+  },
+  "welcome": {
+    "subject": "Bienvenue sur JobOrbit AI",
+    "intro": "Votre e-mail est confirmé. Voici comment tirer le meilleur parti de JobOrbit AI :",
+    "step1": "Importez votre CV pour remplir votre profil en une minute.",
+    "step2": "Ajoutez vos compétences pour voir à quel point chaque offre vous correspond.",
+    "step3": "Créez une alerte pour recevoir les nouvelles offres par e-mail.",
+    "cta": "Ouvrir votre tableau de bord"
+  },
+  "job_alert": {
+    "subject": "Nouvelles offres pour « {alert} »",
+    "intro": "Nouvelles offres pour votre alerte « {alert} » : {count}",
+    "cta": "Voir tous les résultats"
+  },
+  "digest_daily": {
+    "subject": "Les offres du jour qui correspondent à votre profil",
+    "intro": "Nouvelles offres pour votre profil aujourd’hui : {count}",
+    "cta": "Voir les offres recommandées"
+  },
+  "digest_weekly": {
+    "subject": "Les offres de la semaine qui correspondent à votre profil",
+    "intro": "Nouvelles offres pour votre profil cette semaine : {count}",
+    "cta": "Voir les offres recommandées"
+  },
+  "profile_reminder": {
+    "subject": "Terminez votre profil JobOrbit AI",
+    "intro": "Votre profil est complet à {percent} %. Un profil complet donne de meilleures correspondances.",
+    "cta": "Compléter votre profil"
+  },
+  "company_verified": {
+    "subject": "{company} est vérifiée sur JobOrbit AI",
+    "intro": "Bonne nouvelle : {company} est désormais vérifiée et sa page affiche le badge vérifié.",
+    "cta": "Voir la page de l’entreprise"
+  },
+  "company_rejected": {
+    "subject": "{company} n’a pas pu être vérifiée",
+    "intro": "Nous n’avons pas encore pu vérifier {company}.",
+    "reason": "Motif : {note}",
+    "cta": "Mettre à jour les informations de l’entreprise"
+  }
+}

@@ -203,3 +203,13 @@ def wipe_resume_text_task(older_than_days: int = 7) -> int:
         count = wipe_old_text(db, older_than_days)
         db.commit()
         return count
+
+
+@celery_app.task
+def send_queued_emails_task(batch: int = 100) -> int:
+    from app.notifications.sender import send_due
+
+    with runtime.get_session() as db:
+        sent = send_due(db, batch=batch)
+        db.commit()
+        return sent

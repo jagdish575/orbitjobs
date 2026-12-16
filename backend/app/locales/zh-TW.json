@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "{name}，你好：",
+    "or_paste": "或貼上此連結：",
+    "footer_account": "你收到這封郵件，是因為你的 JobOrbit AI 帳戶有相關操作。",
+    "footer_requested": "你收到這封郵件，是因為你在 JobOrbit AI 設定中選擇了接收。",
+    "unsubscribe": "取消訂閱此類郵件",
+    "preferences": "郵件偏好設定",
+    "view_job": "查看職缺",
+    "match": "符合度 {percent}%"
+  },
+  "verify_email": {
+    "subject": "確認你在 JobOrbit AI 的電子郵件",
+    "intro": "請確認你的電子郵件地址，以完成 JobOrbit AI 帳戶設定。",
+    "cta": "確認電子郵件",
+    "note": "此連結 48 小時後失效。如果你沒有建立帳戶，請忽略此郵件。"
+  },
+  "account_exists": {
+    "subject": "你已經有 JobOrbit AI 帳戶",
+    "intro": "有人嘗試用此電子郵件建立 JobOrbit AI 帳戶，但你已經有一個帳戶。",
+    "cta": "登入",
+    "reset": "忘記密碼？在這裡重設：",
+    "note": "如果不是你本人操作，無須處理。"
+  },
+  "reset_password": {
+    "subject": "重設你的 JobOrbit AI 密碼",
+    "intro": "透過此連結重設你的 JobOrbit AI 密碼。",
+    "cta": "重設密碼",
+    "note": "連結 60 分鐘後失效，且只能使用一次。如果你沒有申請，請忽略此郵件。"
+  },
+  "password_changed": {
+    "subject": "你的 JobOrbit AI 密碼已變更",
+    "intro": "你的 JobOrbit AI 密碼剛剛被變更，所有裝置均已登出。",
+    "note": "如果不是你本人操作，請立即重設密碼："
+  },
+  "account_deleted": {
+    "subject": "你的 JobOrbit AI 帳戶已刪除",
+    "intro": "你的 JobOrbit AI 帳戶已刪除，個人檔案資料已清除。"
+  },
+  "newsletter_confirm": {
+    "subject": "確認訂閱 JobOrbit AI 電子報",
+    "intro": "請確認你對 JobOrbit AI 電子報的訂閱。",
+    "cta": "確認訂閱",
+    "note": "如果你沒有訂閱，請忽略此郵件。"
+  },
+  "welcome": {
+    "subject": "歡迎使用 JobOrbit AI",
+    "intro": "你的電子郵件已確認。這樣使用 JobOrbit AI 效果最好：",
+    "step1": "上傳履歷，一分鐘填好個人檔案。",
+    "step2": "新增技能，查看每個職缺與你的符合程度。",
+    "step3": "建立提醒，透過電子郵件接收新職缺。",
+    "cta": "開啟你的主控台"
+  },
+  "job_alert": {
+    "subject": "「{alert}」的新職缺",
+    "intro": "符合提醒「{alert}」的新職缺：{count} 個",
+    "cta": "查看所有結果"
+  },
+  "digest_daily": {
+    "subject": "今天符合你檔案的職缺",
+    "intro": "今天符合你檔案的新職缺：{count} 個",
+    "cta": "查看推薦職缺"
+  },
+  "digest_weekly": {
+    "subject": "本週符合你檔案的職缺",
+    "intro": "本週符合你檔案的新職缺：{count} 個",
+    "cta": "查看推薦職缺"
+  },
+  "profile_reminder": {
+    "subject": "完成你的 JobOrbit AI 個人檔案",
+    "intro": "你的個人檔案已完成 {percent}%。檔案越完整，配對越準確。",
+    "cta": "完成個人檔案"
+  },
+  "company_verified": {
+    "subject": "{company} 已在 JobOrbit AI 通過認證",
+    "intro": "好消息：{company} 已通過認證，公司頁面會顯示認證標章。",
+    "cta": "查看公司頁面"
+  },
+  "company_rejected": {
+    "subject": "{company} 未能通過認證",
+    "intro": "我們暫時無法認證 {company}。",
+    "reason": "原因：{note}",
+    "cta": "更新公司資料"
+  }
+}

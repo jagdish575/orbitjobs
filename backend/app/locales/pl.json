@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Cześć {name},",
+    "or_paste": "Albo wklej ten link:",
+    "footer_account": "Otrzymujesz tę wiadomość z powodu aktywności na Twoim koncie JobOrbit AI.",
+    "footer_requested": "Otrzymujesz tę wiadomość, bo wybrałeś ją w ustawieniach JobOrbit AI.",
+    "unsubscribe": "Wypisz się z tych wiadomości",
+    "preferences": "Ustawienia e-mail",
+    "view_job": "Zobacz ofertę",
+    "match": "Dopasowanie {percent}%"
+  },
+  "verify_email": {
+    "subject": "Potwierdź e-mail w JobOrbit AI",
+    "intro": "Potwierdź adres e-mail, aby dokończyć konfigurację konta JobOrbit AI.",
+    "cta": "Potwierdź e-mail",
+    "note": "Link wygaśnie za 48 godzin. Jeśli nie zakładałeś konta, zignoruj tę wiadomość."
+  },
+  "account_exists": {
+    "subject": "Masz już konto JobOrbit AI",
+    "intro": "Ktoś próbował założyć konto JobOrbit AI na ten adres e-mail, ale masz już konto.",
+    "cta": "Zaloguj się",
+    "reset": "Nie pamiętasz hasła? Zresetuj je tutaj:",
+    "note": "Jeśli to nie Ty, nic nie musisz robić."
+  },
+  "reset_password": {
+    "subject": "Zresetuj hasło do JobOrbit AI",
+    "intro": "Zresetuj hasło do JobOrbit AI za pomocą tego linku.",
+    "cta": "Zresetuj hasło",
+    "note": "Wygasa za 60 minut i działa raz. Jeśli o to nie prosiłeś, zignoruj tę wiadomość."
+  },
+  "password_changed": {
+    "subject": "Hasło do JobOrbit AI zostało zmienione",
+    "intro": "Hasło do JobOrbit AI zostało właśnie zmienione, a wszystkie urządzenia wylogowane.",
+    "note": "Jeśli to nie Ty, natychmiast zresetuj hasło:"
+  },
+  "account_deleted": {
+    "subject": "Konto JobOrbit AI zostało usunięte",
+    "intro": "Konto JobOrbit AI zostało usunięte, a dane profilu skasowane."
+  },
+  "newsletter_confirm": {
+    "subject": "Potwierdź subskrypcję newslettera JobOrbit AI",
+    "intro": "Potwierdź subskrypcję newslettera JobOrbit AI.",
+    "cta": "Potwierdź subskrypcję",
+    "note": "Jeśli się nie zapisywałeś, zignoruj tę wiadomość."
+  },
+  "welcome": {
+    "subject": "Witaj w JobOrbit AI",
+    "intro": "Twój e-mail jest potwierdzony. Oto jak najlepiej korzystać z JobOrbit AI:",
+    "step1": "Prześlij CV, aby w minutę uzupełnić profil.",
+    "step2": "Dodaj swoje umiejętności, aby zobaczyć, jak bardzo pasuje do Ciebie każda oferta.",
+    "step3": "Utwórz alert, aby dostawać nowe oferty e-mailem.",
+    "cta": "Otwórz panel"
+  },
+  "job_alert": {
+    "subject": "Nowe oferty dla „{alert}”",
+    "intro": "Nowe oferty dla alertu „{alert}”: {count}",
+    "cta": "Zobacz wszystkie wyniki"
+  },
+  "digest_daily": {
+    "subject": "Dzisiejsze oferty pasujące do Twojego profilu",
+    "intro": "Nowe pasujące oferty dzisiaj: {count}",
+    "cta": "Zobacz polecane oferty"
+  },
+  "digest_weekly": {
+    "subject": "Oferty tygodnia pasujące do Twojego profilu",
+    "intro": "Nowe pasujące oferty w tym tygodniu: {count}",
+    "cta": "Zobacz polecane oferty"
+  },
+  "profile_reminder": {
+    "subject": "Dokończ profil w JobOrbit AI",
+    "intro": "Twój profil jest kompletny w {percent}%. Pełny profil daje lepsze dopasowania.",
+    "cta": "Uzupełnij profil"
+  },
+  "company_verified": {
+    "subject": "{company} jest zweryfikowana w JobOrbit AI",
+    "intro": "Dobra wiadomość: {company} jest już zweryfikowana, a jej strona ma odznakę weryfikacji.",
+    "cta": "Zobacz stronę firmy"
+  },
+  "company_rejected": {
+    "subject": "Nie udało się zweryfikować {company}",
+    "intro": "Nie udało nam się jeszcze zweryfikować {company}.",
+    "reason": "Powód: {note}",
+    "cta": "Zaktualizuj dane firmy"
+  }
+}

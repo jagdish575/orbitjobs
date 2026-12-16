@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Xin chào {name},",
+    "or_paste": "Hoặc dán liên kết này:",
+    "footer_account": "Bạn nhận được email này do có hoạt động trên tài khoản JobOrbit AI của bạn.",
+    "footer_requested": "Bạn nhận email này vì đã bật nó trong cài đặt JobOrbit AI.",
+    "unsubscribe": "Hủy đăng ký các email này",
+    "preferences": "Tùy chọn email",
+    "view_job": "Xem việc làm",
+    "match": "Phù hợp {percent}%"
+  },
+  "verify_email": {
+    "subject": "Xác nhận email của bạn cho JobOrbit AI",
+    "intro": "Xác nhận địa chỉ email để hoàn tất thiết lập tài khoản JobOrbit AI.",
+    "cta": "Xác nhận email",
+    "note": "Liên kết này hết hạn sau 48 giờ. Nếu bạn không tạo tài khoản, hãy bỏ qua email này."
+  },
+  "account_exists": {
+    "subject": "Bạn đã có tài khoản JobOrbit AI",
+    "intro": "Có người đã cố tạo tài khoản JobOrbit AI bằng email này, nhưng bạn đã có tài khoản.",
+    "cta": "Đăng nhập",
+    "reset": "Quên mật khẩu? Đặt lại tại đây:",
+    "note": "Nếu không phải bạn, bạn không cần làm gì."
+  },
+  "reset_password": {
+    "subject": "Đặt lại mật khẩu JobOrbit AI",
+    "intro": "Đặt lại mật khẩu JobOrbit AI bằng liên kết này.",
+    "cta": "Đặt lại mật khẩu",
+    "note": "Liên kết hết hạn sau 60 phút và chỉ dùng được một lần. Nếu bạn không yêu cầu, hãy bỏ qua email này."
+  },
+  "password_changed": {
+    "subject": "Mật khẩu JobOrbit AI của bạn đã được đổi",
+    "intro": "Mật khẩu JobOrbit AI của bạn vừa được đổi và mọi thiết bị đã bị đăng xuất.",
+    "note": "Nếu không phải bạn, hãy đặt lại mật khẩu ngay:"
+  },
+  "account_deleted": {
+    "subject": "Tài khoản JobOrbit AI của bạn đã bị xóa",
+    "intro": "Tài khoản JobOrbit AI của bạn đã bị xóa và dữ liệu hồ sơ đã được gỡ bỏ."
+  },
+  "newsletter_confirm": {
+    "subject": "Xác nhận đăng ký bản tin JobOrbit AI",
+    "intro": "Xác nhận đăng ký bản tin JobOrbit AI của bạn.",
+    "cta": "Xác nhận đăng ký",
+    "note": "Nếu bạn không đăng ký, hãy bỏ qua email này."
+  },
+  "welcome": {
+    "subject": "Chào mừng bạn đến với JobOrbit AI",
+    "intro": "Email của bạn đã được xác nhận. Đây là cách tận dụng tốt nhất JobOrbit AI:",
+    "step1": "Tải CV lên để điền hồ sơ trong một phút.",
+    "step2": "Thêm kỹ năng để xem mỗi việc làm phù hợp với bạn đến đâu.",
+    "step3": "Tạo thông báo để nhận việc làm mới qua email.",
+    "cta": "Mở bảng điều khiển"
+  },
+  "job_alert": {
+    "subject": "Việc làm mới cho “{alert}”",
+    "intro": "Việc làm mới khớp với thông báo “{alert}”: {count}",
+    "cta": "Xem tất cả kết quả"
+  },
+  "digest_daily": {
+    "subject": "Việc làm hôm nay phù hợp với hồ sơ của bạn",
+    "intro": "Việc làm mới phù hợp với hồ sơ hôm nay: {count}",
+    "cta": "Xem việc làm được đề xuất"
+  },
+  "digest_weekly": {
+    "subject": "Việc làm tuần này phù hợp với hồ sơ của bạn",
+    "intro": "Việc làm mới phù hợp với hồ sơ tuần này: {count}",
+    "cta": "Xem việc làm được đề xuất"
+  },
+  "profile_reminder": {
+    "subject": "Hoàn thiện hồ sơ JobOrbit AI",
+    "intro": "Hồ sơ của bạn đã hoàn thành {percent}%. Hồ sơ đầy đủ cho kết quả phù hợp hơn.",
+    "cta": "Hoàn thiện hồ sơ"
+  },
+  "company_verified": {
+    "subject": "{company} đã được xác minh trên JobOrbit AI",
+    "intro": "Tin vui: {company} đã được xác minh và trang công ty hiển thị huy hiệu xác minh.",
+    "cta": "Xem trang công ty"
+  },
+  "company_rejected": {
+    "subject": "Không thể xác minh {company}",
+    "intro": "Chúng tôi chưa thể xác minh {company}.",
+    "reason": "Lý do: {note}",
+    "cta": "Cập nhật thông tin công ty"
+  }
+}

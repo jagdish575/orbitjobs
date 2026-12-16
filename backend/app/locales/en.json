@@ -1,11 +1,93 @@
 {
-  "email_subjects": {
-    "verify_email": "Confirm your email for JobOrbit AI",
-    "account_exists": "You already have a JobOrbit AI account",
-    "reset_password": "Reset your JobOrbit AI password",
-    "password_changed": "Your JobOrbit AI password was changed",
-    "account_deleted": "Your JobOrbit AI account was deleted",
-    "newsletter_confirm": "Confirm your JobOrbit AI newsletter subscription",
-    "contact_received": "New contact message"
+  "_meta": {
+    "status": "source"
+  },
+  "common": {
+    "greeting": "Hi {name},",
+    "or_paste": "Or paste this link:",
+    "footer_account": "You received this because of activity on your JobOrbit AI account.",
+    "footer_requested": "You receive this because you asked for it in your JobOrbit AI settings.",
+    "unsubscribe": "Unsubscribe from these emails",
+    "preferences": "Email preferences",
+    "view_job": "View job",
+    "match": "{percent}% match"
+  },
+  "verify_email": {
+    "subject": "Confirm your email for JobOrbit AI",
+    "intro": "Confirm your email address to finish setting up your JobOrbit AI account.",
+    "cta": "Confirm email",
+    "note": "This link expires in 48 hours. If you did not create an account, ignore this email."
+  },
+  "account_exists": {
+    "subject": "You already have a JobOrbit AI account",
+    "intro": "Someone tried to create a JobOrbit AI account with this email address, but you already have one.",
+    "cta": "Sign in",
+    "reset": "Forgot your password? Reset it here:",
+    "note": "If it was not you, no action is needed."
+  },
+  "reset_password": {
+    "subject": "Reset your JobOrbit AI password",
+    "intro": "Reset your JobOrbit AI password with this link.",
+    "cta": "Reset password",
+    "note": "It expires in 60 minutes and works once. If you did not ask for this, ignore this email."
+  },
+  "password_changed": {
+    "subject": "Your JobOrbit AI password was changed",
+    "intro": "Your JobOrbit AI password was just changed and every device was signed out.",
+    "note": "If this was not you, reset your password immediately:"
+  },
+  "account_deleted": {
+    "subject": "Your JobOrbit AI account was deleted",
+    "intro": "Your JobOrbit AI account has been deleted and your profile data removed."
+  },
+  "newsletter_confirm": {
+    "subject": "Confirm your JobOrbit AI newsletter subscription",
+    "intro": "Confirm your subscription to the JobOrbit AI newsletter.",
+    "cta": "Confirm subscription",
+    "note": "If you did not sign up, ignore this email."
+  },
+  "welcome": {
+    "subject": "Welcome to JobOrbit AI",
+    "intro": "Your email is confirmed. Here is how to get the most out of JobOrbit AI:",
+    "step1": "Upload your resume to fill in your profile in a minute.",
+    "step2": "Add your skills to see how well each job matches you.",
+    "step3": "Create an alert to get new jobs by email.",
+    "cta": "Open your dashboard"
+  },
+  "job_alert": {
+    "subject": "New jobs for “{alert}”",
+    "intro": "New jobs that match your alert “{alert}”: {count}",
+    "cta": "See all results"
+  },
+  "digest_daily": {
+    "subject": "Today's jobs that match your profile",
+    "intro": "New jobs that match your profile today: {count}",
+    "cta": "See recommended jobs"
+  },
+  "digest_weekly": {
+    "subject": "This week's jobs that match your profile",
+    "intro": "New jobs that match your profile this week: {count}",
+    "cta": "See recommended jobs"
+  },
+  "profile_reminder": {
+    "subject": "Finish your JobOrbit AI profile",
+    "intro": "Your profile is {percent}% complete. A complete profile gives you better job matches.",
+    "cta": "Complete your profile"
+  },
+  "company_verified": {
+    "subject": "{company} is verified on JobOrbit AI",
+    "intro": "Good news: {company} is now verified, and its company page shows the verified badge.",
+    "cta": "View company page"
+  },
+  "company_rejected": {
+    "subject": "{company} could not be verified",
+    "intro": "We could not verify {company} yet.",
+    "reason": "Reason: {note}",
+    "cta": "Update company details"
+  },
+  "internal": {
+    "contact_received": {
+      "subject": "New contact message"
+    }
   }
 }

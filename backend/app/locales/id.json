@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Halo {name},",
+    "or_paste": "Atau tempel tautan ini:",
+    "footer_account": "Anda menerima email ini karena ada aktivitas di akun JobOrbit AI Anda.",
+    "footer_requested": "Anda menerima email ini karena memintanya di pengaturan JobOrbit AI.",
+    "unsubscribe": "Berhenti berlangganan email ini",
+    "preferences": "Preferensi email",
+    "view_job": "Lihat lowongan",
+    "match": "Kecocokan {percent}%"
+  },
+  "verify_email": {
+    "subject": "Konfirmasi email Anda untuk JobOrbit AI",
+    "intro": "Konfirmasi alamat email Anda untuk menyelesaikan pengaturan akun JobOrbit AI.",
+    "cta": "Konfirmasi email",
+    "note": "Tautan ini kedaluwarsa dalam 48 jam. Jika Anda tidak membuat akun, abaikan email ini."
+  },
+  "account_exists": {
+    "subject": "Anda sudah punya akun JobOrbit AI",
+    "intro": "Seseorang mencoba membuat akun JobOrbit AI dengan email ini, tetapi Anda sudah punya akun.",
+    "cta": "Masuk",
+    "reset": "Lupa kata sandi? Atur ulang di sini:",
+    "note": "Jika bukan Anda, tidak perlu melakukan apa pun."
+  },
+  "reset_password": {
+    "subject": "Atur ulang kata sandi JobOrbit AI Anda",
+    "intro": "Atur ulang kata sandi JobOrbit AI Anda dengan tautan ini.",
+    "cta": "Atur ulang kata sandi",
+    "note": "Tautan kedaluwarsa dalam 60 menit dan hanya berlaku sekali. Jika Anda tidak memintanya, abaikan email ini."
+  },
+  "password_changed": {
+    "subject": "Kata sandi JobOrbit AI Anda telah diubah",
+    "intro": "Kata sandi JobOrbit AI Anda baru saja diubah dan semua perangkat telah dikeluarkan.",
+    "note": "Jika bukan Anda, segera atur ulang kata sandi:"
+  },
+  "account_deleted": {
+    "subject": "Akun JobOrbit AI Anda telah dihapus",
+    "intro": "Akun JobOrbit AI Anda telah dihapus dan data profil Anda dihilangkan."
+  },
+  "newsletter_confirm": {
+    "subject": "Konfirmasi langganan buletin JobOrbit AI",
+    "intro": "Konfirmasi langganan Anda pada buletin JobOrbit AI.",
+    "cta": "Konfirmasi langganan",
+    "note": "Jika Anda tidak mendaftar, abaikan email ini."
+  },
+  "welcome": {
+    "subject": "Selamat datang di JobOrbit AI",
+    "intro": "Email Anda sudah dikonfirmasi. Begini cara memaksimalkan JobOrbit AI:",
+    "step1": "Unggah CV untuk mengisi profil dalam satu menit.",
+    "step2": "Tambahkan keahlian untuk melihat seberapa cocok setiap lowongan untuk Anda.",
+    "step3": "Buat notifikasi untuk menerima lowongan baru lewat email.",
+    "cta": "Buka dasbor Anda"
+  },
+  "job_alert": {
+    "subject": "Lowongan baru untuk “{alert}”",
+    "intro": "Lowongan baru yang cocok dengan notifikasi “{alert}”: {count}",
+    "cta": "Lihat semua hasil"
+  },
+  "digest_daily": {
+    "subject": "Lowongan hari ini yang cocok dengan profil Anda",
+    "intro": "Lowongan baru yang cocok dengan profil hari ini: {count}",
+    "cta": "Lihat lowongan rekomendasi"
+  },
+  "digest_weekly": {
+    "subject": "Lowongan minggu ini yang cocok dengan profil Anda",
+    "intro": "Lowongan baru yang cocok dengan profil minggu ini: {count}",
+    "cta": "Lihat lowongan rekomendasi"
+  },
+  "profile_reminder": {
+    "subject": "Lengkapi profil JobOrbit AI Anda",
+    "intro": "Profil Anda {percent}% lengkap. Profil lengkap memberi kecocokan yang lebih baik.",
+    "cta": "Lengkapi profil"
+  },
+  "company_verified": {
+    "subject": "{company} terverifikasi di JobOrbit AI",
+    "intro": "Kabar baik: {company} kini terverifikasi dan halaman perusahaannya menampilkan lencana verifikasi.",
+    "cta": "Lihat halaman perusahaan"
+  },
+  "company_rejected": {
+    "subject": "{company} tidak dapat diverifikasi",
+    "intro": "Kami belum dapat memverifikasi {company}.",
+    "reason": "Alasan: {note}",
+    "cta": "Perbarui data perusahaan"
+  }
+}

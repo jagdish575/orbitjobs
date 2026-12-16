@@ -1,0 +1,88 @@
+{
+  "_meta": {
+    "status": "machine"
+  },
+  "common": {
+    "greeting": "Hallo {name},",
+    "or_paste": "Of plak deze link:",
+    "footer_account": "Je ontvangt dit vanwege activiteit op je JobOrbit AI-account.",
+    "footer_requested": "Je ontvangt dit omdat je erom hebt gevraagd in je JobOrbit AI-instellingen.",
+    "unsubscribe": "Afmelden voor deze e-mails",
+    "preferences": "E-mailvoorkeuren",
+    "view_job": "Vacature bekijken",
+    "match": "{percent}% match"
+  },
+  "verify_email": {
+    "subject": "Bevestig je e-mailadres voor JobOrbit AI",
+    "intro": "Bevestig je e-mailadres om je JobOrbit AI-account af te ronden.",
+    "cta": "E-mailadres bevestigen",
+    "note": "Deze link verloopt over 48 uur. Heb je geen account aangemaakt? Negeer dan deze e-mail."
+  },
+  "account_exists": {
+    "subject": "Je hebt al een JobOrbit AI-account",
+    "intro": "Iemand probeerde een JobOrbit AI-account te maken met dit e-mailadres, maar je hebt er al een.",
+    "cta": "Inloggen",
+    "reset": "Wachtwoord vergeten? Herstel het hier:",
+    "note": "Was jij dit niet? Dan hoef je niets te doen."
+  },
+  "reset_password": {
+    "subject": "Herstel je JobOrbit AI-wachtwoord",
+    "intro": "Herstel je JobOrbit AI-wachtwoord met deze link.",
+    "cta": "Wachtwoord herstellen",
+    "note": "De link verloopt over 60 minuten en werkt één keer. Heb je dit niet gevraagd? Negeer dan deze e-mail."
+  },
+  "password_changed": {
+    "subject": "Je JobOrbit AI-wachtwoord is gewijzigd",
+    "intro": "Je JobOrbit AI-wachtwoord is zojuist gewijzigd en alle apparaten zijn uitgelogd.",
+    "note": "Was jij dit niet? Herstel dan meteen je wachtwoord:"
+  },
+  "account_deleted": {
+    "subject": "Je JobOrbit AI-account is verwijderd",
+    "intro": "Je JobOrbit AI-account is verwijderd en je profielgegevens zijn gewist."
+  },
+  "newsletter_confirm": {
+    "subject": "Bevestig je aanmelding voor de JobOrbit AI-nieuwsbrief",
+    "intro": "Bevestig je aanmelding voor de JobOrbit AI-nieuwsbrief.",
+    "cta": "Aanmelding bevestigen",
+    "note": "Heb je je niet aangemeld? Negeer dan deze e-mail."
+  },
+  "welcome": {
+    "subject": "Welkom bij JobOrbit AI",
+    "intro": "Je e-mailadres is bevestigd. Zo haal je het meeste uit JobOrbit AI:",
+    "step1": "Upload je cv om je profiel in een minuut in te vullen.",
+    "step2": "Voeg je vaardigheden toe om te zien hoe goed elke vacature bij je past.",
+    "step3": "Maak een melding om nieuwe vacatures per e-mail te krijgen.",
+    "cta": "Open je dashboard"
+  },
+  "job_alert": {
+    "subject": "Nieuwe vacatures voor ‘{alert}’",
+    "intro": "Nieuwe vacatures voor je melding ‘{alert}’: {count}",
+    "cta": "Alle resultaten bekijken"
+  },
+  "digest_daily": {
+    "subject": "Vacatures van vandaag die bij je profiel passen",
+    "intro": "Nieuwe passende vacatures vandaag: {count}",
+    "cta": "Aanbevolen vacatures bekijken"
+  },
+  "digest_weekly": {
+    "subject": "Vacatures van deze week die bij je profiel passen",
+    "intro": "Nieuwe passende vacatures deze week: {count}",
+    "cta": "Aanbevolen vacatures bekijken"
+  },
+  "profile_reminder": {
+    "subject": "Maak je JobOrbit AI-profiel af",
+    "intro": "Je profiel is voor {percent}% compleet. Een compleet profiel geeft betere matches.",
+    "cta": "Profiel aanvullen"
+  },
+  "company_verified": {
+    "subject": "{company} is geverifieerd op JobOrbit AI",
+    "intro": "Goed nieuws: {company} is nu geverifieerd en de bedrijfspagina toont het verificatiebadge.",
+    "cta": "Bedrijfspagina bekijken"
+  },
+  "company_rejected": {
+    "subject": "{company} kon niet worden geverifieerd",
+    "intro": "We konden {company} nog niet verifiëren.",
+    "reason": "Reden: {note}",
+    "cta": "Bedrijfsgegevens bijwerken"
+  }
+}

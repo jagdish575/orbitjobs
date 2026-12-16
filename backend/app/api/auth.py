@@ -12,6 +12,7 @@ from app.core.email import EmailSender, get_email_sender
 from app.core.ratelimit import RateLimiter
 from app.core.redis import get_redis
 from app.models import TokenPurpose, User, UserStatus
+from app.notifications.queue import enqueue
 from app.schemas.auth import EmailIn, LoginIn, RegisterIn, ResetPasswordIn, TokenIn
 from app.services import auth as svc
 from app.services.audit import audit
@@ -34,6 +35,13 @@ TOO_MANY = {
 def _link(path: str, locale: str, token: str | None = None) -> str:
     base = f"{get_settings().FRONTEND_ORIGIN}/{locale}/{path}"
     return f"{base}?token={token}" if token else base
+
+
+def _home(user) -> str:
+    roles = user.role_names
+    if "candidate" in roles:
+        return "candidate/dashboard"
+    return "employer/dashboard" if "employer" in roles else "onboarding"
 
 
 def _set_session_cookie(response: Response, raw: str, max_age: int) -> None:
@@ -118,6 +126,13 @@ def verify_email(body: TokenIn, db: Session = Depends(get_db)) -> dict[str, str]
     except svc.AuthError:
         raise HTTPException(400, detail=INVALID_LINK) from None
     audit(db, "user.verify_email", actor_id=user.id, target_type="user", target_id=str(user.id))
+    enqueue(
+        db,
+        user=user,
+        kind="welcome",
+        context={"link": _link(_home(user), user.preferred_locale)},
+        dedupe_key=f"welcome:{user.id}",
+    )
     db.commit()
     return {"status": "verified"}
 
