@@ -35,6 +35,9 @@ def create_admin(db: Session, *, email: str, full_name: str, password: str) -> U
     return user
 
 
+# Test-only credential: e2e_fixtures refuses to run unless ENV=test.
+E2E_ADMIN_PASSWORD = "obsidian-lantern-93"  # noqa: S105
+
 FIXTURE_COMPANIES = [
     ("fixture-orbital-robotics", "Orbital Robotics (test data)", "Robotics", "DE", "Berlin"),
     ("fixture-lumen-health", "Lumen Health (test data)", "Healthcare", "IN", "Pune"),
@@ -226,6 +229,22 @@ def e2e_fixtures(db: Session) -> int:
             db.add(company)
             db.flush()
         companies.append(company)
+    from app.models import JobSource
+
+    if find_user(db, "admin@example.com") is None:
+        create_admin(
+            db, email="admin@example.com", full_name="E2E Admin", password=E2E_ADMIN_PASSWORD
+        )
+    if db.scalar(select(JobSource.id).where(JobSource.identifier == "fixture-board")) is None:
+        db.add(
+            JobSource(
+                kind="greenhouse",
+                identifier="fixture-board",
+                company_name="Fixture Source (test data)",
+                enabled=False,
+                terms_url="https://developers.greenhouse.io/job-board.html",
+            )
+        )
     created = 0
     for (
         slug,

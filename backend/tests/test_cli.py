@@ -24,3 +24,13 @@ def test_e2e_fixtures_create_labelled_data(db):
     )
     e2e_fixtures(db)  # idempotent
     assert db.scalar(select(func.count()).select_from(Job)) == len(jobs)
+
+
+def test_e2e_fixtures_create_admin_and_disabled_source(db):
+    from app.models import JobSource, User
+
+    e2e_fixtures(db)
+    admin = db.scalar(select(User).where(User.email == "admin@example.com"))
+    assert admin is not None and {"admin", "super_admin"} <= admin.role_names
+    source = db.scalar(select(JobSource).where(JobSource.identifier == "fixture-board"))
+    assert source is not None and source.enabled is False and "(test data)" in source.company_name
