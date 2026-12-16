@@ -30,6 +30,12 @@ def curated() -> list[dict]:
 
 @lru_cache
 def _patterns() -> list[tuple[str, re.Pattern]]:
+    return [(slug, pattern) for slug, _, pattern in _matchers()]
+
+
+@lru_cache
+def _matchers() -> list[tuple[str, tuple[str, ...], re.Pattern]]:
+    """(slug, lowercase terms for a cheap substring pre-check, compiled pattern)."""
     out = []
     for entry in curated():
         terms = list(entry["aliases"])
@@ -41,7 +47,8 @@ def _patterns() -> list[tuple[str, re.Pattern]]:
             re.escape(t).replace(r"\ ", r"\s+") for t in sorted(terms, key=len, reverse=True)
         )
         flags = 0 if entry.get("case") else re.IGNORECASE
-        out.append((entry["slug"], re.compile(f"{_BEFORE}(?:{body}){_AFTER}", flags)))
+        lowered = tuple(" ".join(t.lower().split()) for t in terms)
+        out.append((entry["slug"], lowered, re.compile(f"{_BEFORE}(?:{body}){_AFTER}", flags)))
     return out
 
 
@@ -67,7 +74,12 @@ def canonical_slug(name: str) -> str | None:
 
 def skills_for_text(title: str, text: str) -> list[str]:
     haystack = f"{title}\n{text}"
-    return [slug for slug, pattern in _patterns() if pattern.search(haystack)]
+    flat = " ".join(haystack.lower().split())
+    return [
+        slug
+        for slug, terms, pattern in _matchers()
+        if any(t in flat for t in terms) and pattern.search(haystack)
+    ]
 
 
 def ensure_skill_rows(db: Session, slugs: list[str]):

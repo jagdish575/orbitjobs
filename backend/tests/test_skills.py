@@ -166,3 +166,13 @@ def test_bulleted_boilerplate_is_recognised(db):
     ]
     retag_stale(db)
     assert all("compliance" not in {js.skill.slug for js in j.skills} for j in jobs)
+
+
+def test_long_text_is_fast():
+    import time
+
+    text = ("Senior engineer with Python, Kubernetes and PostgreSQL experience. " * 3000)[:200_000]
+    started = time.perf_counter()
+    found = skills_for_text("", text)
+    assert time.perf_counter() - started < 0.8
+    assert {"python", "kubernetes", "postgresql"} <= set(found)
