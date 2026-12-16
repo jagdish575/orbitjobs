@@ -39,6 +39,14 @@ def test_verify_outcomes(status, error, outcome):
     )
 
 
+def test_error_detail_keeps_the_cause():
+    def fetch(url, **kw):
+        raise FetchError("network", "jobs.example.com: ConnectError")
+
+    result = verify_apply_url("https://jobs.example.com/1", fetch=fetch)
+    assert result.detail == "network: jobs.example.com: ConnectError"
+
+
 def test_unsafe_url_is_blocked_without_fetching():
     called = []
     result = verify_apply_url("javascript:alert(1)", fetch=lambda *a, **k: called.append(1))

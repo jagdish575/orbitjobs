@@ -30,7 +30,7 @@ def verify_apply_url(url: str | None, fetch=safe_fetch) -> VerifyOutcome:
     except FetchError as err:
         if err.code in ("blocked_ip", "scheme", "host"):
             return VerifyOutcome("blocked", detail=err.code)
-        return VerifyOutcome("error", detail=err.code)
+        return VerifyOutcome("error", detail=str(err)[:300])
     if result.status < 400:
         return VerifyOutcome("ok", result.status)
     if result.status in (404, 410):
