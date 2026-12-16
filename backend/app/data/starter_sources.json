@@ -1,0 +1,643 @@
+{
+ "checked_at": "2026-12-16",
+ "note": "Public job-board feeds that respond with open jobs as of checked_at. Loaded disabled; an admin enables each after reviewing the source terms.",
+ "sources": [
+  {
+   "kind": "ashby",
+   "identifier": "1password",
+   "company_name": "1Password",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 61
+  },
+  {
+   "kind": "ashby",
+   "identifier": "airbyte",
+   "company_name": "Airbyte",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 10
+  },
+  {
+   "kind": "ashby",
+   "identifier": "ashby",
+   "company_name": "Ashby",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 61
+  },
+  {
+   "kind": "ashby",
+   "identifier": "benchling",
+   "company_name": "Benchling",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 57
+  },
+  {
+   "kind": "ashby",
+   "identifier": "clerk",
+   "company_name": "Clerk",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 2
+  },
+  {
+   "kind": "ashby",
+   "identifier": "cohere",
+   "company_name": "Cohere",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 125
+  },
+  {
+   "kind": "ashby",
+   "identifier": "docker",
+   "company_name": "Docker",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 26
+  },
+  {
+   "kind": "ashby",
+   "identifier": "elevenlabs",
+   "company_name": "ElevenLabs",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 92
+  },
+  {
+   "kind": "ashby",
+   "identifier": "hex",
+   "company_name": "Hex",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 41
+  },
+  {
+   "kind": "ashby",
+   "identifier": "linear",
+   "company_name": "Linear",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 32
+  },
+  {
+   "kind": "ashby",
+   "identifier": "modal",
+   "company_name": "Modal",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 64
+  },
+  {
+   "kind": "ashby",
+   "identifier": "multiverse",
+   "company_name": "Multiverse",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 19
+  },
+  {
+   "kind": "ashby",
+   "identifier": "neon",
+   "company_name": "Neon",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 1
+  },
+  {
+   "kind": "ashby",
+   "identifier": "notion",
+   "company_name": "Notion",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 169
+  },
+  {
+   "kind": "ashby",
+   "identifier": "perplexity",
+   "company_name": "Perplexity",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 145
+  },
+  {
+   "kind": "ashby",
+   "identifier": "posthog",
+   "company_name": "PostHog",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 11
+  },
+  {
+   "kind": "ashby",
+   "identifier": "ramp",
+   "company_name": "Ramp",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 185
+  },
+  {
+   "kind": "ashby",
+   "identifier": "replit",
+   "company_name": "Replit",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 33
+  },
+  {
+   "kind": "ashby",
+   "identifier": "resend",
+   "company_name": "Resend",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 7
+  },
+  {
+   "kind": "ashby",
+   "identifier": "sentry",
+   "company_name": "Sentry",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 38
+  },
+  {
+   "kind": "ashby",
+   "identifier": "supabase",
+   "company_name": "Supabase",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 82
+  },
+  {
+   "kind": "ashby",
+   "identifier": "vanta",
+   "company_name": "Vanta",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 46
+  },
+  {
+   "kind": "ashby",
+   "identifier": "warp",
+   "company_name": "Warp",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 21
+  },
+  {
+   "kind": "ashby",
+   "identifier": "watershed",
+   "company_name": "Watershed",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 42
+  },
+  {
+   "kind": "ashby",
+   "identifier": "zapier",
+   "company_name": "Zapier",
+   "terms_url": "https://developers.ashbyhq.com/docs/public-job-posting-api",
+   "jobs_at_check": 4
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "adyen",
+   "company_name": "Adyen",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 230
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "affirm",
+   "company_name": "Affirm",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 220
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "airbnb",
+   "company_name": "Airbnb",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 172
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "airtable",
+   "company_name": "Airtable",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 11
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "asana",
+   "company_name": "Asana",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 120
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "block",
+   "company_name": "Block",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 174
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "blockchain",
+   "company_name": "Blockchain.com",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 48
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "brex",
+   "company_name": "Brex",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 273
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "calendly",
+   "company_name": "Calendly",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 2
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "canonical",
+   "company_name": "Canonical",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 320
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "celonis",
+   "company_name": "Celonis",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 245
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "chime",
+   "company_name": "Chime Financial, Inc",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 76
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "cloudflare",
+   "company_name": "Cloudflare",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 554
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "coinbase",
+   "company_name": "Coinbase",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 225
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "contentful",
+   "company_name": "Contentful",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 47
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "coursera",
+   "company_name": "Coursera",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 32
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "cultureamp",
+   "company_name": "Culture Amp",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 19
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "databricks",
+   "company_name": "Databricks",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 783
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "datadog",
+   "company_name": "Datadog",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 403
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "deliveroo",
+   "company_name": "Deliveroo",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 187
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "discord",
+   "company_name": "Discord",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 26
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "dropbox",
+   "company_name": "Dropbox",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 81
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "duolingo",
+   "company_name": "Duolingo",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 60
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "elastic",
+   "company_name": "Elastic",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 302
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "epicgames",
+   "company_name": "Epic Games",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 105
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "figma",
+   "company_name": "Figma",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 153
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "flexport",
+   "company_name": "Flexport",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 228
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "gitlab",
+   "company_name": "GitLab",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 235
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "grafanalabs",
+   "company_name": "Grafana Labs",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 120
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "groww",
+   "company_name": "Groww",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 9
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "gusto",
+   "company_name": "Gusto, Inc.",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 89
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "instacart",
+   "company_name": "Instacart",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 107
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "khanacademy",
+   "company_name": "Khan Academy",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 5
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "lyft",
+   "company_name": "Lyft",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 147
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "mongodb",
+   "company_name": "MongoDB",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 451
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "monzo",
+   "company_name": "Monzo",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 60
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "n26",
+   "company_name": "N26",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 26
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "netlify",
+   "company_name": "Netlify",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 4
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "nextdoor",
+   "company_name": "Nextdoor",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 26
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "okta",
+   "company_name": "Okta",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 344
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "oscar",
+   "company_name": "Oscar Health",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 165
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "peloton",
+   "company_name": "Peloton",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 50
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "pinterest",
+   "company_name": "Pinterest",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 138
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "reddit",
+   "company_name": "Reddit",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 183
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "riotgames",
+   "company_name": "Riot Games",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 192
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "robinhood",
+   "company_name": "Robinhood",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 186
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "roblox",
+   "company_name": "Roblox",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 260
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "samsara",
+   "company_name": "Samsara",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 304
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "scaleai",
+   "company_name": "Scale AI",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 165
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "sofi",
+   "company_name": "SoFi",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 61
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "squarespace",
+   "company_name": "Squarespace",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 24
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "stripe",
+   "company_name": "Stripe",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 736
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "sumup",
+   "company_name": "SumUp",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 334
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "toast",
+   "company_name": "Toast",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 305
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "twilio",
+   "company_name": "Twilio",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 102
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "twitch",
+   "company_name": "Twitch",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 43
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "vercel",
+   "company_name": "Vercel",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 77
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "yext",
+   "company_name": "Yext",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 33
+  },
+  {
+   "kind": "greenhouse",
+   "identifier": "zscaler",
+   "company_name": "Zscaler",
+   "terms_url": "https://developers.greenhouse.io/job-board.html",
+   "jobs_at_check": 349
+  },
+  {
+   "kind": "lever",
+   "identifier": "binance",
+   "company_name": "Binance",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 4
+  },
+  {
+   "kind": "lever",
+   "identifier": "cred",
+   "company_name": "CRED",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 8
+  },
+  {
+   "kind": "lever",
+   "identifier": "jumpcloud",
+   "company_name": "JumpCloud",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 35
+  },
+  {
+   "kind": "lever",
+   "identifier": "meesho",
+   "company_name": "Meesho",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 64
+  },
+  {
+   "kind": "lever",
+   "identifier": "outreach",
+   "company_name": "Outreach",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 15
+  },
+  {
+   "kind": "lever",
+   "identifier": "palantir",
+   "company_name": "Palantir",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 311
+  },
+  {
+   "kind": "lever",
+   "identifier": "zoox",
+   "company_name": "Zoox",
+   "terms_url": "https://github.com/lever/postings-api",
+   "jobs_at_check": 266
+  }
+ ]
+}

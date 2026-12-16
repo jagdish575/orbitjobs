@@ -279,6 +279,62 @@ def e2e_fixtures(db: Session) -> int:
     return created
 
 
+STARTER_FILE = (
+    __import__("pathlib").Path(__file__).resolve().parent / "data" / "starter_sources.json"
+)
+
+
+def seed_sources(db: Session) -> int:
+    """Insert starter sources that don't exist yet. Always disabled: an admin enables each one."""
+    import json
+
+    from sqlalchemy import select
+
+    from app.models import JobSource
+
+    data = json.loads(STARTER_FILE.read_text())["sources"]
+    existing = {(str(k), i) for k, i in db.execute(select(JobSource.kind, JobSource.identifier))}
+    added = 0
+    for entry in data:
+        if (entry["kind"], entry["identifier"]) in existing:
+            continue
+        db.add(
+            JobSource(
+                kind=entry["kind"],
+                identifier=entry["identifier"],
+                company_name=entry["company_name"],
+                terms_url=entry["terms_url"],
+                enabled=False,
+            )
+        )
+        added += 1
+    db.flush()
+    return added
+
+
+def check_sources(db: Session) -> list[tuple[str, int, str | None]]:
+    """Fetch every source once (no writes) and report how many jobs each returns."""
+    from sqlalchemy import select
+
+    from agents.adapters import ADAPTERS, AdapterError
+    from agents.net import FetchError
+    from app.models import JobSource
+
+    results = []
+    for source in db.scalars(select(JobSource).order_by(JobSource.kind, JobSource.identifier)):
+        try:
+            results.append(
+                (
+                    f"{source.kind}:{source.identifier}",
+                    len(ADAPTERS[source.kind].fetch(source)),
+                    None,
+                )
+            )
+        except (FetchError, AdapterError) as err:
+            results.append((f"{source.kind}:{source.identifier}", 0, str(err)))
+    return results
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="app.cli")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -286,8 +342,21 @@ def main(argv: list[str] | None = None) -> int:
     ca.add_argument("--email", required=True)
     ca.add_argument("--name", default="Administrator")
     sub.add_parser("e2e-fixtures", help="Load labelled test data (ENV=test only)")
+    sub.add_parser("seed-sources", help="Load the starter job sources (disabled)")
+    sub.add_parser("check-sources", help="Fetch every source once and report job counts")
     args = parser.parse_args(argv)
 
+    if args.command == "seed-sources":
+        with SessionLocal() as db:
+            added = seed_sources(db)
+            db.commit()
+        print(f"Added {added} sources (disabled). Review their terms, then enable them in /admin.")
+        return 0
+    if args.command == "check-sources":
+        with SessionLocal() as db:
+            for name, count, error in check_sources(db):
+                print(f"{name:40} {count:5}  {error or ''}")
+        return 0
     if args.command == "e2e-fixtures":
         with SessionLocal() as db:
             count = e2e_fixtures(db)
