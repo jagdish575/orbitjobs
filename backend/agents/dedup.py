@@ -2,7 +2,6 @@
 similar roles are never merged; fuzzy layers also require the same location."""
 
 import math
-import re
 from dataclasses import dataclass
 
 from rapidfuzz import fuzz
@@ -10,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from agents.normalize import canonical_url, content_hash
+from app.core.text import title_tokens
 from app.models import Company, Job, JobStatus
 
 DESC_DUPLICATE = 90
@@ -35,45 +35,7 @@ class DupMatch:
     needs_review: bool = False
 
 
-_SYNONYMS = {
-    "sr": "senior",
-    "jr": "junior",
-    "mgr": "manager",
-    "eng": "engineer",
-    "&": "and",
-    "parttime": "part-time",
-    "fulltime": "full-time",
-    "ft": "full-time",
-    "pt": "part-time",
-}
-# Words that describe where/how, not which role; syndicated copies add or drop them freely.
-_NOISE = {
-    "remote",
-    "hybrid",
-    "onsite",
-    "on-site",
-    "the",
-    "a",
-    "an",
-    "-",
-    "–",
-    "—",
-    "/",
-    "|",
-    "and",
-    "of",
-}
-
-
-def _tokens(text: str | None) -> frozenset[str]:
-    words = re.findall(r"[\w+#.&-]+", (text or "").lower())
-    out = set()
-    for word in words:
-        word = word.strip(".-")
-        word = _SYNONYMS.get(word, word)
-        if word and word not in _NOISE:
-            out.add(word)
-    return frozenset(out)
+_tokens = title_tokens
 
 
 def _same_title(a: str, b: str) -> bool:

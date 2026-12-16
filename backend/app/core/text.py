@@ -32,3 +32,45 @@ def host_encodes(host: str) -> bool:
     except UnicodeError:
         return False
     return True
+
+
+_SYNONYMS = {
+    "sr": "senior",
+    "jr": "junior",
+    "mgr": "manager",
+    "eng": "engineer",
+    "&": "and",
+    "parttime": "part-time",
+    "fulltime": "full-time",
+    "ft": "full-time",
+    "pt": "part-time",
+}
+# Words that describe where/how, not which role; syndicated copies add or drop them freely.
+_NOISE = {
+    "remote",
+    "hybrid",
+    "onsite",
+    "on-site",
+    "the",
+    "a",
+    "an",
+    "-",
+    "–",
+    "—",
+    "/",
+    "|",
+    "and",
+    "of",
+}
+
+
+def title_tokens(text: str | None) -> frozenset[str]:
+    """Normalised words of a job title or place: synonyms folded, filler words dropped."""
+    words = re.findall(r"[\w+#.&-]+", (text or "").lower())
+    out = set()
+    for word in words:
+        word = word.strip(".-")
+        word = _SYNONYMS.get(word, word)
+        if word and word not in _NOISE:
+            out.add(word)
+    return frozenset(out)

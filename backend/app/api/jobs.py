@@ -4,15 +4,18 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
-from app.api.deps import client_ip, optional_user
+from app.api.deps import client_ip, optional_user, require_roles
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.security import keyed_hash
 from app.models import OutboundClick, User
 from app.schemas.job import JobDetail, JobPage, JobSearchParams
+from app.schemas.matching import MatchOut, MatchUnavailable
 from app.services import job_search as svc
+from app.services import matching
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
+candidate = require_roles("candidate")
 
 
 @router.get("", response_model=JobPage)
@@ -30,6 +33,12 @@ def _job_or_404(db: Session, slug: str):
 @router.get("/{slug}", response_model=JobDetail)
 def job_detail(slug: str, db: Session = Depends(get_db)):
     return svc.detail(_job_or_404(db, slug))
+
+
+@router.get("/{slug}/match", response_model=MatchOut | MatchUnavailable)
+def job_match(slug: str, user: User = Depends(candidate), db: Session = Depends(get_db)):
+    result = matching.score_job(matching.view_for(db, user), _job_or_404(db, slug))
+    return matching.match_out(result) if result else MatchUnavailable()
 
 
 @router.get("/{slug}/apply", response_class=RedirectResponse, status_code=302)
