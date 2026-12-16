@@ -192,3 +192,14 @@ def tag_job_skills_task(limit: int = 2000) -> int:
         count = retag_stale(db, limit)
         db.commit()
         return count
+
+
+@celery_app.task
+def wipe_resume_text_task(older_than_days: int = 7) -> int:
+    """Resume text is kept only until it is reviewed, and never longer than a week."""
+    from app.services.resumes import wipe_old_text
+
+    with runtime.get_session() as db:
+        count = wipe_old_text(db, older_than_days)
+        db.commit()
+        return count

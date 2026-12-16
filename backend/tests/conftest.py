@@ -12,6 +12,7 @@ os.environ["EURI_API_KEY"] = ""
 import tempfile  # noqa: E402
 
 os.environ["MEDIA_ROOT"] = tempfile.mkdtemp(prefix="joborbit-media-")
+os.environ["RESUME_ROOT"] = tempfile.mkdtemp(prefix="joborbit-resumes-")
 
 from collections.abc import Iterator  # noqa: E402
 
