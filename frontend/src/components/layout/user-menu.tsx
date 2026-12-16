@@ -46,6 +46,7 @@ export function UserMenu({ name, dashboard, roles }: { name: string; dashboard: 
           <p className="truncate px-3 py-2 text-sm font-medium">{name}</p>
           <Link role="menuitem" href={dashboard} className={item} onClick={() => setOpen(false)}>{t("dashboard")}</Link>
           {roles.includes("candidate") && <Link role="menuitem" href="/candidate/profile" className={item} onClick={() => setOpen(false)}>{t("profile")}</Link>}
+          {roles.some((r) => r === "admin" || r === "super_admin") && <Link role="menuitem" href="/admin" className={item} onClick={() => setOpen(false)}>Admin</Link>}
           <Link role="menuitem" href={`${base}/settings`} className={item} onClick={() => setOpen(false)}>{t("settings")}</Link>
           <button role="menuitem" type="button" onClick={signOut} className={item}>{t("signOut")}</button>
         </div>

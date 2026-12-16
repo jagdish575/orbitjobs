@@ -12,3 +12,10 @@ export async function requireRole(role: "candidate" | "employer", locale: string
   if (!me.roles.includes(role)) return redirect({ href: homeFor(me), locale });
   return me;
 }
+
+export async function requireAdmin(locale: string): Promise<Me> {
+  const me = await getMe();
+  if (!me) return redirect({ href: "/login?next=/admin", locale });
+  if (!me.roles.some((r) => r === "admin" || r === "super_admin")) return redirect({ href: homeFor(me), locale });
+  return me;
+}
