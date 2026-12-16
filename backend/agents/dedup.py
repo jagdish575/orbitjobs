@@ -2,6 +2,7 @@
 similar roles are never merged; fuzzy layers also require the same location."""
 
 import math
+import re
 from dataclasses import dataclass
 
 from rapidfuzz import fuzz
@@ -11,8 +12,6 @@ from sqlalchemy.orm import Session
 from agents.normalize import canonical_url, content_hash
 from app.models import Company, Job, JobStatus
 
-TITLE_MIN = 92
-LOCATION_MIN = 85
 DESC_DUPLICATE = 90
 DESC_REVIEW = 70
 SEMANTIC_MIN = 0.95
@@ -36,10 +35,57 @@ class DupMatch:
     needs_review: bool = False
 
 
-def _location_score(a: Job, cand: CandidateJob) -> float:
-    if a.location_text and cand.location_text:
-        return fuzz.token_set_ratio(a.location_text.lower(), cand.location_text.lower())
-    return 100.0 if a.country and a.country == cand.country else 0.0
+_SYNONYMS = {
+    "sr": "senior",
+    "jr": "junior",
+    "mgr": "manager",
+    "eng": "engineer",
+    "&": "and",
+    "parttime": "part-time",
+    "fulltime": "full-time",
+    "ft": "full-time",
+    "pt": "part-time",
+}
+# Words that describe where/how, not which role; syndicated copies add or drop them freely.
+_NOISE = {
+    "remote",
+    "hybrid",
+    "onsite",
+    "on-site",
+    "the",
+    "a",
+    "an",
+    "-",
+    "–",
+    "—",
+    "/",
+    "|",
+    "and",
+    "of",
+}
+
+
+def _tokens(text: str | None) -> frozenset[str]:
+    words = re.findall(r"[\w+#.&-]+", (text or "").lower())
+    out = set()
+    for word in words:
+        word = word.strip(".-")
+        word = _SYNONYMS.get(word, word)
+        if word and word not in _NOISE:
+            out.add(word)
+    return frozenset(out)
+
+
+def _same_title(a: str, b: str) -> bool:
+    """Same role only if the titles have the same words. Any extra word ("Senior", "2nd Shift",
+    "German speaking", "CCM") marks a different position, even at the same company."""
+    return _tokens(a) == _tokens(b)
+
+
+def _same_location(job: Job, cand: CandidateJob) -> bool:
+    if job.location_text and cand.location_text:
+        return _tokens(job.location_text) == _tokens(cand.location_text)
+    return bool(job.country) and job.country == cand.country
 
 
 def _cosine(u: list[float], v: list[float]) -> float:
@@ -77,16 +123,14 @@ def find_duplicate(
         .unique()
         .all()
     )
-    title_l, desc_l = cand.title.lower(), cand.description_text.lower()[:5000]
+    desc_l = cand.description_text.lower()[:5000]
     similar: list[Job] = []
     review: DupMatch | None = None
     for job in rows:
-        if fuzz.token_set_ratio(title_l, job.title.lower()) < TITLE_MIN:
-            continue
-        if _location_score(job, cand) < LOCATION_MIN:
+        if not _same_title(cand.title, job.title) or not _same_location(job, cand):
             continue
         similar.append(job)
-        desc_score = fuzz.token_set_ratio(desc_l, (job.description or "").lower()[:5000])
+        desc_score = fuzz.token_sort_ratio(desc_l, (job.description or "").lower()[:5000])
         if desc_score >= DESC_DUPLICATE:
             return DupMatch(job.id, "fuzzy", desc_score / 100)
         if desc_score >= DESC_REVIEW and review is None:
