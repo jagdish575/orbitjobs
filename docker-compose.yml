@@ -47,6 +47,36 @@ services:
     ports: ["127.0.0.1:8000:8000"]
     profiles: ["app"]
 
+  worker:
+    build: ./backend
+    command: ["/app/.venv/bin/celery", "-A", "workers.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-joborbit}:${POSTGRES_PASSWORD:-joborbit_dev}@postgres:5432/${POSTGRES_DB:-joborbit}
+      REDIS_URL: redis://redis:6379/0
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      disable: true
+    stop_grace_period: 60s   # finish the current record before shutting down
+    profiles: ["app"]
+
+  beat:
+    build: ./backend
+    command: ["/app/.venv/bin/celery", "-A", "workers.celery_app", "beat", "--loglevel=info", "--schedule=/tmp/celerybeat-schedule"]
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-joborbit}:${POSTGRES_PASSWORD:-joborbit_dev}@postgres:5432/${POSTGRES_DB:-joborbit}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      redis: {condition: service_healthy}
+    healthcheck:
+      disable: true
+    profiles: ["app"]
+
   frontend:
     build: ./frontend
     environment:
