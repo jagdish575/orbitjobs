@@ -6,11 +6,13 @@
 Browser ──► Next.js (frontend, :3000) ──/api/* rewrite──► FastAPI (backend, :8000) ──► PostgreSQL 18
                  │  server components fetch                     │                     └► Redis 7
                  └──── BACKEND_INTERNAL_URL ───────────────────►│                        (rate limits, cache;
-                                                                 └► SMTP (Mailpit in dev)  Celery broker in Phase 2)
+                                                                 └► SMTP (Mailpit in dev)  Celery broker, locks)
+Celery beat ──► Celery worker ──► employer ATS feeds (Greenhouse, Lever, Ashby) via the SSRF-safe fetcher
+                     └──────────► EURI AI API (optional; gap-filling and embeddings)
 ```
 
 - One server, Docker Compose (decided). Services: `postgres`, `redis`, `mailpit` (dev only),
-  `backend`, `frontend`. The `app` profile adds the two application containers.
+  `backend`, `frontend`, `worker`, `beat`. The `app` profile adds the four application containers.
 - The browser only ever talks to its own origin. `/api/*` is rewritten to FastAPI, so the session
   cookie is first-party and CORS is not needed for the site itself.
 - Server components call the backend directly over the internal network and forward the user's
@@ -25,9 +27,13 @@ Browser ──► Next.js (frontend, :3000) ──/api/* rewrite──► FastAP
 | `backend/app/schemas` | Pydantic request/response models |
 | `backend/app/services` | business logic: auth, profiles, companies, job search, uploads, audit |
 | `backend/app/api` | thin FastAPI routers |
-| `backend/app/cli.py` | operator commands: `create-admin`, `e2e-fixtures` |
+| `backend/app/cli.py` | operator commands: `create-admin`, `e2e-fixtures`, `seed-sources`, `check-sources` |
+| `backend/app/data/starter_sources.json` | 91 public employer job boards, checked live on 2026-12-16, loaded disabled |
 | `backend/alembic` | migrations |
-| `backend/ai_engine`, `agents`, `workers` | empty packages reserved for Phase 2 |
+| `backend/agents` | discovery: SSRF-safe fetcher (`net.py`), source adapters, normalisation, classification, dedup, apply-link verification, the pipeline, daily report |
+| `backend/ai_engine` | EURI provider (OpenAI-compatible), token budget and usage records, validated JSON schemas, disabled and fake providers |
+| `backend/workers` | Celery app, beat schedule, tasks, locks and cancellation |
+| `frontend/src/app/[locale]/admin` | admin console: agent controls, settings, sources, runs, AI status (English only) |
 | `frontend/src/app/[locale]` | all routes, locale-prefixed |
 | `frontend/src/components` | UI, layout, jobs, forms, profile, home |
 | `frontend/src/lib` | API clients, schemas, formatters, filters, guards |
@@ -56,10 +62,32 @@ Browser ──► Next.js (frontend, :3000) ──/api/* rewrite──► FastAP
 - **Employer data before admin tooling.** Employers create a company in `pending` state; only an
   administrator (Phase 4) can verify it. Employers cannot set verification fields (422).
 
-## Phase 2 shape (planned, not built)
+## Discovery (Phase 2)
 
-Celery beat schedules discovery per source; each source adapter fetches through one SSRF-safe
-HTTP client; raw records are stored before extraction, so EURI outages only delay AI steps.
-Deterministic extraction runs first; EURI (OpenAI-compatible, `https://api.euron.one/api/v1/euri`)
-fills gaps under a daily token budget. Dedup: canonical URL → content hash → trigram →
-embeddings, with same-company identity required to merge.
+```
+beat (every 15 min) → discovery_tick → run_discovery (Redis lock: one run at a time)
+  for each enabled source, by priority:
+    adapter fetch (JSON feed) → normalise → upsert job_source_records (raw kept)
+    jobs that vanished from a feed → expired
+  for each new record (savepoint per record, 3 attempts before "failed"):
+    validate (title, apply URL is public http(s), description ≥ 120 chars)
+    → dedup: canonical URL → content hash → same title + same location + similar description
+             → embeddings (cosine ≥ 0.95, only when AI is configured); all layers need the same company
+    → classify by rules (category, seniority, workplace, employment, salary, experience)
+    → AI fills only the gaps, within the daily token budget
+    → job saved as pending_verification
+publish (every 30 min and after each run): newest first, up to the daily target (default 50, UTC day)
+  apply link fetched → ok: active · 404/410: rejected · error: retried later · unsafe: needs_review
+verify (hourly): active jobs re-checked after verify_interval_minutes; 2 × gone → expired; 3 × error → needs_review
+```
+
+- **Raw first.** Records are stored before extraction, so an AI outage only delays gap-filling;
+  nothing waits on it and nothing is invented when it is off.
+- **Target, not quota.** If fewer valid new jobs exist, fewer are published. Old vacancies are
+  never recycled to make up the number.
+- **Sources ship disabled.** An admin reads each board's terms and switches it on.
+  RemoteOK requires attribution on every listing, which job pages do not show yet, so it cannot be enabled.
+- **Controls.** Pause and stop take effect at the next record boundary (Redis cancel flag plus
+  the state in `agent_configurations`), never in the middle of writing a job.
+- **The LLM only returns data.** Its JSON is validated field by field; it never runs SQL,
+  changes permissions or deletes jobs.

@@ -1,6 +1,6 @@
 # Database schema
 
-PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`).
+PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`, `0003_discovery`).
 Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `timestamptz`.
 
 ## Phase 1 tables
@@ -24,6 +24,22 @@ Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `tim
 | `contact_messages` | contact form | name, email, subject, message |
 | `audit_logs` | security and admin actions | `actor_id`, `action`, `target_type/id`, `details jsonb`, `ip` |
 
+## Phase 2 tables (migration 0003)
+
+| Table | Purpose | Notable columns and constraints |
+|---|---|---|
+| `job_sources` | employer job boards | `kind` (greenhouse/lever/ashby/remoteok), `identifier`, `UNIQUE(kind, identifier)`, `enabled` (default false), `priority`, `terms_url`, `attribution_required/text`, `last_checked_at`, `last_status`, `last_error`, `consecutive_failures`, `jobs_seen_last` |
+| `job_source_records` | one posting as seen in a feed | `UNIQUE(source_id, external_id)`, `raw jsonb` (normalised posting), `raw_hash`, `fetched_at`, `last_seen_at`, `status` (new/extracted/ready/published/duplicate/rejected/failed/expired), `attempts`, `reject_reason`, `error`, `job_id` |
+| `job_duplicates` | why a record was merged | `job_id`, `record_id`, `layer` (url/hash/fuzzy/semantic), `score` |
+| `job_processing_logs` | per-record pipeline steps | `record_id`, `job_id`, `run_id`, `step`, `status`, `message` |
+| `job_verification_logs` | apply-link checks | `job_id`, `http_status`, `outcome` (ok/gone/error/blocked), `detail` (error cause, ≤300 chars) |
+| `agent_configurations` | single row `id = 1`, seeded | `state` (running/paused/stopped), `daily_target` 50, `discovery_interval_minutes` 180, `verify_interval_minutes` 1440, `ai_daily_token_budget` 8000, `updated_by` |
+| `agent_runs` | each discovery run | `trigger`, `source_id`, `status`, `counts jsonb`, `error`, `started_at`, `finished_at` |
+| `agent_logs` | run messages | `run_id`, `level`, `message`, `context jsonb` |
+| `ai_usage` | every AI call | `provider`, `model`, `operation`, `status`, `prompt_tokens`, `completion_tokens`, `cost_usd`, `latency_ms` — never the prompt, the response or the key |
+
+`jobs` gains `published_at`, `source_id` (FK `fk_jobs_source_id`) and `external_id`.
+
 ## Indexes on `jobs`
 
 GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `country`;
@@ -39,9 +55,7 @@ GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `cou
 
 ## Tables planned for later phases
 
-Phase 2: `job_sources`, `job_source_records`, `job_duplicates`, `job_processing_logs`,
-`job_verification_logs`, `agent_configurations`, `agent_runs`, `agent_tasks`, `agent_logs`,
-`ai_usage`. Phase 3: `resumes`, `resume_extractions`, `saved_jobs`, `job_alerts`,
+Phase 3: `resumes`, `resume_extractions`, `saved_jobs`, `job_alerts`,
 `job_applications`, `notification_preferences`, `email_notifications`, `email_delivery_logs`.
 Phase 4–5: `system_settings`, `subscription_plans`, `subscriptions`, `billing_records`,
 `advertising_settings`, `social_posts`. Each arrives with the migration of the phase that uses it.

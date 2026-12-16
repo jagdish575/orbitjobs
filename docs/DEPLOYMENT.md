@@ -9,7 +9,10 @@ cp .env.example .env                       # then set SECRET_KEY
 docker compose up -d postgres redis mailpit
 cd backend && uv sync && uv run alembic upgrade head
 uv run python -m app.cli create-admin --email you@example.com
+uv run python -m app.cli seed-sources             # starter job boards, all disabled
 uv run uvicorn app.main:app --reload --port 8000
+uv run celery -A workers.celery_app worker --loglevel=info --concurrency=1   # discovery worker
+uv run celery -A workers.celery_app beat --loglevel=info                     # schedule
 cd ../frontend && npm ci && npm run dev    # http://localhost:3000
 ```
 Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 6381, SMTP 1026.
@@ -18,8 +21,8 @@ Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 63
 
 ```
 docker compose exec -T postgres psql -U joborbit -c "CREATE DATABASE joborbit_test"   # once
-cd backend && uv run pytest            # 121 tests
-cd frontend && npm test && npm run lint # 149 unit tests
+cd backend && uv run pytest            # 334 tests
+cd frontend && npm test && npm run lint # 157 unit tests
 ```
 
 ### Running end-to-end tests
@@ -31,7 +34,7 @@ export ENV=test DATABASE_URL=postgresql+psycopg://joborbit:joborbit_dev@localhos
 uv run alembic upgrade head && uv run python -m app.cli e2e-fixtures
 uv run uvicorn app.main:app --port 8000 &
 cd ../frontend && npm run dev &
-npx playwright test                    # 43 tests at 1440, 768 and 375 px, uses system Chrome
+npx playwright test                    # 47 tests at 1440, 768 and 375 px, uses system Chrome
 ```
 Fixture data is labelled "(test data)" and never loads unless `ENV=test`.
 
@@ -47,12 +50,31 @@ Fixture data is labelled "(test data)" and never loads unless `ENV=test`.
 4. `docker compose --profile app up -d --build`
 5. `docker compose exec backend /app/.venv/bin/alembic upgrade head`
 6. `docker compose exec backend /app/.venv/bin/python -m app.cli create-admin --email …`
+   and `… -m app.cli seed-sources` to load the starter job boards (disabled).
 7. Reverse proxy: use `infrastructure/nginx.conf`. It forwards `/` to the frontend (which proxies
    `/api/*` to the backend) and **overwrites** `X-Forwarded-For` with the real client address.
    The backend trusts that header only from the private compose network (`FORWARDED_ALLOW_IPS`).
    Never expose ports 3000 or 8000 publicly, or clients could forge their IP.
 
 Both images build and the backend container's health check passes (verified 2026-12-15).
+
+## Turning on job discovery
+
+1. Sign in as an admin and open **Admin → Sources**. Every source starts switched off.
+2. For each board, open its terms link and decide whether you accept them. Switch on the ones
+   you accept. RemoteOK sources cannot be switched on yet: their terms require an attribution
+   link on every listing, which job pages do not show.
+3. Open **Admin → Discovery agent**: set the daily target (default 50; it is a ceiling, not a
+   promise), the discovery and verification intervals and the AI token budget. The agent starts
+   in the running state, so the next 15-minute tick runs every enabled source; **Run discovery now**
+   starts one immediately.
+4. The `worker` and `beat` containers (app profile) do the work. Check **Admin → Runs** after
+   the first run, and `check-sources` if a board reports errors.
+5. AI is optional. Without `EURI_API_KEY` the rules still classify jobs and the last dedup layer
+   is skipped; **Admin → AI** shows the state.
+
+Stopping: **Pause** keeps the schedule but runs nothing; **Stop** also cancels the current run at
+the next record. `docker compose stop worker` waits up to 60 s for the current record to finish.
 
 ## Rollback
 

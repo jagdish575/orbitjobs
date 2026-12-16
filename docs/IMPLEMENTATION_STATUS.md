@@ -1,6 +1,19 @@
 # Implementation status
 
-Last updated: 2026-12-15 · Branch `phase-1-foundation`
+Last updated: 2026-12-16 · Branch `phase-2-discovery` (built on `phase-1-foundation`; neither merged)
+
+## Verification run for Phase 2
+
+| Suite | Result |
+|---|---|
+| Backend pytest | **334 passed** (Phase 1 plus fetcher and SSRF, adapters, normalisation, classification, AI provider, dedup, verification, pipeline, workers, report, admin API, starter sources, CLI) |
+| Frontend Vitest | **157 passed** (adds the admin console components) |
+| Playwright e2e | **47 passed** (adds 4 admin console tests) |
+| ESLint / ruff / tsc | clean |
+| `next build` | succeeds, admin routes included |
+| Live source check | 170 public boards probed on 2026-12-16; 91 kept (60 Greenhouse, 7 Lever, 24 Ashby), 12,503 open jobs |
+| Live discovery run | 5 boards enabled on a scratch database: 555 postings found, 500 processed in the first batch, 3 duplicates (all identical reposts, checked by hand), 50 published (the daily target), 552 jobs with 552 distinct slugs. A second run found nothing new and published nothing. |
+| AI | not exercised live: the configured EURI key has been revoked by EURI (see below). The rules classified 727 of 731 live jobs without AI. |
 
 ## Verification run for Phase 1
 
@@ -41,6 +54,29 @@ Last updated: 2026-12-15 · Branch `phase-1-foundation`
 - Newsletter unsubscribe links arrive with the Phase 3 email engine.
 - A layout guard sends signed-out users to `/login?next=/<role>/dashboard` rather than the exact deep link.
 
+## Phase 2 — Discovery agents: done
+
+- [x] Source adapters for Greenhouse, Lever and Ashby public job-board APIs (RemoteOK adapter
+      built but blocked until listings can show its required attribution)
+- [x] 91 live-checked starter boards, loaded disabled with `seed-sources`; `check-sources` reports counts
+- [x] SSRF-safe fetcher with per-host pacing (1 s)
+- [x] Raw records stored before processing; per-record savepoints; 3 attempts before `failed`
+- [x] Validation, normalisation (location, country, workplace, employment, salary, experience) and rule-based category and seniority
+- [x] EURI provider: gap-filling only, schema-validated output, daily token budget, quota and bad-key handling, usage and cost records, embeddings
+- [x] Four-layer dedup (URL, hash, same title + location + similar text, embeddings), same company required
+- [x] Apply-link verification before publishing; re-verification of open jobs; expiry when a link is gone twice or the job leaves its feed
+- [x] Daily publish target (default 50, UTC day), newest first, never padded
+- [x] Celery worker and beat in Compose; one run at a time; pause, stop and cancel at record boundaries
+- [x] Admin API and English-only admin console: agent state and settings, sources, runs, records, AI status, daily report
+
+### Known limits in Phase 2
+
+- Only three ATS families are covered, so the starter list leans towards technology employers.
+- A first run on many boards processes 500 records per batch; the rest follow on the next tick.
+- Dedup is strict on titles: a repost with a reworded title is caught only if its URL or text is identical.
+- Company records created by discovery are `unverified` and have no website until an admin adds one.
+- Job pages do not show source attribution, so sources that require it (RemoteOK) cannot run.
+
 ## Acceptance criteria (brief §16)
 
 | Criterion | Status |
@@ -54,33 +90,36 @@ Last updated: 2026-12-15 · Branch `phase-1-foundation`
 | Job search works | ✅ Phase 1 (e2e) |
 | Company pages work | ✅ Phase 1 |
 | Original application redirects work | ✅ Phase 1 (e2e checks the 302 target) |
-| Discovery agents run on a schedule | ⏳ Phase 2 |
-| Daily collection target configurable, default 50 | ⏳ Phase 2 |
-| Duplicate detection works | ⏳ Phase 2 |
-| Job verification works | ⏳ Phase 2 |
-| Jobs are not published without required validation | ◐ Search shows only `active`/`verified`; the validation pipeline is Phase 2 |
-| Agent failures are recoverable | ⏳ Phase 2 |
-| Admin can start, stop and pause agents | ⏳ Phase 2/4 |
-| Admin can manage sources and jobs | ⏳ Phase 4 |
+| Discovery agents run on a schedule | ✅ Phase 2 (Celery beat; live run) |
+| Daily collection target configurable, default 50 | ✅ Phase 2 (admin settings; tests; live run stopped at 50) |
+| Duplicate detection works | ✅ Phase 2 (tests with real false-positive pairs; live run checked by hand) |
+| Job verification works | ✅ Phase 2 (before publishing and on a schedule) |
+| Jobs are not published without required validation | ✅ Phase 2 (validation, dedup and a live apply-link check before `active`) |
+| Agent failures are recoverable | ✅ Phase 2 (savepoints, retries, retry-failed and reprocess, stale lock expiry) |
+| Admin can start, stop and pause agents | ✅ Phase 2 (API, console, e2e) |
+| Admin can manage sources and jobs | ◐ Sources in Phase 2; job moderation Phase 4 |
 | Admin can manage users and companies | ⏳ Phase 4 (admin accounts exist via CLI) |
-| AI API monitoring works | ⏳ Phase 2/4 |
+| AI API monitoring works | ✅ Phase 2 (`/admin/ai`, usage table; live state shows the revoked key as `auth_failed`) |
 | AI matching works | ⏳ Phase 3 |
 | Email notifications work | ◐ Transactional emails (verify, reset, account exists, password changed, deleted, newsletter confirm) work via SMTP; alerts and digests are Phase 3 |
 | Employer dashboard works | ◐ Company status and editing done; job posting and analytics Phase 4 |
 | Subscription architecture exists, billing disabled | ⏳ Phase 5 |
 | AdSense placements ready but disabled | ⏳ Phase 5 |
 | Website is responsive | ✅ e2e overflow checks at 375/768/1440 |
-| Security tests pass | ◐ Phase 1 security tests pass; SSRF/upload-scanning arrive with their features |
+| Security tests pass | ◐ Phase 1 and 2 security tests pass (incl. SSRF); resume scanning arrives in Phase 3 |
 | Performance is tested | ⏳ Phase 5 (Lighthouse budgets) |
 | Deployment documentation is complete | ◐ Single-server guide written; CI/CD Phase 5 |
 | Database backups are configured | ⏳ Phase 5 |
 
 ## Blocked on credentials or decisions
 
-- **EURI API key** (Phase 2): set `EURI_API_KEY`. Free tier is 10,000 tokens/day, so extraction is rule-based first and AI fills gaps.
+- **EURI API key**: the key in the local `.env` has been deleted on EURI's side (calls return
+  401 with "This API key was deleted"). Create a new key at euron.one/euri and set
+  `EURI_API_KEY`. Until then AI gap-filling and the embeddings layer are off; nothing is faked.
 - **SMTP provider** for production email.
 - **Operator legal details** for the privacy policy and terms.
-- **Source approval**: each Phase 2 job source ships disabled until someone has read and accepted its terms.
+- **Source approval**: all 91 starter boards ship disabled. Someone has to read each board's
+  terms and switch on the accepted ones in Admin → Sources.
 
 ## Final review fixes (2026-12-15)
 

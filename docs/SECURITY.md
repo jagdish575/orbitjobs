@@ -23,12 +23,24 @@
 | Input | NUL characters in query strings and JSON bodies rejected with 422 | `core/input_guard.py` |
 | Bots | contact-form honeypot; rate limits on all public write endpoints | `api/public.py` |
 
+## Implemented in Phase 2
+
+| Area | Control | Where |
+|---|---|---|
+| SSRF | every outbound fetch (feeds and apply-link checks) resolves the host, refuses private, loopback, link-local, multicast, reserved, CGNAT and metadata addresses, connects to the checked IP (with SNI, so DNS rebinding cannot swap it), follows at most 5 redirects by hand and re-checks each, caps bodies at 10 MB and time at 15 s, ignores proxy environment variables, http(s) only | `agents/net.py` |
+| Source input | admins choose a source kind and an identifier matching `^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$`; the feed URL is built from a fixed template, so no admin-supplied URL is ever fetched | `schemas/admin.py`, `agents/adapters/` |
+| Source terms | every source ships disabled; terms URL stored per source; RemoteOK cannot be enabled until listings show its required attribution (409) | `api/admin.py` |
+| Access rules | public APIs only (Greenhouse, Lever, Ashby job-board JSON); a polite identifying User-Agent; no logins, CAPTCHAs, paywalls or anti-bot workarounds; requests to any one host start at least 1 s apart (`PacedFetch`), across feeds and apply-link checks | `agents/net.py`, `workers/runtime.py` |
+| Apply links | a job is published only after its apply URL passes the public-URL check and answers; unsafe links put the job in `needs_review` | `agents/verify.py`, `agents/pipeline.py` |
+| Prompt injection | job text is sent inside `<job>` delimiters with a system prompt that says it is data; the model can only return JSON, which is validated field by field and dropped where invalid | `ai_engine/services.py`, `ai_engine/schemas.py` |
+| LLM authority | the AI only fills empty fields of a job being created; it cannot run SQL, change roles or delete jobs — those paths do not exist in its code | `ai_engine/` |
+| API key | read from the environment only; the admin view says "set" or "not set"; never logged or stored with usage rows; the test suite blanks it | `ai_engine/euri.py`, `api/admin.py`, `tests/conftest.py` |
+| Cost control | daily token budget checked before each call; a 403 quota answer pauses AI until the next UTC day | `ai_engine/euri.py` |
+| Admin actions | admin and super-admin only; every control, settings change and source change audited | `api/admin.py` |
+| Job descriptions | HTML from feeds converted to plain text before storage; rendered as text | `agents/normalize.py` |
+
 ## Planned
 
-- **Phase 2:** SSRF-safe fetcher (scheme allow-list, DNS resolution with private, loopback,
-  link-local and metadata ranges blocked, re-checked on every redirect, size and time caps);
-  source terms tracked per adapter; scraped text treated as data, never as instructions to the LLM;
-  LLM output validated against Pydantic schemas and never allowed to run SQL or change permissions.
 - **Phase 3:** PDF/DOCX validation and malware scanning (ClamAV) for resumes, resume content
   excluded from logs, retention rules.
 - **Phase 4:** separate admin sign-in, TOTP MFA, shorter admin sessions (already 8 h), admin

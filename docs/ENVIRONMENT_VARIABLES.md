@@ -18,9 +18,16 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | `CONTACT_INBOX` | no | empty | where contact-form messages are emailed; stored in the DB either way |
 | `FORWARDED_ALLOW_IPS` | prod | `127.0.0.1` | read by uvicorn: proxies whose `X-Forwarded-For` is trusted. Compose sets the private network `172.28.0.0/24`. Never `*`. |
 | `MEDIA_ROOT` | yes | `./media` | uploaded images (Docker volume `media` at `/data/media`) |
-| `EURI_API_KEY` | Phase 2 | empty | key from euron.one/euri. Empty = AI steps disabled, nothing faked. |
-| `EURI_BASE_URL` | Phase 2 | `https://api.euron.one/api/v1/euri` | per docs.euri.ai |
-| `EURI_MODEL` | Phase 2 | `gpt-4o-mini` | any model id from `GET /models` |
+| `EURI_API_KEY` | no | empty | key from euron.one/euri. Empty = AI steps disabled, nothing faked; rules still classify. Shown to admins only as "set"/"not set". |
+| `EURI_BASE_URL` | no | `https://api.euron.one/api/v1/euri` | per docs.euri.ai |
+| `EURI_MODEL` | no | `gpt-4o-mini` | chat model; any id from `GET /models` |
+| `EURI_EMBED_MODEL` | no | `text-embedding-3-small` | embeddings for the last dedup layer |
+| `EURI_TIMEOUT_S` | no | `30` | per request |
+| `EURI_MAX_RETRIES` | no | `3` | attempts per call, with backoff after 429, 5xx, timeouts and network errors; 401 (bad key) and 403 (quota, then paused until the next UTC day) are not retried |
+| `EURI_PRICE_IN_PER_1K`, `EURI_PRICE_OUT_PER_1K` | no | `0` | USD per 1,000 tokens, for the cost column in `ai_usage`; 0 for free-tier models |
+
+The daily token budget is not an environment variable: admins set it in the console
+(`ai_daily_token_budget`, default 8,000 of the free tier's 10,000).
 
 ## Frontend
 
@@ -38,4 +45,5 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 ## Tests
 
 `TEST_DATABASE_URL` (default `…/joborbit_test`), `TEST_REDIS_URL` (default Redis DB 15),
-`E2E_BASE_URL`, `MAILPIT_URL`, `E2E_REDIS_DB`.
+`E2E_BASE_URL`, `MAILPIT_URL`, `E2E_REDIS_DB`. The backend test suite blanks `EURI_API_KEY`
+so tests never call the real AI API.
