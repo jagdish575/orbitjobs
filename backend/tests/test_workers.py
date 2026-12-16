@@ -115,3 +115,48 @@ def test_beat_schedule_has_expected_tasks():
         "workers.tasks.heartbeat",
         "workers.tasks.publish_task",
     } <= names
+
+
+def test_dedup_review_resolves_needs_review_jobs(db):
+    from agents.normalize import canonical_url, content_hash
+    from tests.factories import make_company, make_job
+
+    acme = make_company(db, name="Dedup Co")
+    text = "Build reliable payment services in Python with a friendly team. " * 4
+    keep = make_job(
+        db,
+        acme,
+        title="Backend Engineer",
+        description=text,
+        application_url="https://a.example/1",
+        canonical_url=canonical_url("https://a.example/1"),
+        content_hash=content_hash(acme.name, "Backend Engineer", "Berlin, Germany", text),
+    )
+    dupe = make_job(
+        db,
+        acme,
+        title="Backend Engineer",
+        description=text,
+        application_url="https://b.example/9",
+        status="needs_review",
+    )
+    unique = make_job(
+        db,
+        acme,
+        title="Office Manager",
+        description="Run our office. " * 12,
+        application_url="https://c.example/3",
+        status="needs_review",
+    )
+    assert tasks.dedup_review_task.delay().get() == {
+        "duplicates": 1,
+        "cleared": 1,
+        "still_review": 0,
+    }
+    db.refresh(dupe)
+    db.refresh(unique)
+    assert (
+        dupe.status == "rejected"
+        and unique.status == "pending_verification"
+        and keep.status == "active"
+    )

@@ -6,10 +6,19 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select, update
 from sqlalchemy.exc import OperationalError
 
+from agents.dedup import CandidateJob, find_duplicate
 from agents.pipeline import publish_ready, run_discovery
 from agents.verify import reverify_active
 from ai_engine import get_provider
-from app.models import AgentConfiguration, AgentRun, JobSourceRecord, RecordStatus
+from app.models import (
+    AgentConfiguration,
+    AgentRun,
+    Job,
+    JobDuplicate,
+    JobSourceRecord,
+    JobStatus,
+    RecordStatus,
+)
 from workers import runtime
 from workers.celery_app import celery_app
 
@@ -109,3 +118,47 @@ def reprocess_task(record_ids: list[str] | None = None, status: str | None = Non
 @celery_app.task
 def heartbeat() -> None:
     runtime.get_redis_client().set(runtime.HEARTBEAT_KEY, int(time.time()), ex=300)
+
+
+@celery_app.task
+def dedup_review_task(limit: int = 500) -> dict:
+    """Re-check jobs flagged as possible duplicates against everything else now in the database."""
+    counts = {"duplicates": 0, "cleared": 0, "still_review": 0}
+    with runtime.get_session() as db:
+        jobs = (
+            db.scalars(select(Job).where(Job.status == JobStatus.needs_review).limit(limit))
+            .unique()
+            .all()
+        )
+        for job in jobs:
+            candidate = CandidateJob(
+                title=job.title,
+                location_text=job.location_text,
+                country=job.country,
+                description_text=job.description or "",
+                apply_url=job.application_url,
+                source_url=job.source_url,
+            )
+            match = find_duplicate(db, candidate, job.company, exclude_job_id=job.id)
+            if match and not match.needs_review:
+                job.status = JobStatus.rejected
+                for record in db.scalars(
+                    select(JobSourceRecord).where(JobSourceRecord.job_id == job.id)
+                ):
+                    db.add(
+                        JobDuplicate(
+                            job_id=match.job_id,
+                            record_id=record.id,
+                            layer=match.layer,
+                            score=match.score,
+                        )
+                    )
+                    record.status, record.job_id = RecordStatus.duplicate, match.job_id
+                counts["duplicates"] += 1
+            elif match:
+                counts["still_review"] += 1
+            else:
+                job.status = JobStatus.pending_verification
+                counts["cleared"] += 1
+        db.commit()
+    return counts

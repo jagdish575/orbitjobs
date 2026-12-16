@@ -49,9 +49,11 @@ def _cosine(u: list[float], v: list[float]) -> float:
 
 
 def find_duplicate(
-    db: Session, cand: CandidateJob, company: Company, provider=None
+    db: Session, cand: CandidateJob, company: Company, provider=None, exclude_job_id=None
 ) -> DupMatch | None:
     live = Job.status != JobStatus.rejected
+    if exclude_job_id is not None:
+        live = live & (Job.id != exclude_job_id)
     same_company = Job.company_id == company.id
 
     urls = {canonical_url(u) for u in (cand.apply_url, cand.source_url) if u}

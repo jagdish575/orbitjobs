@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, candidate, companies, employer, health, jobs, me, media, public
+from app.api import admin, auth, candidate, companies, employer, health, jobs, me, media, public
 from app.core.config import get_settings
 from app.core.csrf import CSRFMiddleware
 from app.core.input_guard import NulByteGuard
@@ -45,7 +45,7 @@ def create_app() -> FastAPI:
             )
         return response
 
-    for module in (health, auth, me, candidate, employer, media, jobs, companies, public):
+    for module in (health, auth, me, candidate, employer, media, jobs, companies, public, admin):
         app.include_router(module.router, prefix="/api")
     return app
 
