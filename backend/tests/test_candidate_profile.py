@@ -160,3 +160,15 @@ def test_text_length_still_enforced(client, outbox):
     verified_user(client, outbox)
     assert client.put("/api/candidate/profile", json={"summary": "x" * 3001}).status_code == 422
     assert client.put("/api/candidate/profile", json={"headline": "x" * 201}).status_code == 422
+
+
+def test_projects_round_trip_and_validation(client, outbox):
+    verified_user(client, outbox)
+    ok = client.put(
+        "/api/candidate/profile",
+        json={"projects": [{"name": "Orbit", "description": "Job search", "url": "https://x.dev"}]},
+    )
+    assert ok.status_code == 200 and ok.json()["projects"][0]["name"] == "Orbit"
+    bad = client.put("/api/candidate/profile", json={"projects": [{"name": ""}]})
+    assert bad.status_code == 422
+    assert client.get("/api/candidate/profile").json()["projects"][0]["url"] == "https://x.dev"

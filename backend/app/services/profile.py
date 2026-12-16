@@ -37,6 +37,7 @@ def get_or_create_profile(db: Session, user: User) -> CandidateProfile:
             experience=[],
             education=[],
             certifications=[],
+            projects=[],
             preferred_titles=[],
             preferred_industries=[],
             preferred_countries=[],
@@ -71,7 +72,7 @@ def update_profile(db: Session, profile: CandidateProfile, data: CandidateProfil
         value = getattr(data, field)
         if field == "skills":
             profile.skills = [CandidateSkill(skill=s) for s in _skills(db, value)]
-        elif field in ("experience", "education", "certifications"):
+        elif field in ("experience", "education", "certifications", "projects"):
             setattr(profile, field, [entry.model_dump() for entry in value])
         else:
             setattr(profile, field, value)

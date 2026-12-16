@@ -80,6 +80,9 @@ class CandidateProfile(TimestampMixin, Base):
     )
     availability: Mapped[str | None] = mapped_column(String(40))
     resume_file_key: Mapped[str | None] = mapped_column(String(100))
+    projects: Mapped[list[dict[str, Any]]] = mapped_column(
+        JSONB, default=list, server_default="[]", nullable=False
+    )
 
     skills: Mapped[list[CandidateSkill]] = relationship(
         cascade="all, delete-orphan", lazy="selectin"

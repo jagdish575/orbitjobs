@@ -167,6 +167,10 @@ class AgentConfiguration(Base):
     discovery_interval_minutes: Mapped[int] = mapped_column(Integer, default=180, nullable=False)
     verify_interval_minutes: Mapped[int] = mapped_column(Integer, default=1440, nullable=False)
     ai_daily_token_budget: Mapped[int] = mapped_column(Integer, default=8000, nullable=False)
+    # Reserved for opt-in resume extraction; discovery cannot spend it.
+    ai_resume_daily_tokens: Mapped[int] = mapped_column(
+        Integer, default=2000, server_default="2000", nullable=False
+    )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
     )

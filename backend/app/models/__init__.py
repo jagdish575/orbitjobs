@@ -1,3 +1,11 @@
+from app.models.candidate import (
+    JobAlert,
+    JobApplication,
+    JobView,
+    Resume,
+    ResumeExtraction,
+    SavedJob,
+)
 from app.models.company import Company, EmployerProfile, VerificationStatus
 from app.models.discovery import (
     AgentConfiguration,
@@ -25,10 +33,28 @@ from app.models.job import (
     WorkplaceType,
 )
 from app.models.misc import AuditLog, ContactMessage, NewsletterSubscriber, OutboundClick
+from app.models.notification import (
+    EmailDeliveryLog,
+    EmailNotification,
+    EmailSuppression,
+    NotificationJob,
+    NotificationPreference,
+)
 from app.models.profile import CandidateProfile, CandidateSkill, Skill
 from app.models.user import AuthToken, Role, TokenPurpose, User, UserRole, UserSession, UserStatus
 
 __all__ = [
+    "EmailDeliveryLog",
+    "EmailNotification",
+    "EmailSuppression",
+    "JobAlert",
+    "JobApplication",
+    "JobView",
+    "NotificationJob",
+    "NotificationPreference",
+    "Resume",
+    "ResumeExtraction",
+    "SavedJob",
     "AgentConfiguration",
     "AgentLog",
     "AgentRun",

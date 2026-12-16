@@ -15,5 +15,6 @@ coverage/
 playwright-report/
 test-results/
 media/
+private/
 frontend/next-env.d.ts
 .playwright-mcp/

@@ -156,6 +156,10 @@ class Job(TimestampMixin, Base):
     external_id: Mapped[str | None] = mapped_column(String(200))
     # Why a job is in needs_review: "duplicate", "apply_blocked" or "verify_errors".
     review_reason: Mapped[str | None] = mapped_column(String(20))
+    # Version of the curated skill list last used to tag this job (app.resume.skills).
+    skills_version: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
     search_vector = mapped_column(TSVECTOR, Computed(SEARCH_VECTOR_SQL, persisted=True))
 
     company: Mapped[Company] = relationship(lazy="joined")

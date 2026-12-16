@@ -197,6 +197,41 @@ def onboarding_complete(db: Session, user: User) -> bool:
     return bool(db.scalar(candidate) or db.scalar(employer))
 
 
+def _delete_candidate_data(db: Session, user: User) -> list[str]:
+    """Remove every Phase 3 row for the user and return resume file keys to delete from disk.
+    The user row itself stays (soft delete), so cascades never fire on their own."""
+    from sqlalchemy import delete
+
+    from app.models import (
+        EmailNotification,
+        JobAlert,
+        JobApplication,
+        JobView,
+        NotificationJob,
+        NotificationPreference,
+        Resume,
+        SavedJob,
+    )
+
+    keys = list(db.scalars(select(Resume.file_key).where(Resume.user_id == user.id)))
+    for model in (
+        NotificationJob,
+        Resume,  # extractions cascade from resumes
+        SavedJob,
+        JobView,
+        JobApplication,
+        JobAlert,
+        NotificationPreference,
+    ):
+        db.execute(delete(model).where(model.user_id == user.id))
+    db.execute(
+        delete(EmailNotification).where(
+            EmailNotification.user_id == user.id, EmailNotification.status == "queued"
+        )
+    )
+    return keys
+
+
 def delete_account(db: Session, user: User) -> list[str]:
     """Soft-delete with PII removal. The row stays so audit logs keep a valid actor id."""
     revoke_all_sessions(db, user)
@@ -209,6 +244,7 @@ def delete_account(db: Session, user: User) -> list[str]:
     employer = db.get(EmployerProfile, user.id)
     if employer:
         db.delete(employer)
+    media_keys.extend(_delete_candidate_data(db, user))
     user.email = f"deleted+{user.id}@invalid"
     user.full_name = "Deleted user"
     user.password_hash = "!"  # noqa: S105  (unusable hash: no password can match)

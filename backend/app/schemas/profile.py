@@ -56,6 +56,12 @@ class CertificationEntry(_Strict):
     url: OptionalUrl = None
 
 
+class ProjectEntry(_Strict):
+    name: str = Field(min_length=1, max_length=200)
+    description: long_text(1000) = None
+    url: OptionalUrl = None
+
+
 class CandidateProfileIn(_Strict):
     """Partial update: only fields present in the request body are changed."""
 
@@ -69,6 +75,7 @@ class CandidateProfileIn(_Strict):
     experience: list[ExperienceEntry] = Field(default_factory=list, max_length=30)
     education: list[EducationEntry] = Field(default_factory=list, max_length=20)
     certifications: list[CertificationEntry] = Field(default_factory=list, max_length=30)
+    projects: list[ProjectEntry] = Field(default_factory=list, max_length=20)
     skills: list[str] = Field(default_factory=list, max_length=50)
     portfolio_url: OptionalUrl = None
     linkedin_url: LinkedInUrl = None
@@ -107,6 +114,7 @@ class CandidateProfileOut(BaseModel):
     experience: list[dict]
     education: list[dict]
     certifications: list[dict]
+    projects: list[dict]
     skills: list[str]
     portfolio_url: str | None
     linkedin_url: str | None

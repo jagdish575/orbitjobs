@@ -6,6 +6,7 @@ from app.core.db import get_db
 from app.core.email import EmailSender, get_email_sender
 from app.core.security import verify_password
 from app.models import Role, User, UserRole
+from app.resume.storage import delete_resume_file
 from app.schemas.auth import AddRoleIn, MeOut, MePatchIn, PasswordConfirmIn
 from app.services import auth as svc
 from app.services.audit import audit
@@ -56,7 +57,8 @@ def delete_me(
     )
     db.commit()
     for key in media_keys:
-        delete_media(key)
+        delete_media(key)  # each ignores keys that aren't its own kind
+        delete_resume_file(key)
     background.add_task(mailer.send, email, "account_deleted", locale, {"name": name})
     response = Response(status_code=204)
     response.delete_cookie(SESSION_COOKIE, path="/")
