@@ -68,7 +68,8 @@ Celery beat ──► Celery worker ──► employer ATS feeds (Greenhouse, Le
 beat (every 15 min) → discovery_tick → run_discovery (Redis lock: one run at a time)
   for each enabled source, by priority:
     adapter fetch (JSON feed) → normalise → upsert job_source_records (raw kept)
-    jobs that vanished from a feed → expired
+    postings that vanished from a feed → their jobs expire, published or not
+    a feed that comes back empty, or whose items mostly no longer parse → source error, nothing expires
   for each new record (savepoint per record, 3 attempts before "failed"):
     validate (title, apply URL is public http(s), description ≥ 120 chars)
     → dedup: canonical URL → content hash → same title + same location + similar description
@@ -77,7 +78,8 @@ beat (every 15 min) → discovery_tick → run_discovery (Redis lock: one run at
     → AI fills only the gaps, within the daily token budget
     → job saved as pending_verification
 publish (every 30 min and after each run): newest first, up to the daily target (default 50, UTC day)
-  apply link fetched → ok: active · 404/410: rejected · error: retried later · unsafe: needs_review
+  apply link fetched → ok: active · 404/410: rejected · error: tried again next time, 3 in a row: needs_review
+  unsafe or blocked link: needs_review
 verify (hourly): active jobs re-checked after verify_interval_minutes; 2 × gone → expired; 3 × error → needs_review
 ```
 
@@ -87,7 +89,15 @@ verify (hourly): active jobs re-checked after verify_interval_minutes; 2 × gone
   never recycled to make up the number.
 - **Sources ship disabled.** An admin reads each board's terms and switches it on.
   RemoteOK requires attribution on every listing, which job pages do not show yet, so it cannot be enabled.
-- **Controls.** Pause and stop take effect at the next record boundary (Redis cancel flag plus
-  the state in `agent_configurations`), never in the middle of writing a job.
+- **Controls.** Pause and stop both end a running discovery at the next record boundary (Redis
+  cancel flag plus the state in `agent_configurations`), never in the middle of writing a job.
+  Manual runs are refused (409) unless the agent is running.
+- **Review reasons.** A job in `needs_review` records why (`duplicate`, `apply_blocked`,
+  `verify_errors`); the duplicate re-check only touches `duplicate`.
+- **Companies.** Discovered jobs attach to a company that discovery created, or to an employer
+  company an admin has verified, never to an unverified self-registered one with the same name.
+- **Time limits.** Soft limit 2 h, hard limit 3 h; the run lock and the broker's redelivery
+  timeout are 4 h, so a long run is never duplicated. Runs left `running` by a crash are closed
+  when the next run starts. After 3 AI calls in a row fail, the run stops calling AI.
 - **The LLM only returns data.** Its JSON is validated field by field; it never runs SQL,
   changes permissions or deletes jobs.

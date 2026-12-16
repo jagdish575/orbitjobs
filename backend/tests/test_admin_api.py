@@ -172,3 +172,16 @@ def test_source_patch_refuses_settings_that_do_nothing(admin_client):
     # pacing is per host for every source (agents.net.PacedFetch), not a per-source setting
     r = admin_client.patch(f"/api/admin/sources/{sid}", json={"min_interval_s": 30})
     assert r.status_code == 422
+
+
+@pytest.mark.parametrize("state", ["paused", "stopped"])
+def test_manual_runs_are_refused_while_the_agent_is_not_running(admin_client, db, queued, state):
+    sid = admin_client.post(
+        "/api/admin/sources", json={"kind": "lever", "identifier": "idle", "company_name": "I"}
+    ).json()["id"]
+    action = {"paused": "pause", "stopped": "stop"}[state]
+    assert admin_client.post(f"/api/admin/agent/{action}").status_code == 200
+    for path in ("/api/admin/agent/run", f"/api/admin/sources/{sid}/run"):
+        r = admin_client.post(path, json={})
+        assert r.status_code == 409 and r.json()["detail"]["code"] == "agent_not_running", path
+    assert not queued

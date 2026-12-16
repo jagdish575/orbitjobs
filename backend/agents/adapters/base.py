@@ -41,11 +41,16 @@ class Adapter:
         raise NotImplementedError
 
     def parse(self, payload: Any, source) -> list[RawJob]:
+        """Skip the odd malformed item, but treat a feed where most items no longer parse as a
+        changed format: an error for the source, so its open jobs are not expired by mistake."""
         jobs = []
-        for item in self.items(payload):
+        items = self.items(payload)
+        skipped = 0
+        for item in items:
             try:
                 job = self.to_raw(item, source)
             except (KeyError, TypeError, ValueError, AttributeError) as err:
+                skipped += 1
                 log.info(
                     "skipping malformed item",
                     extra={"context": {"kind": self.kind, "error": str(err)}},
@@ -53,6 +58,8 @@ class Adapter:
                 continue
             if job is not None and job.title.strip():
                 jobs.append(job)
+        if items and skipped * 2 > len(items):
+            raise AdapterError(f"{skipped} of {len(items)} items could not be read")
         return jobs
 
     def fetch(self, source, fetch: Fetch = fetch_json) -> list[RawJob]:

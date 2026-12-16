@@ -138,7 +138,10 @@ def find_duplicate(
 
     if similar and provider is not None and hasattr(provider, "embed"):
         texts = [cand.description_text[:4000]] + [(j.description or "")[:4000] for j in similar[:5]]
-        vectors = provider.embed(texts)
+        try:
+            vectors = provider.embed(texts)
+        except Exception:  # noqa: BLE001 - the semantic layer is optional; never lose the record
+            vectors = None
         if vectors and len(vectors) == len(texts):
             for job, vector in zip(similar[:5], vectors[1:], strict=False):
                 score = _cosine(vectors[0], vector)

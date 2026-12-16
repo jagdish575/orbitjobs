@@ -6,8 +6,8 @@ Last updated: 2026-12-16 · Branch `phase-2-discovery` (built on `phase-1-founda
 
 | Suite | Result |
 |---|---|
-| Backend pytest | **334 passed** (Phase 1 plus fetcher and SSRF, adapters, normalisation, classification, AI provider, dedup, verification, pipeline, workers, report, admin API, starter sources, CLI) |
-| Frontend Vitest | **157 passed** (adds the admin console components) |
+| Backend pytest | **356 passed** (Phase 1 plus fetcher and SSRF, adapters, normalisation, classification, AI provider, dedup, verification, pipeline, workers, report, admin API, starter sources, CLI) |
+| Frontend Vitest | **158 passed** (adds the admin console components) |
 | Playwright e2e | **47 passed** (adds 4 admin console tests) |
 | ESLint / ruff / tsc | clean |
 | `next build` | succeeds, admin routes included |

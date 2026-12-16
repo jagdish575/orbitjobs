@@ -15,6 +15,8 @@ from pydantic import BaseModel
 
 from ai_engine.provider import Usage, UsageStore
 
+FAILURES_TO_PAUSE = 3
+
 
 class EuriProvider:
     name = "euri"
@@ -35,6 +37,10 @@ class EuriProvider:
         self.budget = budget
         self.base = settings.EURI_BASE_URL.rstrip("/")
         self.transport = transport
+        # Consecutive calls that failed after every retry. A provider lives for one run, so
+        # after FAILURES_TO_PAUSE the run stops waiting on an unreachable API (each failed
+        # call costs up to timeout x retries) and finishes with rule-based fields.
+        self._failures = 0
 
     # -- helpers ------------------------------------------------------------------------------
     def _quota_key(self) -> str:
@@ -94,6 +100,9 @@ class EuriProvider:
         self, operation: str, system: str, user: str, schema: type[BaseModel]
     ) -> BaseModel | None:
         started = time.monotonic()
+        if self._failures >= FAILURES_TO_PAUSE:
+            self._record(operation, "circuit_open", started)
+            return None
         if self._quota_blocked():
             self._record(operation, "quota", started)
             return None
@@ -153,15 +162,19 @@ class EuriProvider:
                     )
                     return None
                 self._record(operation, "ok", started, body.get("usage"))
+                self._failures = 0
                 return (
                     schema.lenient(data)
                     if hasattr(schema, "lenient")
                     else schema.model_validate(data)
                 )
+        self._failures += 1
         return None
 
     def embed(self, texts: list[str]) -> list[list[float]] | None:
         started = time.monotonic()
+        if self._failures >= FAILURES_TO_PAUSE:
+            return None
         if self._quota_blocked() or self.store.tokens_today() >= self.budget():
             return None
         try:
@@ -175,6 +188,7 @@ class EuriProvider:
                 )
         except httpx.HTTPError:
             self._record("embed", "error", started)
+            self._failures += 1
             return None
         if response.status_code == 403:
             self._block_until_tomorrow()
@@ -183,9 +197,14 @@ class EuriProvider:
         if response.status_code != 200:
             self._record("embed", "error", started)
             return None
-        body = response.json()
+        try:
+            body = response.json()
+            vectors = [list(map(float, item["embedding"])) for item in body["data"]]
+        except (ValueError, KeyError, TypeError, IndexError):
+            self._record("embed", "invalid_output", started)
+            return None
         self._record("embed", "ok", started, body.get("usage"))
-        return [item["embedding"] for item in body.get("data", [])]
+        return vectors
 
     def health(self) -> dict:
         try:

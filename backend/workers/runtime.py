@@ -13,7 +13,7 @@ from app.core.redis import get_redis
 LOCK_KEY = "lock:discovery"
 CANCEL_KEY = "agent:cancel"
 HEARTBEAT_KEY = "worker:heartbeat"
-LOCK_TTL_S = 3600
+LOCK_TTL_S = 4 * 3600  # longer than the task's hard time limit (3 h)
 
 # One request per host per second, across feeds and apply-link checks.
 fetch = PacedFetch(fetch_json)

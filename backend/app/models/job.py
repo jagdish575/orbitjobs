@@ -154,6 +154,8 @@ class Job(TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("job_sources.id", ondelete="SET NULL"), index=True
     )
     external_id: Mapped[str | None] = mapped_column(String(200))
+    # Why a job is in needs_review: "duplicate", "apply_blocked" or "verify_errors".
+    review_reason: Mapped[str | None] = mapped_column(String(20))
     search_vector = mapped_column(TSVECTOR, Computed(SEARCH_VECTOR_SQL, persisted=True))
 
     company: Mapped[Company] = relationship(lazy="joined")

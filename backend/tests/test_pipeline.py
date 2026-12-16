@@ -201,3 +201,92 @@ def test_published_job_fields(db, source):
     assert job.seniority == "senior" and job.category.slug == "software-development"
     assert job.canonical_url == "https://job-boards.greenhouse.io/fixture/jobs/1001"
     assert job.source_id == source.id
+
+
+def test_a_crashing_apply_check_does_not_stop_publishing(db, source):
+    def verify(url, **kw):
+        if url.endswith("/5001"):
+            raise ValueError("Invalid IPv6 URL")
+        return FetchResult(200, url, {}, b"")
+
+    result = run_discovery(
+        db,
+        "manual",
+        fetch=Feed(greenhouse_payload(3)),
+        verify_fetch=verify,
+        provider=FakeProvider([]),
+    )
+    assert result.status == "completed" and result.counts["published"] == 2
+
+
+def test_unpublished_job_that_vanishes_is_expired_not_published(db, source):
+    set_target(db, 1)
+    run(db, Feed(greenhouse_payload(3)))  # publishes the newest (5003); 5001 and 5002 wait
+    result = discover_source(db, source, fetch=Feed(greenhouse_payload(1, start=3)))
+    assert result.expired == 2
+    assert count(db, Job, Job.status == "expired") == 2
+    assert count(db, JobSourceRecord, JobSourceRecord.status == "ready") == 0
+    set_target(db, 10)
+    assert publish_ready(db, target=10, verify_fetch=ok_verify) == 0
+
+
+def test_empty_feed_does_not_expire_a_source(db, source):
+    run(db, Feed(greenhouse_payload(3)))
+    result = discover_source(db, source, fetch=Feed({"jobs": []}))
+    assert result.expired == 0 and result.error
+    assert count(db, Job, Job.status == "active") == 3
+    assert source.last_status == "error"
+
+
+def test_feed_whose_items_no_longer_parse_is_a_source_error(db, source):
+    run(db, Feed(greenhouse_payload(3)))
+    broken = greenhouse_payload(3)
+    for item in broken["jobs"]:
+        del item["absolute_url"]  # the ATS renamed a field
+    result = discover_source(db, source, fetch=Feed(broken))
+    assert result.expired == 0 and result.error
+    assert count(db, Job, Job.status == "active") == 3
+
+
+def test_record_rejected_at_publish_is_reprocessed_when_it_changes(db, source):
+    def verify(url, **kw):
+        return FetchResult(404 if url.endswith("/5001") else 200, url, {}, b"")
+
+    run_discovery(
+        db,
+        "manual",
+        fetch=Feed(greenhouse_payload(2)),
+        verify_fetch=verify,
+        provider=FakeProvider([]),
+    )
+    record = db.scalar(select(JobSourceRecord).where(JobSourceRecord.external_id == "5001"))
+    assert record.status == "rejected" and record.reject_reason == "apply_url_gone"
+    changed = greenhouse_payload(2)
+    changed["jobs"][0]["content"] += " Updated."
+    second = run(db, Feed(changed))
+    db.refresh(record)
+    assert record.status == "published" and second.counts["published"] == 1
+    assert count(db, Job, Job.status == "active") == 2
+
+
+def test_discovered_jobs_never_attach_to_an_unverified_employer_company(db, source):
+    from app.models import Company, User
+
+    impostor = User(email="impostor@example.com", password_hash="x", full_name="Not Them")
+    db.add(impostor)
+    db.flush()
+    fake = Company(
+        name="Pipeline Co",
+        slug="pipeline-co-fake",
+        website="https://phish.example",
+        verification_status="pending",
+        created_by=impostor.id,
+    )
+    db.add(fake)
+    db.flush()
+    run(db, Feed(greenhouse_payload(2)))
+    jobs = db.scalars(select(Job)).all()
+    assert len(jobs) == 2 and all(j.company_id != fake.id for j in jobs)
+    assert len({j.company_id for j in jobs}) == 1
+    run(db, Feed(greenhouse_payload(2, start=3)))  # later runs pick the same company row
+    assert len({j.company_id for j in db.scalars(select(Job))}) == 1

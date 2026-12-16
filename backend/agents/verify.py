@@ -31,6 +31,8 @@ def verify_apply_url(url: str | None, fetch=safe_fetch) -> VerifyOutcome:
         if err.code in ("blocked_ip", "scheme", "host"):
             return VerifyOutcome("blocked", detail=err.code)
         return VerifyOutcome("error", detail=str(err)[:300])
+    except Exception as err:  # one odd URL must never stop publishing or re-verification
+        return VerifyOutcome("error", detail=f"unexpected: {type(err).__name__}"[:300])
     if result.status < 400:
         return VerifyOutcome("ok", result.status)
     if result.status in (404, 410):
@@ -54,7 +56,7 @@ def record_verification(db: Session, job: Job, outcome: VerifyOutcome) -> None:
         job.last_verified_at = now
         return
     if outcome.outcome == "blocked":
-        job.status = JobStatus.needs_review
+        job.status, job.review_reason = JobStatus.needs_review, "apply_blocked"
         return
     recent = db.scalars(
         select(JobVerificationLog.outcome)
@@ -65,7 +67,7 @@ def record_verification(db: Session, job: Job, outcome: VerifyOutcome) -> None:
     if len(recent) >= GONE_TO_EXPIRE and all(o == "gone" for o in recent[:GONE_TO_EXPIRE]):
         job.status = JobStatus.expired
     elif len(recent) >= ERRORS_TO_REVIEW and all(o in ("error", "gone") for o in recent):
-        job.status = JobStatus.needs_review
+        job.status, job.review_reason = JobStatus.needs_review, "verify_errors"
 
 
 def reverify_active(db: Session, interval_minutes: int, limit: int = 200, fetch=safe_fetch) -> dict:

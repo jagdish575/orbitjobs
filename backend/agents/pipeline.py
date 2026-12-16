@@ -6,11 +6,13 @@ import dataclasses
 import hashlib
 import json
 import logging
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from sqlalchemy import func, select
+from celery.exceptions import SoftTimeLimitExceeded
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from agents.adapters import ADAPTERS, AdapterError
@@ -78,6 +80,15 @@ def _agent_log(db: Session, run: AgentRun | None, level: str, message: str, **co
     db.add(AgentLog(run_id=run.id if run else None, level=level, message=message, context=context))
 
 
+_OPEN_RECORD = (RecordStatus.ready, RecordStatus.published)
+_OPEN_JOB = (
+    JobStatus.active,
+    JobStatus.verified,
+    JobStatus.pending_verification,
+    JobStatus.needs_review,
+)
+
+
 def discover_source(
     db: Session, source: JobSource, run: AgentRun | None = None, fetch=fetch_json
 ) -> DiscoverResult:
@@ -106,6 +117,15 @@ def discover_source(
         r.external_id: r
         for r in db.scalars(select(JobSourceRecord).where(JobSourceRecord.source_id == source.id))
     }
+    if not jobs and any(r.status in _OPEN_RECORD for r in records.values()):
+        # A board with open jobs does not usually empty in one go; trust it on the next check.
+        source.last_status = "error"
+        source.last_error = "feed returned no jobs; open jobs kept until it does again"
+        source.consecutive_failures += 1
+        result.error = source.last_error
+        _agent_log(db, run, "warning", "empty feed", source=f"{source.kind}:{source.identifier}")
+        db.flush()
+        return result
     seen_ids = set()
     for job in jobs:
         data = _serialise(job)
@@ -130,14 +150,23 @@ def discover_source(
             record.raw, record.raw_hash = data, digest
             result.updated += 1
             if record.status in (RecordStatus.rejected, RecordStatus.failed):
+                # Retried from scratch: a job rejected at publish (link gone) stays rejected,
+                # and the record makes a new one.
                 record.status, record.attempts, record.error = RecordStatus.new, 0, None
+                record.reject_reason, record.job_id = None, None
 
     for external_id, record in records.items():
-        if external_id in seen_ids or record.status != RecordStatus.published or not record.job_id:
+        if external_id in seen_ids:
             continue
-        job = db.get(Job, record.job_id)
-        if job and job.status in (JobStatus.active, JobStatus.verified):
+        if record.status in (RecordStatus.new, RecordStatus.extracted, RecordStatus.failed):
+            record.status = RecordStatus.expired  # never became a job
+            continue
+        if record.status not in _OPEN_RECORD or not record.job_id:
+            continue
+        job = db.get(Job, record.job_id)  # ready/published records own their job
+        if job and job.status in _OPEN_JOB:
             job.status = JobStatus.expired
+            job.review_reason = None
             record.status = RecordStatus.expired
             result.expired += 1
 
@@ -154,7 +183,20 @@ def discover_source(
 
 def _ensure_company(db: Session, raw: RawJob, source: JobSource) -> Company:
     name = raw.company_name.strip() or source.company_name
-    company = db.scalar(select(Company).where(func.lower(Company.name) == name.lower()).limit(1))
+    # Only rows discovery made, or an employer company an admin has verified. A self-registered
+    # employer can name a company anything, so an unverified one never receives these jobs.
+    company = db.scalar(
+        select(Company)
+        .where(
+            func.lower(Company.name) == name.lower(),
+            or_(
+                Company.created_by.is_(None),
+                Company.verification_status == VerificationStatus.verified,
+            ),
+        )
+        .order_by(Company.created_by.is_(None).desc(), Company.created_at, Company.id)
+        .limit(1)
+    )
     if company is None:
         company = Company(
             name=name,
@@ -233,8 +275,11 @@ def process_record(
     category_id = None
     if facts.get("category"):
         category_id = db.scalar(select(JobCategory.id).where(JobCategory.slug == facts["category"]))
+    slug = _job_slug(raw, company)
+    if db.scalar(select(Job.id).where(Job.slug == slug)):
+        slug = f"{slug}-{uuid.uuid4().hex[:4]}"  # this record's earlier job was rejected
     job = Job(
-        slug=_job_slug(raw, company),
+        slug=slug,
         title=raw.title[:250],
         company_id=company.id,
         description=raw.description_text,
@@ -255,6 +300,7 @@ def process_record(
         canonical_url=canonical,
         content_hash=content_hash(company.name, raw.title, raw.location_text, raw.description_text),
         status=JobStatus.needs_review if duplicate else JobStatus.pending_verification,
+        review_reason="duplicate" if duplicate else None,
         category_id=category_id,
         posted_at=raw.posted_at,
         source_id=source.id,
@@ -317,7 +363,7 @@ def publish_ready(
             job.status = JobStatus.rejected
             _reject(record, "apply_url_gone")
         elif outcome.outcome == "blocked":
-            job.status = JobStatus.needs_review
+            job.status, job.review_reason = JobStatus.needs_review, "apply_blocked"
         db.flush()
     return published
 
@@ -437,6 +483,9 @@ def _process_safely(
         outcome = process_record(db, record, source, provider, run)
         savepoint.commit()
         return outcome
+    except SoftTimeLimitExceeded:
+        savepoint.rollback()  # the run is out of time; not this record's fault
+        raise
     except Exception as err:
         savepoint.rollback()
         record.attempts += 1

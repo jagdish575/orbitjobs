@@ -1,3 +1,4 @@
+import ipaddress
 import re
 import unicodedata
 import uuid
@@ -17,3 +18,17 @@ def skill_key(value: str) -> str:
 
 def clean_line(value: str) -> str:
     return " ".join(value.split())
+
+
+def host_encodes(host: str) -> bool:
+    """False for names DNS cannot carry: empty labels, labels over 63 characters, bad IDNA."""
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        pass
+    try:
+        host.encode("idna")
+    except UnicodeError:
+        return False
+    return True

@@ -1,6 +1,6 @@
 # Database schema
 
-PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`, `0003_discovery`).
+PostgreSQL 18. Migrations live in `backend/alembic/versions` (`0001_phase1`, `0002_job_categories`, `0003_discovery`, `0004_review_reason`).
 Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `timestamptz`.
 
 ## Phase 1 tables
@@ -38,7 +38,8 @@ Extensions: `citext`, `pg_trgm`. All primary keys are UUIDs. Timestamps are `tim
 | `agent_logs` | run messages | `run_id`, `level`, `message`, `context jsonb` |
 | `ai_usage` | every AI call | `provider`, `model`, `operation`, `status`, `prompt_tokens`, `completion_tokens`, `cost_usd`, `latency_ms` — never the prompt, the response or the key |
 
-`jobs` gains `published_at`, `source_id` (FK `fk_jobs_source_id`) and `external_id`.
+`jobs` gains `published_at`, `source_id` (FK `fk_jobs_source_id`) and `external_id`, and in
+migration 0004 `review_reason` (`duplicate`, `apply_blocked`, `verify_errors`; null outside `needs_review`).
 
 ## Indexes on `jobs`
 

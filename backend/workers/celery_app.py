@@ -13,6 +13,9 @@ celery_app.conf.update(
     worker_prefetch_multiplier=1,
     task_time_limit=3 * 3600,
     task_soft_time_limit=2 * 3600,
+    # acks_late on Redis: an unacknowledged task is redelivered after this, so it must be
+    # longer than any run may last, or a second copy starts beside the first.
+    broker_transport_options={"visibility_timeout": 4 * 3600},
     timezone="UTC",
     beat_schedule={
         "discovery-tick": {"task": "workers.tasks.discovery_tick", "schedule": 15 * 60},

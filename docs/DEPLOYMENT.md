@@ -11,7 +11,7 @@ cd backend && uv sync && uv run alembic upgrade head
 uv run python -m app.cli create-admin --email you@example.com
 uv run python -m app.cli seed-sources             # starter job boards, all disabled
 uv run uvicorn app.main:app --reload --port 8000
-uv run celery -A workers.celery_app worker --loglevel=info --concurrency=1   # discovery worker
+uv run celery -A workers.celery_app worker --loglevel=info --concurrency=2   # discovery worker (as in compose)
 uv run celery -A workers.celery_app beat --loglevel=info                     # schedule
 cd ../frontend && npm ci && npm run dev    # http://localhost:3000
 ```
@@ -21,8 +21,8 @@ Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 63
 
 ```
 docker compose exec -T postgres psql -U joborbit -c "CREATE DATABASE joborbit_test"   # once
-cd backend && uv run pytest            # 334 tests
-cd frontend && npm test && npm run lint # 157 unit tests
+cd backend && uv run pytest            # 356 tests
+cd frontend && npm test && npm run lint # 158 unit tests
 ```
 
 ### Running end-to-end tests
@@ -73,8 +73,8 @@ Both images build and the backend container's health check passes (verified 2026
 5. AI is optional. Without `EURI_API_KEY` the rules still classify jobs and the last dedup layer
    is skipped; **Admin → AI** shows the state.
 
-Stopping: **Pause** keeps the schedule but runs nothing; **Stop** also cancels the current run at
-the next record. `docker compose stop worker` waits up to 60 s for the current record to finish.
+Stopping: **Pause** and **Stop** both end the current run at the next record and run nothing new
+until you resume or start again; manual runs are refused meanwhile. `docker compose stop worker` waits up to 60 s for the current record to finish.
 
 ## Rollback
 

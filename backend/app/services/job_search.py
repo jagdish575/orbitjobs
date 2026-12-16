@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from sqlalchemy import Select, desc, func, literal, literal_column, or_, select
 from sqlalchemy.orm import Session
 
-from app.core.text import skill_key
+from app.core.text import host_encodes, skill_key
 from app.models import (
     PUBLIC_STATUSES,
     VISIBLE_DETAIL_STATUSES,
@@ -42,10 +42,17 @@ _SIMPLE = literal_column("'simple'::regconfig")
 def safe_external_url(url: str | None) -> str | None:
     if not url:
         return None
-    parts = urlsplit(url.strip())
-    if parts.scheme not in ("http", "https") or not parts.hostname:
+    url = url.strip()
+    if any(ord(c) < 32 or ord(c) == 127 for c in url):
         return None
-    return url.strip()
+    try:
+        parts = urlsplit(url)
+        host = parts.hostname
+    except ValueError:
+        return None
+    if parts.scheme not in ("http", "https") or not host or not host_encodes(host):
+        return None
+    return url
 
 
 def _host(url: str | None) -> str | None:

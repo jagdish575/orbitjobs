@@ -51,6 +51,18 @@ def run_discovery_task(trigger: str, source_id: str | None = None, force: bool =
         if not acquired:
             return "locked"
         with runtime.get_session() as db:
+            # Holding the lock means no other run is alive: anything still "running" was cut
+            # off by a crash or the hard time limit.
+            db.execute(
+                update(AgentRun)
+                .where(AgentRun.status == "running")
+                .values(
+                    status="failed",
+                    finished_at=datetime.now(UTC),
+                    error="interrupted (worker stopped or hit its time limit)",
+                )
+            )
+            db.commit()
             redis_client = runtime.get_redis_client()
             budget = _config(db).ai_daily_token_budget
             provider = get_provider(redis_client, budget=lambda: budget)
@@ -126,7 +138,11 @@ def dedup_review_task(limit: int = 500) -> dict:
     counts = {"duplicates": 0, "cleared": 0, "still_review": 0}
     with runtime.get_session() as db:
         jobs = (
-            db.scalars(select(Job).where(Job.status == JobStatus.needs_review).limit(limit))
+            db.scalars(
+                select(Job)
+                .where(Job.status == JobStatus.needs_review, Job.review_reason == "duplicate")
+                .limit(limit)
+            )
             .unique()
             .all()
         )
@@ -141,7 +157,7 @@ def dedup_review_task(limit: int = 500) -> dict:
             )
             match = find_duplicate(db, candidate, job.company, exclude_job_id=job.id)
             if match and not match.needs_review:
-                job.status = JobStatus.rejected
+                job.status, job.review_reason = JobStatus.rejected, None
                 for record in db.scalars(
                     select(JobSourceRecord).where(JobSourceRecord.job_id == job.id)
                 ):
@@ -158,7 +174,10 @@ def dedup_review_task(limit: int = 500) -> dict:
             elif match:
                 counts["still_review"] += 1
             else:
-                job.status = JobStatus.pending_verification
+                job.review_reason = None
+                job.status = (
+                    JobStatus.active if job.published_at else JobStatus.pending_verification
+                )
                 counts["cleared"] += 1
         db.commit()
     return counts

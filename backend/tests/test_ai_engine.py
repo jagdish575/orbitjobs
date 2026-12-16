@@ -150,3 +150,57 @@ def test_get_provider_disabled_without_key(redis_client):
         get_provider(redis_client, settings=get_settings().model_copy(update={"EURI_API_KEY": ""})),
         DisabledProvider,
     )
+
+
+EMBED_URL = "https://api.euron.one/api/v1/euri/embeddings"
+
+
+@respx.mock
+@pytest.mark.parametrize(
+    "response",
+    [
+        httpx.Response(200, text="<html>maintenance</html>"),
+        httpx.Response(200, json={"data": [{"vector": [0.1]}]}),
+        httpx.Response(200, json=["unexpected"]),
+    ],
+)
+def test_bad_embedding_responses_are_rejected(provider, response):
+    p, store = provider
+    respx.post(EMBED_URL).mock(return_value=response)
+    assert p.embed(["a", "b"]) is None
+    assert store.items[-1].status == "invalid_output"
+
+
+@respx.mock
+def test_repeated_failures_stop_calling_for_the_rest_of_the_run(provider):
+    p, store = provider
+    route = respx.post(URL).mock(side_effect=httpx.ReadTimeout("slow"))
+    for _ in range(3):
+        assert p.complete_json("job_facts", "s", "u", JobFacts) is None
+    calls = route.call_count
+    assert p.complete_json("job_facts", "s", "u", JobFacts) is None
+    assert route.call_count == calls
+    assert store.items[-1].status == "circuit_open"
+
+
+@respx.mock
+def test_a_success_resets_the_failure_count(provider):
+    p, store = provider
+    replies = iter([httpx.ReadTimeout("slow")] * 6 + [chat('{"category": "engineering"}')])
+
+    def answer(request):
+        reply = next(replies, None)
+        if reply is None or isinstance(reply, Exception):
+            raise reply or httpx.ReadTimeout("slow")
+        return reply
+
+    route = respx.post(URL).mock(side_effect=answer)
+    for _ in range(3):  # fail, fail, succeed
+        p.complete_json("job_facts", "s", "u", JobFacts)
+    assert store.items[-1].status == "ok"
+    for _ in range(3):  # three new failures in a row are needed before calls stop
+        p.complete_json("job_facts", "s", "u", JobFacts)
+    retries = get_settings().EURI_MAX_RETRIES
+    assert route.call_count == 2 * retries + 1 + 3 * retries
+    assert p.complete_json("job_facts", "s", "u", JobFacts) is None
+    assert store.items[-1].status == "circuit_open"

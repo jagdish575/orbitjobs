@@ -194,3 +194,37 @@ def test_worker_fetchers_are_paced():
     from workers import runtime
 
     assert isinstance(runtime.fetch, PacedFetch) and isinstance(runtime.verify_fetch, PacedFetch)
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["https://careers..acme.com/jobs/1", f"https://{'a' * 64}.example.com/x"],
+)
+def test_unencodable_host_is_a_fetch_error(url):
+    with pytest.raises(FetchError) as err:
+        safe_fetch(url)
+    assert err.value.code == "host"
+
+
+@respx.mock
+def test_malformed_redirect_is_a_fetch_error():
+    respx.get(f"https://{PUBLIC}/a").mock(
+        return_value=httpx.Response(302, headers={"location": "http://[bad/"})
+    )
+    with pytest.raises(FetchError) as err:
+        safe_fetch("https://good.example/a", resolver=resolver({}))
+    assert err.value.code == "host"
+
+
+@respx.mock
+def test_control_characters_are_a_fetch_error():
+    with pytest.raises(FetchError) as err:
+        safe_fetch("https://good.example/a\x00b", resolver=resolver({}))
+    assert err.value.code == "host"
+
+
+def test_safe_external_url_rejects_unencodable_hosts():
+    from app.services.job_search import safe_external_url
+
+    assert safe_external_url("https://careers..acme.com/jobs/1") is None
+    assert safe_external_url("https://jobs.lever.co/acme/1") == "https://jobs.lever.co/acme/1"

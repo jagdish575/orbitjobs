@@ -150,6 +150,7 @@ def _queue(db: Session, user: User, request: Request, action: str, task: str, **
 def run_now(
     body: RunIn, request: Request, user: User = Depends(admin_only), db: Session = Depends(get_db)
 ):
+    _require_running(db)
     kwargs = {"trigger": "manual"}
     if body.source_id:
         kwargs.update(trigger="single_source", source_id=str(body.source_id), force=True)
@@ -260,6 +261,20 @@ def create_source(
     return source
 
 
+def _require_running(db: Session) -> None:
+    """A run checks the agent state before every record, so queueing one while the agent is
+    paused or stopped would do nothing. Say so instead of answering "queued"."""
+    state = str(_config(db).state)
+    if state != "running":
+        raise HTTPException(
+            409,
+            detail={
+                "code": "agent_not_running",
+                "message": f"The agent is {state}. Resume or start it to run discovery.",
+            },
+        )
+
+
 def _refuse_unattributed(source: JobSource) -> None:
     """RemoteOK's terms require a followed "Remote OK" link on every listing. Job pages do not
     render source attribution yet, so such a source may not run."""
@@ -316,6 +331,7 @@ def run_source(
     db: Session = Depends(get_db),
 ):
     _refuse_unattributed(_source_or_404(db, source_id))
+    _require_running(db)
     return _queue(
         db,
         user,

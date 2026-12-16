@@ -27,16 +27,17 @@
 
 | Area | Control | Where |
 |---|---|---|
-| SSRF | every outbound fetch (feeds and apply-link checks) resolves the host, refuses private, loopback, link-local, multicast, reserved, CGNAT and metadata addresses, connects to the checked IP (with SNI, so DNS rebinding cannot swap it), follows at most 5 redirects by hand and re-checks each, caps bodies at 10 MB and time at 15 s, ignores proxy environment variables, http(s) only | `agents/net.py` |
+| SSRF | every outbound fetch (feeds and apply-link checks) resolves the host, refuses private, loopback, link-local, multicast, reserved, CGNAT and metadata addresses, connects to the checked IP (with SNI, so DNS rebinding cannot swap it), follows at most 5 redirects by hand and re-checks each, caps bodies at 10 MB, times out a connect or read after 15 s, ignores proxy environment variables, http(s) only; malformed hosts, redirects and control characters fail that one fetch | `agents/net.py` |
 | Source input | admins choose a source kind and an identifier matching `^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$`; the feed URL is built from a fixed template, so no admin-supplied URL is ever fetched | `schemas/admin.py`, `agents/adapters/` |
 | Source terms | every source ships disabled; terms URL stored per source; RemoteOK cannot be enabled until listings show its required attribution (409) | `api/admin.py` |
-| Access rules | public APIs only (Greenhouse, Lever, Ashby job-board JSON); a polite identifying User-Agent; no logins, CAPTCHAs, paywalls or anti-bot workarounds; requests to any one host start at least 1 s apart (`PacedFetch`), across feeds and apply-link checks | `agents/net.py`, `workers/runtime.py` |
+| Access rules | public APIs only (Greenhouse, Lever, Ashby job-board JSON); a polite identifying User-Agent; no logins, CAPTCHAs, paywalls or anti-bot workarounds; requests to any one host start at least 1 s apart within each worker process, separately for feeds and for apply-link checks (`PacedFetch`) | `agents/net.py`, `workers/runtime.py` |
 | Apply links | a job is published only after its apply URL passes the public-URL check and answers; unsafe links put the job in `needs_review` | `agents/verify.py`, `agents/pipeline.py` |
 | Prompt injection | job text is sent inside `<job>` delimiters with a system prompt that says it is data; the model can only return JSON, which is validated field by field and dropped where invalid | `ai_engine/services.py`, `ai_engine/schemas.py` |
 | LLM authority | the AI only fills empty fields of a job being created; it cannot run SQL, change roles or delete jobs — those paths do not exist in its code | `ai_engine/` |
 | API key | read from the environment only; the admin view says "set" or "not set"; never logged or stored with usage rows; the test suite blanks it | `ai_engine/euri.py`, `api/admin.py`, `tests/conftest.py` |
 | Cost control | daily token budget checked before each call; a 403 quota answer pauses AI until the next UTC day | `ai_engine/euri.py` |
 | Admin actions | admin and super-admin only; every control, settings change and source change audited | `api/admin.py` |
+| Company identity | discovered jobs never attach to an unverified employer-registered company, so a look-alike sign-up cannot take over a real employer's listings | `agents/pipeline.py` |
 | Job descriptions | HTML from feeds converted to plain text before storage; rendered as text | `agents/normalize.py` |
 
 ## Planned

@@ -56,13 +56,13 @@ Actions that start work answer `202 {"status": "queued", "task": "<name>"}` and 
 | GET | `/admin/agent` | settings, state and health: latest run, worker heartbeat age, queue length, records by status, failed sources, 7-day duplicate rate |
 | PATCH | `/admin/agent` | `{daily_target 1–5000, discovery_interval_minutes 15–1440, verify_interval_minutes 60–10080, ai_daily_token_budget 0–10,000,000}`; unknown fields → 422 |
 | POST | `/admin/agent/start` · `/pause` · `/resume` · `/stop` | stop also sets a cancel flag: a running job stops at the next record |
-| POST | `/admin/agent/run` | discovery over all enabled sources now |
-| POST | `/admin/agent/retry-failed` · `/verify` · `/dedup` | retry failed records · re-check apply links · re-check `needs_review` pairs |
+| POST | `/admin/agent/run` | discovery over all enabled sources now; 409 `agent_not_running` when paused or stopped |
+| POST | `/admin/agent/retry-failed` · `/verify` · `/dedup` | retry failed records · re-check apply links · re-check jobs held as possible duplicates |
 | POST | `/admin/agent/reprocess` | `{record_ids?: uuid[] ≤1000, status?: rejected\|failed\|duplicate}` |
 | GET | `/admin/sources` | `enabled, kind, q, page, page_size`; unknown `kind` → 422 |
 | POST | `/admin/sources` | `{kind, identifier, company_name, company_website?, terms_url?, priority?}`; identifier `^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$`; always created disabled; 409 `source_exists` |
 | PATCH | `/admin/sources/{id}` | `{enabled?, priority?}`; 409 `attribution_unsupported` when enabling a source whose terms need attribution (RemoteOK) |
-| POST | `/admin/sources/{id}/run` | one source now, even if disabled (same 409 rule) |
+| POST | `/admin/sources/{id}/run` | one source now, even if disabled; 409 `attribution_unsupported` or `agent_not_running` |
 | GET | `/admin/runs`, `/admin/runs/{id}` | run history with counts; one run with its logs and per-record processing steps |
 | GET | `/admin/records` | `status, source_id, page, page_size`; unknown `status` → 422 |
 | GET | `/admin/ai` | provider, model, key `set`/`not set` (never the key), status (`not_configured`, `auth_failed`, `quota_exhausted`, `budget_reached`, `idle`, `ok`, `degraded`), today's requests, tokens, cost, errors, p50/p95 latency |

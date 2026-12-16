@@ -17,6 +17,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import httpx
 
+from app.core.text import host_encodes
+
 Resolver = Callable[[str], list[str]]
 _BLOCKED_V4 = [ipaddress.ip_network(n) for n in ("100.64.0.0/10", "192.0.0.0/24", "198.18.0.0/15")]
 
@@ -61,6 +63,8 @@ def default_resolver(host: str) -> list[str]:
         infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
     except socket.gaierror as err:
         raise FetchError("network", f"dns: {err}") from None
+    except UnicodeError:
+        raise FetchError("host", "not a valid host name") from None
     return sorted({info[4][0] for info in infos})
 
 
@@ -72,7 +76,12 @@ def _user_agent() -> str:
 
 def _validate(url: str, resolver: Resolver) -> tuple[str, str, str]:
     """Return (host, pinned_ip, url) or raise FetchError."""
-    parts = urlsplit(url)
+    if any(ord(c) < 32 or ord(c) == 127 for c in url):
+        raise FetchError("host", "control characters in url")
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        raise FetchError("host", "malformed url") from None
     if parts.scheme not in ("http", "https"):
         raise FetchError("scheme", parts.scheme or "none")
     if parts.username or parts.password or not parts.hostname:
@@ -84,6 +93,8 @@ def _validate(url: str, resolver: Resolver) -> tuple[str, str, str]:
     if port not in (None, 80, 443):
         raise FetchError("host", f"port {port}")
     host = parts.hostname
+    if not host_encodes(host):
+        raise FetchError("host", "not a valid host name")
     try:
         ipaddress.ip_address(host)
         addresses = [host]
@@ -122,7 +133,10 @@ def safe_fetch(
                     extensions={"sni_hostname": host},
                 ) as response:
                     if response.is_redirect and response.headers.get("location"):
-                        current = urljoin(current, response.headers["location"])
+                        try:
+                            current = urljoin(current, response.headers["location"])
+                        except ValueError:
+                            raise FetchError("host", "malformed redirect") from None
                         continue
                     chunks, size = [], 0
                     for chunk in response.iter_bytes():
@@ -135,6 +149,8 @@ def safe_fetch(
                     )
             except httpx.TimeoutException:
                 raise FetchError("timeout", host) from None
+            except httpx.InvalidURL:
+                raise FetchError("host", "malformed url") from None
             except httpx.HTTPError as err:
                 raise FetchError("network", f"{host}: {type(err).__name__}") from None
     raise FetchError("too_many_redirects", url)

@@ -19,6 +19,14 @@ describe("AgentControls", () => {
     expect(screen.getByRole("button", { name: "Resume" })).toBeEnabled();
   });
 
+  it("offers a manual run only while the agent is running", () => {
+    const { unmount } = render(<AgentControls state="paused" />);
+    expect(screen.getByRole("button", { name: "Run discovery now" })).toBeDisabled();
+    unmount();
+    render(<AgentControls state="running" />);
+    expect(screen.getByRole("button", { name: "Run discovery now" })).toBeEnabled();
+  });
+
   it("sends the action", async () => {
     render(<AgentControls state="running" />);
     fireEvent.click(screen.getByRole("button", { name: "Pause" }));

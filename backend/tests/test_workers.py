@@ -139,6 +139,7 @@ def test_dedup_review_resolves_needs_review_jobs(db):
         description=text,
         application_url="https://b.example/9",
         status="needs_review",
+        review_reason="duplicate",
     )
     unique = make_job(
         db,
@@ -147,6 +148,7 @@ def test_dedup_review_resolves_needs_review_jobs(db):
         description="Run our office. " * 12,
         application_url="https://c.example/3",
         status="needs_review",
+        review_reason="duplicate",
     )
     assert tasks.dedup_review_task.delay().get() == {
         "duplicates": 1,
@@ -160,3 +162,60 @@ def test_dedup_review_resolves_needs_review_jobs(db):
         and unique.status == "pending_verification"
         and keep.status == "active"
     )
+
+
+def test_dedup_review_leaves_link_problems_alone(db):
+    from tests.factories import make_company, make_job
+
+    acme = make_company(db, name="Links Co")
+    flagged = make_job(
+        db,
+        acme,
+        title="Support Lead",
+        description="Lead our support team. " * 10,
+        application_url="https://d.example/4",
+        status="needs_review",
+        review_reason="verify_errors",
+        published_at=datetime.now(UTC) - timedelta(days=2),
+    )
+    assert tasks.dedup_review_task.delay().get() == {
+        "duplicates": 0,
+        "cleared": 0,
+        "still_review": 0,
+    }
+    db.refresh(flagged)
+    assert flagged.status == "needs_review" and flagged.review_reason == "verify_errors"
+
+
+def test_lock_and_redelivery_outlast_the_hard_time_limit():
+    hard = celery_app.conf.task_time_limit
+    assert runtime.LOCK_TTL_S > hard
+    assert celery_app.conf.broker_transport_options["visibility_timeout"] > hard
+
+
+def test_runs_left_running_are_closed_when_a_new_run_starts(db):
+    stale = AgentRun(
+        trigger="schedule", status="running", started_at=datetime.now(UTC) - timedelta(hours=5)
+    )
+    db.add(stale)
+    db.flush()
+    tasks.run_discovery_task.delay("manual").get()
+    db.refresh(stale)
+    assert (
+        stale.status == "failed" and stale.finished_at is not None and "interrupted" in stale.error
+    )
+
+
+def test_soft_time_limit_ends_the_run_without_blaming_a_record(db, monkeypatch):
+    from celery.exceptions import SoftTimeLimitExceeded
+
+    import agents.pipeline as pipeline
+
+    def too_slow(*args, **kwargs):
+        raise SoftTimeLimitExceeded()
+
+    monkeypatch.setattr(pipeline, "process_record", too_slow)
+    tasks.run_discovery_task.delay("manual").get()
+    run = db.scalar(select(AgentRun).order_by(AgentRun.started_at.desc()))
+    assert run.status == "failed"
+    assert all(r.attempts == 0 for r in db.scalars(select(JobSourceRecord)))
