@@ -181,3 +181,14 @@ def dedup_review_task(limit: int = 500) -> dict:
                 counts["cleared"] += 1
         db.commit()
     return counts
+
+
+@celery_app.task
+def tag_job_skills_task(limit: int = 2000) -> int:
+    """Re-tag jobs whose skills came from an older version of the curated list."""
+    from app.resume.skills import retag_stale
+
+    with runtime.get_session() as db:
+        count = retag_stale(db, limit)
+        db.commit()
+        return count

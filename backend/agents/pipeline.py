@@ -39,6 +39,7 @@ from app.models import (
     RecordStatus,
     VerificationStatus,
 )
+from app.resume.skills import retag_stale
 from app.services.company import unique_company_slug
 from app.services.job_search import safe_external_url
 
@@ -458,6 +459,8 @@ def run_discovery(
                 db.commit()
 
         if not cancelled:
+            retag_stale(db)  # after the batch, so company boilerplate can be recognised
+            db.commit()
             counts["published"] = publish_ready(
                 db, _config(db).daily_target, verify_fetch=verify_fetch
             )
