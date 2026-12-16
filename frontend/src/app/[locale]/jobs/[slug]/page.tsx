@@ -2,12 +2,17 @@ import { ArrowLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { MatchPanelLoader } from "@/components/candidate/match-panel";
+import { RecordView } from "@/components/candidate/record-view";
+import { SaveButton } from "@/components/candidate/save-button";
+import { TrackApplication } from "@/components/candidate/track-application";
 import { ApplyButton } from "@/components/jobs/apply-button";
+import type { Application, SavedItem } from "@/lib/candidate";
 import { CompanyLogo } from "@/components/jobs/job-row";
 import { Alert, Badge } from "@/components/ui/misc";
 import { Link } from "@/i18n/navigation";
 import { countryName, formatDate, formatSalaryRange } from "@/lib/format";
-import { serverApiOrNull } from "@/lib/server-api";
+import { getMe, serverApi, serverApiOrNull } from "@/lib/server-api";
 import type { JobDetail } from "@/lib/types";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -35,6 +40,16 @@ export default async function JobPage({ params }: Props) {
   const tc = await getTranslations("categories");
   const salary = formatSalaryRange(job.salary, locale);
   const open = job.status === "active" || job.status === "verified";
+  const me = await getMe();
+  const isCandidate = Boolean(me?.roles.includes("candidate") && me.email_verified);
+  const [saved, applications] = isCandidate
+    ? await Promise.all([
+        serverApi<{ items: SavedItem[] }>("/candidate/saved").catch(() => ({ items: [] })),
+        serverApi<{ items: Application[] }>("/candidate/applications").catch(() => ({ items: [] })),
+      ])
+    : [{ items: [] }, { items: [] }];
+  const isSaved = saved.items.some((s) => s.slug === job.slug);
+  const tracked = applications.items.find((a) => a.job.slug === job.slug)?.status ?? null;
   const exp =
     job.experience_min != null && job.experience_max != null ? t("expRange", { min: job.experience_min, max: job.experience_max })
     : job.experience_min != null ? t("expMin", { min: job.experience_min })
@@ -89,13 +104,17 @@ export default async function JobPage({ params }: Props) {
           <div className="rounded-[var(--radius-panel)] p-5 ring-1 ring-line">
             {open && job.application_domain ? (
               <>
-                <ApplyButton slug={job.slug} domain={job.application_domain} className="w-full" />
+                {isCandidate
+                  ? <TrackApplication slug={job.slug} domain={job.application_domain} initialStatus={tracked} />
+                  : <ApplyButton slug={job.slug} domain={job.application_domain} className="w-full" />}
                 <p className="mt-3 text-xs text-subtle">{t("applyNote")}</p>
               </>
             ) : (
               <p className="text-sm text-muted">{t("noApply")}</p>
             )}
+            {isCandidate && open && <div className="mt-4"><SaveButton slug={job.slug} initial={isSaved} /></div>}
           </div>
+          {isCandidate && <><MatchPanelLoader slug={job.slug} /><RecordView slug={job.slug} /></>}
           <dl className="divide-y divide-line rounded-[var(--radius-panel)] px-5 ring-1 ring-line">
             {facts.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3 text-sm">

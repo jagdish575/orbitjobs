@@ -3,7 +3,10 @@ import { buttonClass } from "@/components/ui/button";
 import { Alert, EmptyState } from "@/components/ui/misc";
 import { Link } from "@/i18n/navigation";
 import { filtersToQuery, parseFilters, type Filters } from "@/lib/filters";
-import { query, serverApi, ServerApiError } from "@/lib/server-api";
+import { getMe, query, serverApi, ServerApiError } from "@/lib/server-api";
+import { alertQueryFrom } from "@/lib/candidate";
+import { AlertForm } from "@/components/candidate/alert-form";
+import { MatchedJobList } from "@/components/candidate/matched-job-list";
 import type { Category, JobCard, Page } from "@/lib/types";
 import { FiltersForm } from "./filters-form";
 import { JobList } from "./job-row";
@@ -25,6 +28,9 @@ export async function SearchView({ raw, action, title, intro, fixed = {} }: { ra
     failed = !(error instanceof ServerApiError && error.status === 422);
   }
   const categories = await serverApi<Category[]>("/categories").catch(() => [] as Category[]);
+  const me = await getMe();
+  const isCandidate = Boolean(me?.roles.includes("candidate") && me.email_verified);
+  const ta = await getTranslations("candidateArea");
   const pages = page ? Math.max(1, Math.ceil(page.total / page.page_size)) : 1;
   const current = page?.page ?? 1;
   const pageHref = (n: number) => `${action}?${filtersToQuery({ ...filters, page: String(n) })}`;
@@ -42,6 +48,12 @@ export async function SearchView({ raw, action, title, intro, fixed = {} }: { ra
         </aside>
         <section aria-live="polite">
           {dropped && <div className="mb-4"><Alert tone="info">{t("invalid")}</Alert></div>}
+          {isCandidate && (
+            <details className="mb-6 rounded-[var(--radius-panel)] p-4 ring-1 ring-line">
+              <summary className="cursor-pointer text-sm font-medium">{ta("createFromSearch")}</summary>
+              <div className="mt-4"><AlertForm query={alertQueryFrom({ ...raw, ...fixed })} /></div>
+            </details>
+          )}
           {failed ? (
             <Alert>{te("generic")}</Alert>
           ) : !page || page.total === 0 ? (
@@ -49,7 +61,7 @@ export async function SearchView({ raw, action, title, intro, fixed = {} }: { ra
           ) : (
             <>
               <p className="tabular text-sm text-muted">{t("results", { count: page.total })}</p>
-              <JobList jobs={page.items} />
+              {isCandidate ? <MatchedJobList jobs={page.items} /> : <JobList jobs={page.items} />}
               {pages > 1 && (
                 <nav className="mt-6 flex items-center justify-between border-t border-line pt-5" aria-label={t("page", { page: current, pages })}>
                   {current > 1 ? <Link href={pageHref(current - 1)} className={buttonClass("secondary", "sm")} rel="prev">{t("prev")}</Link> : <span />}

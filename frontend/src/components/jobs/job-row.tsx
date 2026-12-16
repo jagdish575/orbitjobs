@@ -1,4 +1,5 @@
 import { Building2, MapPin } from "lucide-react";
+import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/misc";
 import { Link } from "@/i18n/navigation";
@@ -17,7 +18,7 @@ export function CompanyLogo({ name, url, size = "size-11" }: { name: string; url
   );
 }
 
-export function JobRow({ job }: { job: JobCard }) {
+export function JobRow({ job, extra }: { job: JobCard; extra?: ReactNode }) {
   const t = useTranslations("jobEnums");
   const locale = useLocale();
   const salary = formatSalaryRange(job.salary, locale);
@@ -50,6 +51,7 @@ export function JobRow({ job }: { job: JobCard }) {
             </span>
           )}
         </div>
+        {extra && <div className="mt-3 flex flex-wrap items-center gap-2">{extra}</div>}
       </div>
     </li>
   );
