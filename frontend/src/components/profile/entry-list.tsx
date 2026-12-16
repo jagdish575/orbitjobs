@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 
-type Kind = "experience" | "education" | "certifications";
+type Kind = "experience" | "education" | "certifications" | "projects";
 type FieldDef = { key: string; label: string; type?: "text" | "textarea" | "checkbox" | "number" | "month"; wide?: boolean };
 export type Entry = Record<string, string | boolean>;
 
@@ -13,6 +13,7 @@ const blank: Record<Kind, Entry> = {
   experience: { title: "", company: "", location: "", start: "", end: "", current: false, description: "" },
   education: { institution: "", degree: "", field: "", start_year: "", end_year: "" },
   certifications: { name: "", issuer: "", year: "", url: "" },
+  projects: { name: "", description: "", url: "" },
 };
 
 export function EntryList({ kind, entries, onChange }: { kind: Kind; entries: Entry[]; onChange: (entries: Entry[]) => void }) {
@@ -33,8 +34,12 @@ export function EntryList({ kind, entries, onChange }: { kind: Kind; entries: En
       { key: "name", label: t("certName") }, { key: "issuer", label: t("issuer") },
       { key: "year", label: t("year"), type: "number" }, { key: "url", label: t("url") },
     ],
+    projects: [
+      { key: "name", label: t("projectName") }, { key: "url", label: t("url") },
+      { key: "description", label: t("description"), type: "textarea", wide: true },
+    ],
   };
-  const addLabel = { experience: t("addExperience"), education: t("addEducation"), certifications: t("addCertification") }[kind];
+  const addLabel = { experience: t("addExperience"), education: t("addEducation"), certifications: t("addCertification"), projects: t("addProject") }[kind];
 
   const update = (i: number, key: string, value: string | boolean) => onChange(entries.map((e, j) => (j === i ? { ...e, [key]: value } : e)));
 

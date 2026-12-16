@@ -21,7 +21,12 @@
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
     "skipToContent": "İçeriğe geç",
-    "home": "JobOrbit AI ana sayfa"
+    "home": "JobOrbit AI ana sayfa",
+    "resume": "Özgeçmiş",
+    "jobsForYou": "Size uygun ilanlar",
+    "saved": "Kaydedilenler",
+    "applications": "Başvurular",
+    "alerts": "Uyarılar"
   },
   "language": {
     "label": "Dil",
@@ -302,7 +307,10 @@
     },
     "notSet": "Belirtilmedi",
     "saveBar": "Profili kaydet",
-    "remove": "Kaldır"
+    "remove": "Kaldır",
+    "projects": "Projeler",
+    "addProject": "Proje ekle",
+    "projectName": "Proje adı"
   },
   "dashboard": {
     "candidateTitle": "Merhaba {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Kariyer kaynakları",
     "resourcesIntro": "İş bulma ve başvuru için pratik rehberler.",
     "minutes": "{count} dk okuma"
+  },
+  "resume": {
+    "title": "Özgeçmiş",
+    "intro": "Profilinizi doldurmak için özgeçmiş yükleyin. Kaydetmeden önce her şeyi kontrol edersiniz.",
+    "upload": "Özgeçmiş yükle",
+    "choose": "Özgeçmiş dosyası seçin",
+    "reading": "Özgeçmişiniz okunuyor…",
+    "hint": "PDF veya Word (.docx), en fazla 5 MB. Her dosya okunmadan önce virüs taramasından geçer.",
+    "useAi": "Daha iyi ayıklama için yapay zekâ kullan. Bu, özgeçmiş metnini yapay zekâ sağlayıcımıza gönderir.",
+    "privacyNote": "Özgeçmiş metnini yalnızca siz inceleyene kadar, en fazla 7 gün saklarız.",
+    "errors": {
+      "too_large": "Dosya 5 MB'tan büyük.",
+      "unsupported_type": "PDF veya Word (.docx) dosyası yükleyin.",
+      "encrypted": "PDF parola korumalı. Parolasız bir sürüm yükleyin.",
+      "active_content": "PDF komut dosyaları veya ekli dosyalar içeriyor. Düz PDF olarak yeniden kaydedin.",
+      "macros": "Belge makro içeriyor. Normal bir .docx dosyası olarak kaydedin.",
+      "archive_too_large": "Belge işlenemeyecek kadar büyük.",
+      "too_many_pages": "PDF 50 sayfadan uzun.",
+      "infected": "Dosya virüs taramasını geçemedi ve silindi.",
+      "scan_unavailable": "Virüs tarayıcısı kullanılamadığı için yüklemeler durduruldu. Daha sonra tekrar deneyin.",
+      "unreadable": "Bu dosyadan metin okunamadı. Başka bir biçim deneyin.",
+      "resume_limit": "En fazla 5 özgeçmiş saklayabilirsiniz. Yenisini yüklemek için birini silin.",
+      "rate_limited": "Son bir saatte çok fazla yükleme yapıldı. Daha sonra tekrar deneyin."
+    },
+    "reviewHeading": "Kaydetmeden önce çıkarılan bilgileri gözden geçirin.",
+    "reviewIntro": "Tutmak istediklerinizi işaretleyin ve yanlışları düzeltin. Profiliniz yalnızca kaydettiğinizde değişir.",
+    "notScanned": "Bu sunucuda tarama kapalı olduğu için bu dosya virüs taramasından geçmedi.",
+    "aiUnavailable": "Yapay zekâ yardımı bugün kullanılamıyor; bu alanlar yalnızca dosyadan geliyor.",
+    "aiUsedNote": "“Yapay zekâ önerisi” işaretli alanları yapay zekâ doldurdu. Dikkatle kontrol edin.",
+    "fromAi": "Yapay zekâ önerisi",
+    "fullName": "Ad soyad",
+    "useThis": "Bunu kullan: {field}",
+    "inProfile": "Şu an profilinizde: {value}",
+    "notInProfile": "Henüz profilinizde yok.",
+    "useList": "Bunları kullan",
+    "add": {
+      "skills": "Becerilerime ekle",
+      "experience": "Deneyimime ekle",
+      "education": "Eğitimime ekle",
+      "certifications": "Sertifikalarıma ekle",
+      "projects": "Projelerime ekle"
+    },
+    "replace": {
+      "skills": "Becerilerimi değiştir",
+      "experience": "Deneyimimi değiştir",
+      "education": "Eğitimimi değiştir",
+      "certifications": "Sertifikalarımı değiştir",
+      "projects": "Projelerimi değiştir"
+    },
+    "nothingFound": "Bu dosyada profil bilgisi bulamadık. Profilinizi yine de elle doldurabilirsiniz.",
+    "save": "Profile kaydet",
+    "discard": "Vazgeç",
+    "saved": "Profilinize kaydedildi.",
+    "yourResumes": "Özgeçmişleriniz",
+    "empty": "Henüz özgeçmiş yok.",
+    "primary": "Birincil",
+    "makePrimary": "Birincil yap",
+    "download": "İndir",
+    "delete": "Sil",
+    "review": "İncele",
+    "notScannedBadge": "Taranmadı",
+    "uploadedOn": "{date} tarihinde yüklendi",
+    "deleteConfirm": "{name} silinsin mi? Bu işlem geri alınamaz.",
+    "viewProfile": "Profilinizi açın"
   }
 }

@@ -21,7 +21,12 @@
     "openMenu": "Menu openen",
     "closeMenu": "Menu sluiten",
     "skipToContent": "Naar de inhoud",
-    "home": "JobOrbit AI startpagina"
+    "home": "JobOrbit AI startpagina",
+    "resume": "Cv",
+    "jobsForYou": "Vacatures voor jou",
+    "saved": "Bewaard",
+    "applications": "Sollicitaties",
+    "alerts": "Meldingen"
   },
   "language": {
     "label": "Taal",
@@ -302,7 +307,10 @@
     },
     "notSet": "Niet ingesteld",
     "saveBar": "Profiel opslaan",
-    "remove": "Verwijderen"
+    "remove": "Verwijderen",
+    "projects": "Projecten",
+    "addProject": "Project toevoegen",
+    "projectName": "Projectnaam"
   },
   "dashboard": {
     "candidateTitle": "Hallo {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Loopbaanadvies",
     "resourcesIntro": "Praktische gidsen voor het vinden van en solliciteren op vacatures.",
     "minutes": "{count} min leestijd"
+  },
+  "resume": {
+    "title": "Cv",
+    "intro": "Upload een cv om je profiel in te vullen. Je controleert alles voordat het wordt opgeslagen.",
+    "upload": "Cv uploaden",
+    "choose": "Kies een cv-bestand",
+    "reading": "Je cv wordt gelezen…",
+    "hint": "PDF of Word (.docx), tot 5 MB. Elk bestand wordt op virussen gescand voordat we het lezen.",
+    "useAi": "Gebruik AI om de herkenning te verbeteren. De tekst van je cv gaat dan naar onze AI-aanbieder.",
+    "privacyNote": "We bewaren de tekst van je cv alleen tot je hem hebt gecontroleerd, en nooit langer dan 7 dagen.",
+    "errors": {
+      "too_large": "Het bestand is groter dan 5 MB.",
+      "unsupported_type": "Upload een PDF- of Word-bestand (.docx).",
+      "encrypted": "De PDF is beveiligd met een wachtwoord. Upload een versie zonder wachtwoord.",
+      "active_content": "De PDF bevat scripts of bijlagen. Sla hem opnieuw op als gewone PDF.",
+      "macros": "Het document bevat macro’s. Sla het op als gewoon .docx-bestand.",
+      "archive_too_large": "Het document is te groot om te verwerken.",
+      "too_many_pages": "De PDF heeft meer dan 50 pagina’s.",
+      "infected": "Het bestand is niet door de virusscan gekomen en is verwijderd.",
+      "scan_unavailable": "Uploaden is gepauzeerd omdat de virusscanner niet beschikbaar is. Probeer het later opnieuw.",
+      "unreadable": "We konden geen tekst uit dit bestand lezen. Probeer een ander formaat.",
+      "resume_limit": "Je kunt maximaal 5 cv’s bewaren. Verwijder er een om een nieuwe te uploaden.",
+      "rate_limited": "Te veel uploads in het afgelopen uur. Probeer het later opnieuw."
+    },
+    "reviewHeading": "Controleer de gevonden gegevens voordat je opslaat.",
+    "reviewIntro": "Vink aan wat je wilt houden en verbeter wat niet klopt. Je profiel verandert pas als je opslaat.",
+    "notScanned": "Dit bestand is niet op virussen gescand, omdat scannen op deze server is uitgeschakeld.",
+    "aiUnavailable": "AI-hulp is vandaag niet beschikbaar; deze velden komen alleen uit het bestand.",
+    "aiUsedNote": "Velden met ‘Voorgesteld door AI’ zijn door AI ingevuld. Controleer ze goed.",
+    "fromAi": "Voorgesteld door AI",
+    "fullName": "Volledige naam",
+    "useThis": "Gebruik dit: {field}",
+    "inProfile": "Nu in je profiel: {value}",
+    "notInProfile": "Nog niet in je profiel.",
+    "useList": "Deze gebruiken",
+    "add": {
+      "skills": "Toevoegen aan mijn vaardigheden",
+      "experience": "Toevoegen aan mijn werkervaring",
+      "education": "Toevoegen aan mijn opleiding",
+      "certifications": "Toevoegen aan mijn certificaten",
+      "projects": "Toevoegen aan mijn projecten"
+    },
+    "replace": {
+      "skills": "Mijn vaardigheden vervangen",
+      "experience": "Mijn werkervaring vervangen",
+      "education": "Mijn opleiding vervangen",
+      "certifications": "Mijn certificaten vervangen",
+      "projects": "Mijn projecten vervangen"
+    },
+    "nothingFound": "We vonden geen profielgegevens in dit bestand. Je kunt je profiel nog steeds zelf invullen.",
+    "save": "Opslaan in profiel",
+    "discard": "Negeren",
+    "saved": "Opgeslagen in je profiel.",
+    "yourResumes": "Je cv’s",
+    "empty": "Nog geen cv’s.",
+    "primary": "Hoofd-cv",
+    "makePrimary": "Als hoofd-cv instellen",
+    "download": "Downloaden",
+    "delete": "Verwijderen",
+    "review": "Controleren",
+    "notScannedBadge": "Niet gescand",
+    "uploadedOn": "Geüpload op {date}",
+    "deleteConfirm": "{name} verwijderen? Dit kan niet ongedaan worden gemaakt.",
+    "viewProfile": "Open je profiel"
   }
 }

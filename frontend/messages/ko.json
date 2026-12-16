@@ -21,7 +21,12 @@
     "openMenu": "메뉴 열기",
     "closeMenu": "메뉴 닫기",
     "skipToContent": "본문으로 건너뛰기",
-    "home": "JobOrbit AI 홈"
+    "home": "JobOrbit AI 홈",
+    "resume": "이력서",
+    "jobsForYou": "맞춤 공고",
+    "saved": "저장한 공고",
+    "applications": "지원 현황",
+    "alerts": "알림"
   },
   "language": {
     "label": "언어",
@@ -302,7 +307,10 @@
     },
     "notSet": "설정 안 함",
     "saveBar": "프로필 저장",
-    "remove": "삭제"
+    "remove": "삭제",
+    "projects": "프로젝트",
+    "addProject": "프로젝트 추가",
+    "projectName": "프로젝트 이름"
   },
   "dashboard": {
     "candidateTitle": "안녕하세요, {name}님",
@@ -454,5 +462,69 @@
     "resourcesTitle": "커리어 자료",
     "resourcesIntro": "구직과 지원에 도움이 되는 실용 가이드.",
     "minutes": "{count}분 분량"
+  },
+  "resume": {
+    "title": "이력서",
+    "intro": "이력서를 업로드해 프로필을 채우세요. 저장하기 전에 모든 내용을 확인할 수 있습니다.",
+    "upload": "이력서 업로드",
+    "choose": "이력서 파일 선택",
+    "reading": "이력서를 읽는 중…",
+    "hint": "PDF 또는 Word(.docx), 최대 5MB. 모든 파일은 읽기 전에 바이러스 검사를 거칩니다.",
+    "useAi": "AI로 추출 품질을 높입니다. 이력서 텍스트가 AI 제공업체로 전송됩니다.",
+    "privacyNote": "이력서 텍스트는 검토할 때까지만 보관하며, 7일을 넘기지 않습니다.",
+    "errors": {
+      "too_large": "파일이 5MB를 초과합니다.",
+      "unsupported_type": "PDF 또는 Word(.docx) 파일을 업로드하세요.",
+      "encrypted": "PDF에 비밀번호가 설정되어 있습니다. 비밀번호가 없는 버전을 업로드하세요.",
+      "active_content": "PDF에 스크립트나 첨부 파일이 있습니다. 일반 PDF로 다시 저장하세요.",
+      "macros": "문서에 매크로가 있습니다. 일반 .docx 파일로 저장하세요.",
+      "archive_too_large": "문서가 너무 커서 처리할 수 없습니다.",
+      "too_many_pages": "PDF가 50쪽을 넘습니다.",
+      "infected": "파일이 바이러스 검사를 통과하지 못해 삭제되었습니다.",
+      "scan_unavailable": "바이러스 검사기를 사용할 수 없어 업로드가 일시 중지되었습니다. 나중에 다시 시도하세요.",
+      "unreadable": "이 파일에서 텍스트를 읽지 못했습니다. 다른 형식으로 시도하세요.",
+      "resume_limit": "이력서는 최대 5개까지 보관할 수 있습니다. 새로 업로드하려면 하나를 삭제하세요.",
+      "rate_limited": "최근 1시간 동안 업로드가 너무 많습니다. 나중에 다시 시도하세요."
+    },
+    "reviewHeading": "저장하기 전에 추출된 정보를 검토하세요.",
+    "reviewIntro": "유지할 항목을 선택하고 틀린 부분을 고치세요. 저장해야만 프로필이 바뀝니다.",
+    "notScanned": "이 서버에서는 검사가 꺼져 있어 이 파일은 바이러스 검사를 하지 않았습니다.",
+    "aiUnavailable": "오늘은 AI 도움을 사용할 수 없습니다. 이 항목은 파일에서만 가져왔습니다.",
+    "aiUsedNote": "“AI 제안”으로 표시된 항목은 AI가 채웠습니다. 꼼꼼히 확인하세요.",
+    "fromAi": "AI 제안",
+    "fullName": "이름",
+    "useThis": "사용: {field}",
+    "inProfile": "현재 프로필: {value}",
+    "notInProfile": "아직 프로필에 없습니다.",
+    "useList": "이 항목 사용",
+    "add": {
+      "skills": "내 기술에 추가",
+      "experience": "내 경력에 추가",
+      "education": "내 학력에 추가",
+      "certifications": "내 자격증에 추가",
+      "projects": "내 프로젝트에 추가"
+    },
+    "replace": {
+      "skills": "내 기술 바꾸기",
+      "experience": "내 경력 바꾸기",
+      "education": "내 학력 바꾸기",
+      "certifications": "내 자격증 바꾸기",
+      "projects": "내 프로젝트 바꾸기"
+    },
+    "nothingFound": "이 파일에서 프로필 정보를 찾지 못했습니다. 프로필은 직접 입력할 수 있습니다.",
+    "save": "프로필에 저장",
+    "discard": "취소",
+    "saved": "프로필에 저장했습니다.",
+    "yourResumes": "내 이력서",
+    "empty": "아직 이력서가 없습니다.",
+    "primary": "기본",
+    "makePrimary": "기본으로 설정",
+    "download": "다운로드",
+    "delete": "삭제",
+    "review": "검토",
+    "notScannedBadge": "검사 안 됨",
+    "uploadedOn": "{date} 업로드",
+    "deleteConfirm": "{name}을(를) 삭제할까요? 되돌릴 수 없습니다.",
+    "viewProfile": "프로필 열기"
   }
 }

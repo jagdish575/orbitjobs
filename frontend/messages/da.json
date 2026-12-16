@@ -21,7 +21,12 @@
     "openMenu": "Åbn menu",
     "closeMenu": "Luk menu",
     "skipToContent": "Gå til indhold",
-    "home": "JobOrbit AI forside"
+    "home": "JobOrbit AI forside",
+    "resume": "CV",
+    "jobsForYou": "Job til dig",
+    "saved": "Gemte",
+    "applications": "Ansøgninger",
+    "alerts": "Jobagenter"
   },
   "language": {
     "label": "Sprog",
@@ -302,7 +307,10 @@
     },
     "notSet": "Ikke angivet",
     "saveBar": "Gem profil",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "projects": "Projekter",
+    "addProject": "Tilføj projekt",
+    "projectName": "Projektnavn"
   },
   "dashboard": {
     "candidateTitle": "Hej {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Karriereråd",
     "resourcesIntro": "Praktiske guider til at finde og søge job.",
     "minutes": "{count} min. læsning"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Upload et cv for at udfylde din profil. Du kontrollerer alt, før det gemmes.",
+    "upload": "Upload cv",
+    "choose": "Vælg en cv-fil",
+    "reading": "Læser dit cv …",
+    "hint": "PDF eller Word (.docx), op til 5 MB. Alle filer scannes for virus, før vi læser dem.",
+    "useAi": "Brug AI til at forbedre udtrækket. Det sender teksten fra dit cv til vores AI-udbyder.",
+    "privacyNote": "Vi gemmer teksten fra dit cv, indtil du har gennemgået den, og aldrig mere end 7 dage.",
+    "errors": {
+      "too_large": "Filen er større end 5 MB.",
+      "unsupported_type": "Upload en PDF- eller Word-fil (.docx).",
+      "encrypted": "PDF’en er beskyttet med adgangskode. Upload en version uden adgangskode.",
+      "active_content": "PDF’en indeholder scripts eller vedhæftede filer. Gem den igen som almindelig PDF.",
+      "macros": "Dokumentet indeholder makroer. Gem det som en almindelig .docx-fil.",
+      "archive_too_large": "Dokumentet er for stort til at blive behandlet.",
+      "too_many_pages": "PDF’en har mere end 50 sider.",
+      "infected": "Filen bestod ikke virusscanningen og blev slettet.",
+      "scan_unavailable": "Upload er sat på pause, fordi virusscanneren ikke er tilgængelig. Prøv igen senere.",
+      "unreadable": "Vi kunne ikke læse tekst fra denne fil. Prøv et andet format.",
+      "resume_limit": "Du kan have op til 5 cv’er. Slet et for at uploade et nyt.",
+      "rate_limited": "For mange uploads i den seneste time. Prøv igen senere."
+    },
+    "reviewHeading": "Gennemgå de udtrukne oplysninger, før du gemmer.",
+    "reviewIntro": "Sæt hak ved det, du vil beholde, og ret det, der er forkert. Din profil ændres først, når du gemmer.",
+    "notScanned": "Denne fil er ikke scannet for virus, fordi scanning er slået fra på denne server.",
+    "aiUnavailable": "AI-hjælp er ikke tilgængelig i dag; disse felter kommer kun fra filen.",
+    "aiUsedNote": "Felter markeret “Foreslået af AI” er udfyldt af AI. Kontroller dem grundigt.",
+    "fromAi": "Foreslået af AI",
+    "fullName": "Fulde navn",
+    "useThis": "Brug dette: {field}",
+    "inProfile": "I din profil nu: {value}",
+    "notInProfile": "Ikke i din profil endnu.",
+    "useList": "Brug disse",
+    "add": {
+      "skills": "Tilføj til mine kompetencer",
+      "experience": "Tilføj til min erfaring",
+      "education": "Tilføj til min uddannelse",
+      "certifications": "Tilføj til mine certificeringer",
+      "projects": "Tilføj til mine projekter"
+    },
+    "replace": {
+      "skills": "Erstat mine kompetencer",
+      "experience": "Erstat min erfaring",
+      "education": "Erstat min uddannelse",
+      "certifications": "Erstat mine certificeringer",
+      "projects": "Erstat mine projekter"
+    },
+    "nothingFound": "Vi fandt ingen profiloplysninger i denne fil. Du kan stadig udfylde din profil manuelt.",
+    "save": "Gem i profil",
+    "discard": "Kassér",
+    "saved": "Gemt i din profil.",
+    "yourResumes": "Dine cv’er",
+    "empty": "Ingen cv’er endnu.",
+    "primary": "Primært",
+    "makePrimary": "Gør til primært",
+    "download": "Download",
+    "delete": "Slet",
+    "review": "Gennemgå",
+    "notScannedBadge": "Ikke scannet",
+    "uploadedOn": "Uploadet {date}",
+    "deleteConfirm": "Slet {name}? Det kan ikke fortrydes.",
+    "viewProfile": "Åbn din profil"
   }
 }

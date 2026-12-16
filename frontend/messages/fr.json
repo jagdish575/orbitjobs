@@ -21,7 +21,12 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "skipToContent": "Aller au contenu",
-    "home": "Accueil JobOrbit AI"
+    "home": "Accueil JobOrbit AI",
+    "resume": "CV",
+    "jobsForYou": "Offres pour vous",
+    "saved": "Enregistrées",
+    "applications": "Candidatures",
+    "alerts": "Alertes"
   },
   "language": {
     "label": "Langue",
@@ -302,7 +307,10 @@
     },
     "notSet": "Non renseigné",
     "saveBar": "Enregistrer le profil",
-    "remove": "Supprimer"
+    "remove": "Supprimer",
+    "projects": "Projets",
+    "addProject": "Ajouter un projet",
+    "projectName": "Nom du projet"
   },
   "dashboard": {
     "candidateTitle": "Bonjour {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Ressources carrière",
     "resourcesIntro": "Des guides pratiques pour trouver un emploi et postuler.",
     "minutes": "{count} min de lecture"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Importez un CV pour remplir votre profil. Vous vérifiez tout avant l’enregistrement.",
+    "upload": "Importer un CV",
+    "choose": "Choisir un fichier de CV",
+    "reading": "Lecture de votre CV…",
+    "hint": "PDF ou Word (.docx), 5 Mo maximum. Chaque fichier est analysé contre les virus avant lecture.",
+    "useAi": "Utiliser l’IA pour améliorer l’extraction. Le texte du CV est alors envoyé à notre fournisseur d’IA.",
+    "privacyNote": "Nous conservons le texte de votre CV seulement jusqu’à votre vérification, et jamais plus de 7 jours.",
+    "errors": {
+      "too_large": "Le fichier dépasse 5 Mo.",
+      "unsupported_type": "Importez un fichier PDF ou Word (.docx).",
+      "encrypted": "Le PDF est protégé par un mot de passe. Importez une version sans mot de passe.",
+      "active_content": "Le PDF contient des scripts ou des fichiers joints. Enregistrez-le à nouveau en PDF simple.",
+      "macros": "Le document contient des macros. Enregistrez-le en fichier .docx standard.",
+      "archive_too_large": "Le document est trop volumineux pour être traité.",
+      "too_many_pages": "Le PDF dépasse 50 pages.",
+      "infected": "Le fichier n’a pas passé l’analyse antivirus et a été supprimé.",
+      "scan_unavailable": "Les importations sont suspendues car l’antivirus est indisponible. Réessayez plus tard.",
+      "unreadable": "Impossible de lire le texte de ce fichier. Essayez un autre format.",
+      "resume_limit": "Vous pouvez garder jusqu’à 5 CV. Supprimez-en un pour en importer un autre.",
+      "rate_limited": "Trop d’importations au cours de la dernière heure. Réessayez plus tard."
+    },
+    "reviewHeading": "Vérifiez les informations extraites avant d’enregistrer.",
+    "reviewIntro": "Cochez ce que vous voulez garder et corrigez ce qui est faux. Votre profil ne change qu’à l’enregistrement.",
+    "notScanned": "Ce fichier n’a pas été analysé contre les virus, car l’analyse est désactivée sur ce serveur.",
+    "aiUnavailable": "L’aide de l’IA est indisponible aujourd’hui ; ces champs proviennent uniquement du fichier.",
+    "aiUsedNote": "Les champs marqués « Suggéré par l’IA » ont été remplis par l’IA. Vérifiez-les attentivement.",
+    "fromAi": "Suggéré par l’IA",
+    "fullName": "Nom complet",
+    "useThis": "Utiliser : {field}",
+    "inProfile": "Actuellement dans votre profil : {value}",
+    "notInProfile": "Pas encore dans votre profil.",
+    "useList": "Utiliser ces éléments",
+    "add": {
+      "skills": "Ajouter à mes compétences",
+      "experience": "Ajouter à mon expérience",
+      "education": "Ajouter à ma formation",
+      "certifications": "Ajouter à mes certifications",
+      "projects": "Ajouter à mes projets"
+    },
+    "replace": {
+      "skills": "Remplacer mes compétences",
+      "experience": "Remplacer mon expérience",
+      "education": "Remplacer ma formation",
+      "certifications": "Remplacer mes certifications",
+      "projects": "Remplacer mes projets"
+    },
+    "nothingFound": "Nous n’avons trouvé aucune information de profil dans ce fichier. Vous pouvez toujours remplir votre profil à la main.",
+    "save": "Enregistrer dans le profil",
+    "discard": "Ignorer",
+    "saved": "Enregistré dans votre profil.",
+    "yourResumes": "Vos CV",
+    "empty": "Aucun CV pour l’instant.",
+    "primary": "Principal",
+    "makePrimary": "Définir comme principal",
+    "download": "Télécharger",
+    "delete": "Supprimer",
+    "review": "Vérifier",
+    "notScannedBadge": "Non analysé",
+    "uploadedOn": "Importé le {date}",
+    "deleteConfirm": "Supprimer {name} ? Cette action est irréversible.",
+    "viewProfile": "Ouvrir votre profil"
   }
 }

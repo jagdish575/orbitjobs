@@ -21,7 +21,12 @@
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单",
     "skipToContent": "跳到主要内容",
-    "home": "JobOrbit AI 首页"
+    "home": "JobOrbit AI 首页",
+    "resume": "简历",
+    "jobsForYou": "为你推荐",
+    "saved": "已收藏",
+    "applications": "申请",
+    "alerts": "提醒"
   },
   "language": {
     "label": "语言",
@@ -302,7 +307,10 @@
     },
     "notSet": "未设置",
     "saveBar": "保存资料",
-    "remove": "移除"
+    "remove": "移除",
+    "projects": "项目",
+    "addProject": "添加项目",
+    "projectName": "项目名称"
   },
   "dashboard": {
     "candidateTitle": "你好，{name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "职业资源",
     "resourcesIntro": "找工作和申请职位的实用指南。",
     "minutes": "阅读约 {count} 分钟"
+  },
+  "resume": {
+    "title": "简历",
+    "intro": "上传简历即可填写个人资料。保存前你会逐项确认。",
+    "upload": "上传简历",
+    "choose": "选择简历文件",
+    "reading": "正在读取你的简历…",
+    "hint": "PDF 或 Word（.docx），不超过 5 MB。每个文件在读取前都会进行病毒扫描。",
+    "useAi": "使用 AI 提升识别效果。简历文本将发送给我们的 AI 服务商。",
+    "privacyNote": "简历文本仅保存到你确认为止，最长不超过 7 天。",
+    "errors": {
+      "too_large": "文件超过 5 MB。",
+      "unsupported_type": "请上传 PDF 或 Word（.docx）文件。",
+      "encrypted": "该 PDF 设有密码。请上传无密码的版本。",
+      "active_content": "该 PDF 含有脚本或附件。请另存为普通 PDF。",
+      "macros": "该文档含有宏。请另存为普通 .docx 文件。",
+      "archive_too_large": "文档过大，无法处理。",
+      "too_many_pages": "该 PDF 超过 50 页。",
+      "infected": "文件未通过病毒扫描，已被删除。",
+      "scan_unavailable": "病毒扫描暂不可用，上传已暂停。请稍后再试。",
+      "unreadable": "无法读取此文件中的文字。请换一种格式。",
+      "resume_limit": "最多可保存 5 份简历。删除一份后才能上传新的。",
+      "rate_limited": "过去一小时内上传次数过多。请稍后再试。"
+    },
+    "reviewHeading": "保存前请检查识别出的信息。",
+    "reviewIntro": "勾选要保留的内容并更正错误。只有保存后个人资料才会变更。",
+    "notScanned": "此服务器已关闭扫描，因此该文件未进行病毒扫描。",
+    "aiUnavailable": "今天无法使用 AI 帮助；这些字段仅来自文件。",
+    "aiUsedNote": "标有“AI 建议”的字段由 AI 填写，请仔细核对。",
+    "fromAi": "AI 建议",
+    "fullName": "姓名",
+    "useThis": "使用此项：{field}",
+    "inProfile": "当前资料：{value}",
+    "notInProfile": "个人资料中尚无此项。",
+    "useList": "使用这些",
+    "add": {
+      "skills": "添加到我的技能",
+      "experience": "添加到我的工作经历",
+      "education": "添加到我的教育经历",
+      "certifications": "添加到我的证书",
+      "projects": "添加到我的项目"
+    },
+    "replace": {
+      "skills": "替换我的技能",
+      "experience": "替换我的工作经历",
+      "education": "替换我的教育经历",
+      "certifications": "替换我的证书",
+      "projects": "替换我的项目"
+    },
+    "nothingFound": "未在此文件中找到个人资料信息。你仍可手动填写个人资料。",
+    "save": "保存到个人资料",
+    "discard": "放弃",
+    "saved": "已保存到你的个人资料。",
+    "yourResumes": "你的简历",
+    "empty": "还没有简历。",
+    "primary": "主简历",
+    "makePrimary": "设为主简历",
+    "download": "下载",
+    "delete": "删除",
+    "review": "检查",
+    "notScannedBadge": "未扫描",
+    "uploadedOn": "上传于 {date}",
+    "deleteConfirm": "删除 {name}？此操作无法撤销。",
+    "viewProfile": "打开个人资料"
   }
 }

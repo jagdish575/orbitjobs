@@ -21,7 +21,12 @@
     "openMenu": "Mở menu",
     "closeMenu": "Đóng menu",
     "skipToContent": "Chuyển đến nội dung",
-    "home": "Trang chủ JobOrbit AI"
+    "home": "Trang chủ JobOrbit AI",
+    "resume": "CV",
+    "jobsForYou": "Việc làm cho bạn",
+    "saved": "Đã lưu",
+    "applications": "Đơn ứng tuyển",
+    "alerts": "Thông báo"
   },
   "language": {
     "label": "Ngôn ngữ",
@@ -302,7 +307,10 @@
     },
     "notSet": "Chưa đặt",
     "saveBar": "Lưu hồ sơ",
-    "remove": "Xóa"
+    "remove": "Xóa",
+    "projects": "Dự án",
+    "addProject": "Thêm dự án",
+    "projectName": "Tên dự án"
   },
   "dashboard": {
     "candidateTitle": "Xin chào, {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Tài nguyên nghề nghiệp",
     "resourcesIntro": "Hướng dẫn thực tế để tìm việc và ứng tuyển.",
     "minutes": "{count} phút đọc"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Tải CV lên để điền hồ sơ. Bạn kiểm tra mọi thứ trước khi lưu.",
+    "upload": "Tải CV lên",
+    "choose": "Chọn tệp CV",
+    "reading": "Đang đọc CV của bạn…",
+    "hint": "PDF hoặc Word (.docx), tối đa 5 MB. Mọi tệp đều được quét virus trước khi đọc.",
+    "useAi": "Dùng AI để trích xuất tốt hơn. Văn bản CV sẽ được gửi tới nhà cung cấp AI của chúng tôi.",
+    "privacyNote": "Chúng tôi chỉ giữ văn bản CV đến khi bạn xem lại, và không bao giờ quá 7 ngày.",
+    "errors": {
+      "too_large": "Tệp lớn hơn 5 MB.",
+      "unsupported_type": "Hãy tải lên tệp PDF hoặc Word (.docx).",
+      "encrypted": "PDF được bảo vệ bằng mật khẩu. Hãy tải lên bản không có mật khẩu.",
+      "active_content": "PDF chứa script hoặc tệp đính kèm. Hãy lưu lại thành PDF thường.",
+      "macros": "Tài liệu chứa macro. Hãy lưu thành tệp .docx thông thường.",
+      "archive_too_large": "Tài liệu quá lớn để xử lý.",
+      "too_many_pages": "PDF có hơn 50 trang.",
+      "infected": "Tệp không qua được quét virus và đã bị xóa.",
+      "scan_unavailable": "Việc tải lên tạm dừng vì trình quét virus không khả dụng. Hãy thử lại sau.",
+      "unreadable": "Chúng tôi không đọc được văn bản từ tệp này. Hãy thử định dạng khác.",
+      "resume_limit": "Bạn có thể giữ tối đa 5 CV. Xóa một CV để tải lên CV mới.",
+      "rate_limited": "Quá nhiều lượt tải lên trong một giờ qua. Hãy thử lại sau."
+    },
+    "reviewHeading": "Xem lại thông tin đã trích xuất trước khi lưu.",
+    "reviewIntro": "Đánh dấu những gì muốn giữ và sửa chỗ sai. Hồ sơ chỉ thay đổi khi bạn lưu.",
+    "notScanned": "Tệp này chưa được quét virus vì tính năng quét đang tắt trên máy chủ này.",
+    "aiUnavailable": "Hôm nay không có trợ giúp AI; các trường này chỉ lấy từ tệp.",
+    "aiUsedNote": "Các trường có nhãn “AI gợi ý” do AI điền. Hãy kiểm tra kỹ.",
+    "fromAi": "AI gợi ý",
+    "fullName": "Họ và tên",
+    "useThis": "Dùng mục này: {field}",
+    "inProfile": "Đang có trong hồ sơ: {value}",
+    "notInProfile": "Chưa có trong hồ sơ.",
+    "useList": "Dùng các mục này",
+    "add": {
+      "skills": "Thêm vào kỹ năng của tôi",
+      "experience": "Thêm vào kinh nghiệm của tôi",
+      "education": "Thêm vào học vấn của tôi",
+      "certifications": "Thêm vào chứng chỉ của tôi",
+      "projects": "Thêm vào dự án của tôi"
+    },
+    "replace": {
+      "skills": "Thay kỹ năng của tôi",
+      "experience": "Thay kinh nghiệm của tôi",
+      "education": "Thay học vấn của tôi",
+      "certifications": "Thay chứng chỉ của tôi",
+      "projects": "Thay dự án của tôi"
+    },
+    "nothingFound": "Chúng tôi không tìm thấy thông tin hồ sơ trong tệp này. Bạn vẫn có thể tự điền hồ sơ.",
+    "save": "Lưu vào hồ sơ",
+    "discard": "Bỏ qua",
+    "saved": "Đã lưu vào hồ sơ.",
+    "yourResumes": "CV của bạn",
+    "empty": "Chưa có CV nào.",
+    "primary": "Chính",
+    "makePrimary": "Đặt làm chính",
+    "download": "Tải xuống",
+    "delete": "Xóa",
+    "review": "Xem lại",
+    "notScannedBadge": "Chưa quét",
+    "uploadedOn": "Tải lên ngày {date}",
+    "deleteConfirm": "Xóa {name}? Không thể hoàn tác.",
+    "viewProfile": "Mở hồ sơ của bạn"
   }
 }

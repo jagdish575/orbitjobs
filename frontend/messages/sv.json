@@ -21,7 +21,12 @@
     "openMenu": "Öppna menyn",
     "closeMenu": "Stäng menyn",
     "skipToContent": "Hoppa till innehållet",
-    "home": "JobOrbit AI startsida"
+    "home": "JobOrbit AI startsida",
+    "resume": "CV",
+    "jobsForYou": "Jobb för dig",
+    "saved": "Sparade",
+    "applications": "Ansökningar",
+    "alerts": "Bevakningar"
   },
   "language": {
     "label": "Språk",
@@ -302,7 +307,10 @@
     },
     "notSet": "Inte angivet",
     "saveBar": "Spara profil",
-    "remove": "Ta bort"
+    "remove": "Ta bort",
+    "projects": "Projekt",
+    "addProject": "Lägg till projekt",
+    "projectName": "Projektnamn"
   },
   "dashboard": {
     "candidateTitle": "Hej {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Karriärtips",
     "resourcesIntro": "Praktiska guider för att hitta och söka jobb.",
     "minutes": "{count} min läsning"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Ladda upp ett cv för att fylla i din profil. Du granskar allt innan det sparas.",
+    "upload": "Ladda upp cv",
+    "choose": "Välj en cv-fil",
+    "reading": "Läser ditt cv …",
+    "hint": "PDF eller Word (.docx), upp till 5 MB. Alla filer genomsöks efter virus innan vi läser dem.",
+    "useAi": "Använd AI för bättre tolkning. Då skickas texten i ditt cv till vår AI-leverantör.",
+    "privacyNote": "Vi sparar texten i ditt cv bara tills du har granskat den, och aldrig längre än 7 dagar.",
+    "errors": {
+      "too_large": "Filen är större än 5 MB.",
+      "unsupported_type": "Ladda upp en PDF- eller Word-fil (.docx).",
+      "encrypted": "PDF-filen är lösenordsskyddad. Ladda upp en version utan lösenord.",
+      "active_content": "PDF-filen innehåller skript eller bifogade filer. Spara den igen som en vanlig PDF.",
+      "macros": "Dokumentet innehåller makron. Spara det som en vanlig .docx-fil.",
+      "archive_too_large": "Dokumentet är för stort för att behandlas.",
+      "too_many_pages": "PDF-filen har fler än 50 sidor.",
+      "infected": "Filen klarade inte virussökningen och har raderats.",
+      "scan_unavailable": "Uppladdningar är pausade eftersom virussökningen inte är tillgänglig. Försök igen senare.",
+      "unreadable": "Vi kunde inte läsa text från filen. Prova ett annat format.",
+      "resume_limit": "Du kan spara upp till 5 cv. Radera ett för att ladda upp ett nytt.",
+      "rate_limited": "För många uppladdningar den senaste timmen. Försök igen senare."
+    },
+    "reviewHeading": "Granska den hittade informationen innan du sparar.",
+    "reviewIntro": "Bocka i det du vill behålla och rätta det som är fel. Din profil ändras först när du sparar.",
+    "notScanned": "Den här filen har inte genomsökts efter virus, eftersom sökningen är avstängd på servern.",
+    "aiUnavailable": "AI-hjälpen är inte tillgänglig i dag; fälten kommer bara från filen.",
+    "aiUsedNote": "Fält märkta ”Föreslaget av AI” har fyllts i av AI. Granska dem noga.",
+    "fromAi": "Föreslaget av AI",
+    "fullName": "Fullständigt namn",
+    "useThis": "Använd detta: {field}",
+    "inProfile": "I din profil nu: {value}",
+    "notInProfile": "Inte i din profil än.",
+    "useList": "Använd dessa",
+    "add": {
+      "skills": "Lägg till i mina kompetenser",
+      "experience": "Lägg till i min erfarenhet",
+      "education": "Lägg till i min utbildning",
+      "certifications": "Lägg till i mina certifieringar",
+      "projects": "Lägg till i mina projekt"
+    },
+    "replace": {
+      "skills": "Ersätt mina kompetenser",
+      "experience": "Ersätt min erfarenhet",
+      "education": "Ersätt min utbildning",
+      "certifications": "Ersätt mina certifieringar",
+      "projects": "Ersätt mina projekt"
+    },
+    "nothingFound": "Vi hittade inga profiluppgifter i filen. Du kan fortfarande fylla i profilen för hand.",
+    "save": "Spara i profilen",
+    "discard": "Släng",
+    "saved": "Sparat i din profil.",
+    "yourResumes": "Dina cv",
+    "empty": "Inga cv än.",
+    "primary": "Primärt",
+    "makePrimary": "Gör till primärt",
+    "download": "Ladda ned",
+    "delete": "Radera",
+    "review": "Granska",
+    "notScannedBadge": "Inte genomsökt",
+    "uploadedOn": "Uppladdat {date}",
+    "deleteConfirm": "Radera {name}? Det går inte att ångra.",
+    "viewProfile": "Öppna din profil"
   }
 }

@@ -21,7 +21,12 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
-    "home": "JobOrbit AI home"
+    "home": "JobOrbit AI home",
+    "resume": "Resume",
+    "jobsForYou": "Jobs for you",
+    "saved": "Saved",
+    "applications": "Applications",
+    "alerts": "Alerts"
   },
   "language": {
     "label": "Language",
@@ -302,7 +307,10 @@
     },
     "notSet": "Not set",
     "saveBar": "Save profile",
-    "remove": "Remove"
+    "remove": "Remove",
+    "projects": "Projects",
+    "addProject": "Add project",
+    "projectName": "Project name"
   },
   "dashboard": {
     "candidateTitle": "Hello, {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Career resources",
     "resourcesIntro": "Practical guides for finding and applying to jobs.",
     "minutes": "{count} min read"
+  },
+  "resume": {
+    "title": "Resume",
+    "intro": "Upload a resume to fill in your profile. You check everything before it is saved.",
+    "upload": "Upload resume",
+    "choose": "Choose a resume file",
+    "reading": "Reading your resume…",
+    "hint": "PDF or Word (.docx), up to 5 MB. Every file is scanned for viruses before we read it.",
+    "useAi": "Use AI to improve extraction. This sends the resume text to our AI provider.",
+    "privacyNote": "We keep the text of your resume only until you review it, and never longer than 7 days.",
+    "errors": {
+      "too_large": "The file is larger than 5 MB.",
+      "unsupported_type": "Upload a PDF or a Word (.docx) file.",
+      "encrypted": "The PDF is password-protected. Upload a version without a password.",
+      "active_content": "The PDF contains scripts or attached files. Save it again as a plain PDF.",
+      "macros": "The document contains macros. Save it as a regular .docx file.",
+      "archive_too_large": "The document is too large to process.",
+      "too_many_pages": "The PDF has more than 50 pages.",
+      "infected": "The file failed the virus scan and was deleted.",
+      "scan_unavailable": "Uploads are paused because the virus scanner is unavailable. Try again later.",
+      "unreadable": "We could not read text from this file. Try another format.",
+      "resume_limit": "You can keep up to 5 resumes. Delete one to upload another.",
+      "rate_limited": "Too many uploads in the last hour. Try again later."
+    },
+    "reviewHeading": "Review your extracted information before saving.",
+    "reviewIntro": "Tick what you want to keep and correct anything that is wrong. Your profile changes only when you save.",
+    "notScanned": "This file was not scanned for viruses, because scanning is switched off on this server.",
+    "aiUnavailable": "AI help is unavailable today; these fields come from the file alone.",
+    "aiUsedNote": "Fields marked “Suggested by AI” were filled in by AI. Check them carefully.",
+    "fromAi": "Suggested by AI",
+    "fullName": "Full name",
+    "useThis": "Use this: {field}",
+    "inProfile": "In your profile now: {value}",
+    "notInProfile": "Not in your profile yet.",
+    "useList": "Use these",
+    "add": {
+      "skills": "Add to my skills",
+      "experience": "Add to my experience",
+      "education": "Add to my education",
+      "certifications": "Add to my certifications",
+      "projects": "Add to my projects"
+    },
+    "replace": {
+      "skills": "Replace my skills",
+      "experience": "Replace my experience",
+      "education": "Replace my education",
+      "certifications": "Replace my certifications",
+      "projects": "Replace my projects"
+    },
+    "nothingFound": "We couldn't find profile details in this file. You can still fill in your profile by hand.",
+    "save": "Save to profile",
+    "discard": "Discard",
+    "saved": "Saved to your profile.",
+    "yourResumes": "Your resumes",
+    "empty": "No resumes yet.",
+    "primary": "Primary",
+    "makePrimary": "Make primary",
+    "download": "Download",
+    "delete": "Delete",
+    "review": "Review",
+    "notScannedBadge": "Not scanned",
+    "uploadedOn": "Uploaded {date}",
+    "deleteConfirm": "Delete {name}? This cannot be undone.",
+    "viewProfile": "Open your profile"
   }
 }

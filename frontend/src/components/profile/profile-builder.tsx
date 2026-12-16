@@ -51,6 +51,7 @@ export function ProfileBuilder({ initial }: { initial: CandidateProfile }) {
   const [experience, setExperience] = useState(() => toEntries(profile.experience));
   const [education, setEducation] = useState(() => toEntries(profile.education));
   const [certifications, setCertifications] = useState(() => toEntries(profile.certifications));
+  const [projects, setProjects] = useState(() => toEntries(profile.projects ?? []));
   const [skills, setSkills] = useState(profile.skills);
   const [titles, setTitles] = useState(profile.preferred_titles);
   const [industries, setIndustries] = useState(profile.preferred_industries);
@@ -70,7 +71,7 @@ export function ProfileBuilder({ initial }: { initial: CandidateProfile }) {
     }));
     Object.assign(payload, {
       experience: fromEntries(experience), education: fromEntries(education, ["start_year", "end_year"]),
-      certifications: fromEntries(certifications, ["year"]), skills, preferred_titles: titles,
+      certifications: fromEntries(certifications, ["year"]), projects: fromEntries(projects), skills, preferred_titles: titles,
       preferred_industries: industries, preferred_countries: countries, employment_types: employment, workplace_types: workplace,
     });
     try {
@@ -121,6 +122,7 @@ export function ProfileBuilder({ initial }: { initial: CandidateProfile }) {
       <Section title={t("experience")}><EntryList kind="experience" entries={experience} onChange={setExperience} /></Section>
       <Section title={t("education")}><EntryList kind="education" entries={education} onChange={setEducation} /></Section>
       <Section title={t("certifications")}><EntryList kind="certifications" entries={certifications} onChange={setCertifications} /></Section>
+      <Section title={t("projects")}><EntryList kind="projects" entries={projects} onChange={setProjects} /></Section>
 
       <Section title={t("links")}>
         <div className="grid gap-5 sm:grid-cols-3">

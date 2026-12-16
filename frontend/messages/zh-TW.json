@@ -21,7 +21,12 @@
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單",
     "skipToContent": "跳至主要內容",
-    "home": "JobOrbit AI 首頁"
+    "home": "JobOrbit AI 首頁",
+    "resume": "履歷",
+    "jobsForYou": "為你推薦",
+    "saved": "已收藏",
+    "applications": "應徵",
+    "alerts": "提醒"
   },
   "language": {
     "label": "語言",
@@ -302,7 +307,10 @@
     },
     "notSet": "未設定",
     "saveBar": "儲存個人檔案",
-    "remove": "移除"
+    "remove": "移除",
+    "projects": "專案",
+    "addProject": "新增專案",
+    "projectName": "專案名稱"
   },
   "dashboard": {
     "candidateTitle": "你好，{name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "職涯資源",
     "resourcesIntro": "找工作與應徵職缺的實用指南。",
     "minutes": "閱讀約 {count} 分鐘"
+  },
+  "resume": {
+    "title": "履歷",
+    "intro": "上傳履歷即可填寫個人檔案。儲存前你會逐項確認。",
+    "upload": "上傳履歷",
+    "choose": "選擇履歷檔案",
+    "reading": "正在讀取你的履歷…",
+    "hint": "PDF 或 Word（.docx），不超過 5 MB。每個檔案在讀取前都會進行病毒掃描。",
+    "useAi": "使用 AI 提升辨識效果。履歷文字將傳送給我們的 AI 服務供應商。",
+    "privacyNote": "履歷文字只保存到你確認為止，最長不超過 7 天。",
+    "errors": {
+      "too_large": "檔案超過 5 MB。",
+      "unsupported_type": "請上傳 PDF 或 Word（.docx）檔案。",
+      "encrypted": "此 PDF 設有密碼。請上傳無密碼的版本。",
+      "active_content": "此 PDF 含有指令碼或附件。請另存為一般 PDF。",
+      "macros": "此文件含有巨集。請另存為一般 .docx 檔案。",
+      "archive_too_large": "文件過大，無法處理。",
+      "too_many_pages": "此 PDF 超過 50 頁。",
+      "infected": "檔案未通過病毒掃描，已被刪除。",
+      "scan_unavailable": "病毒掃描暫時無法使用，上傳已暫停。請稍後再試。",
+      "unreadable": "無法讀取此檔案中的文字。請換一種格式。",
+      "resume_limit": "最多可保存 5 份履歷。刪除一份後才能上傳新的。",
+      "rate_limited": "過去一小時內上傳次數過多。請稍後再試。"
+    },
+    "reviewHeading": "儲存前請檢查辨識出的資訊。",
+    "reviewIntro": "勾選要保留的內容並更正錯誤。只有儲存後個人檔案才會變更。",
+    "notScanned": "此伺服器已關閉掃描，因此該檔案未進行病毒掃描。",
+    "aiUnavailable": "今天無法使用 AI 協助；這些欄位僅來自檔案。",
+    "aiUsedNote": "標示「AI 建議」的欄位由 AI 填寫，請仔細核對。",
+    "fromAi": "AI 建議",
+    "fullName": "姓名",
+    "useThis": "使用此項：{field}",
+    "inProfile": "目前檔案：{value}",
+    "notInProfile": "個人檔案中尚無此項。",
+    "useList": "使用這些",
+    "add": {
+      "skills": "加入我的技能",
+      "experience": "加入我的工作經歷",
+      "education": "加入我的學歷",
+      "certifications": "加入我的證照",
+      "projects": "加入我的專案"
+    },
+    "replace": {
+      "skills": "取代我的技能",
+      "experience": "取代我的工作經歷",
+      "education": "取代我的學歷",
+      "certifications": "取代我的證照",
+      "projects": "取代我的專案"
+    },
+    "nothingFound": "未在此檔案中找到個人檔案資訊。你仍可手動填寫個人檔案。",
+    "save": "儲存到個人檔案",
+    "discard": "捨棄",
+    "saved": "已儲存到你的個人檔案。",
+    "yourResumes": "你的履歷",
+    "empty": "還沒有履歷。",
+    "primary": "主要履歷",
+    "makePrimary": "設為主要履歷",
+    "download": "下載",
+    "delete": "刪除",
+    "review": "檢查",
+    "notScannedBadge": "未掃描",
+    "uploadedOn": "上傳於 {date}",
+    "deleteConfirm": "刪除 {name}？此動作無法復原。",
+    "viewProfile": "開啟個人檔案"
   }
 }

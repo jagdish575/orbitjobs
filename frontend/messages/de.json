@@ -21,7 +21,12 @@
     "openMenu": "Menü öffnen",
     "closeMenu": "Menü schließen",
     "skipToContent": "Zum Inhalt springen",
-    "home": "JobOrbit AI Startseite"
+    "home": "JobOrbit AI Startseite",
+    "resume": "Lebenslauf",
+    "jobsForYou": "Stellen für Sie",
+    "saved": "Gemerkt",
+    "applications": "Bewerbungen",
+    "alerts": "Suchaufträge"
   },
   "language": {
     "label": "Sprache",
@@ -302,7 +307,10 @@
     },
     "notSet": "Nicht angegeben",
     "saveBar": "Profil speichern",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "projects": "Projekte",
+    "addProject": "Projekt hinzufügen",
+    "projectName": "Projektname"
   },
   "dashboard": {
     "candidateTitle": "Hallo {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Karriere-Ratgeber",
     "resourcesIntro": "Praktische Anleitungen für Jobsuche und Bewerbung.",
     "minutes": "{count} Min. Lesezeit"
+  },
+  "resume": {
+    "title": "Lebenslauf",
+    "intro": "Laden Sie einen Lebenslauf hoch, um Ihr Profil auszufüllen. Sie prüfen alles, bevor es gespeichert wird.",
+    "upload": "Lebenslauf hochladen",
+    "choose": "Lebenslauf-Datei auswählen",
+    "reading": "Ihr Lebenslauf wird gelesen …",
+    "hint": "PDF oder Word (.docx), bis 5 MB. Jede Datei wird vor dem Lesen auf Viren geprüft.",
+    "useAi": "KI zur besseren Erkennung nutzen. Dabei wird der Text Ihres Lebenslaufs an unseren KI-Anbieter gesendet.",
+    "privacyNote": "Wir bewahren den Text Ihres Lebenslaufs nur bis zu Ihrer Prüfung auf, höchstens 7 Tage.",
+    "errors": {
+      "too_large": "Die Datei ist größer als 5 MB.",
+      "unsupported_type": "Laden Sie eine PDF- oder Word-Datei (.docx) hoch.",
+      "encrypted": "Die PDF ist passwortgeschützt. Laden Sie eine Version ohne Passwort hoch.",
+      "active_content": "Die PDF enthält Skripte oder angehängte Dateien. Speichern Sie sie erneut als einfache PDF.",
+      "macros": "Das Dokument enthält Makros. Speichern Sie es als normale .docx-Datei.",
+      "archive_too_large": "Das Dokument ist zu groß für die Verarbeitung.",
+      "too_many_pages": "Die PDF hat mehr als 50 Seiten.",
+      "infected": "Die Datei hat die Virenprüfung nicht bestanden und wurde gelöscht.",
+      "scan_unavailable": "Uploads sind pausiert, weil der Virenscanner nicht verfügbar ist. Versuchen Sie es später erneut.",
+      "unreadable": "Wir konnten keinen Text aus dieser Datei lesen. Versuchen Sie ein anderes Format.",
+      "resume_limit": "Sie können bis zu 5 Lebensläufe behalten. Löschen Sie einen, um einen neuen hochzuladen.",
+      "rate_limited": "Zu viele Uploads in der letzten Stunde. Versuchen Sie es später erneut."
+    },
+    "reviewHeading": "Prüfen Sie die erkannten Angaben, bevor Sie speichern.",
+    "reviewIntro": "Haken Sie an, was Sie übernehmen möchten, und korrigieren Sie Fehler. Ihr Profil ändert sich erst beim Speichern.",
+    "notScanned": "Diese Datei wurde nicht auf Viren geprüft, weil die Prüfung auf diesem Server ausgeschaltet ist.",
+    "aiUnavailable": "KI-Hilfe ist heute nicht verfügbar; diese Felder stammen nur aus der Datei.",
+    "aiUsedNote": "Mit „Von der KI vorgeschlagen“ markierte Felder hat die KI ausgefüllt. Prüfen Sie sie sorgfältig.",
+    "fromAi": "Von der KI vorgeschlagen",
+    "fullName": "Vollständiger Name",
+    "useThis": "Übernehmen: {field}",
+    "inProfile": "Jetzt im Profil: {value}",
+    "notInProfile": "Noch nicht im Profil.",
+    "useList": "Diese übernehmen",
+    "add": {
+      "skills": "Zu meinen Kenntnissen hinzufügen",
+      "experience": "Zu meiner Berufserfahrung hinzufügen",
+      "education": "Zu meiner Ausbildung hinzufügen",
+      "certifications": "Zu meinen Zertifikaten hinzufügen",
+      "projects": "Zu meinen Projekten hinzufügen"
+    },
+    "replace": {
+      "skills": "Meine Kenntnisse ersetzen",
+      "experience": "Meine Berufserfahrung ersetzen",
+      "education": "Meine Ausbildung ersetzen",
+      "certifications": "Meine Zertifikate ersetzen",
+      "projects": "Meine Projekte ersetzen"
+    },
+    "nothingFound": "In dieser Datei haben wir keine Profilangaben gefunden. Sie können Ihr Profil weiterhin von Hand ausfüllen.",
+    "save": "Ins Profil übernehmen",
+    "discard": "Verwerfen",
+    "saved": "In Ihrem Profil gespeichert.",
+    "yourResumes": "Ihre Lebensläufe",
+    "empty": "Noch keine Lebensläufe.",
+    "primary": "Hauptlebenslauf",
+    "makePrimary": "Als Hauptlebenslauf festlegen",
+    "download": "Herunterladen",
+    "delete": "Löschen",
+    "review": "Prüfen",
+    "notScannedBadge": "Nicht geprüft",
+    "uploadedOn": "Hochgeladen am {date}",
+    "deleteConfirm": "{name} löschen? Das kann nicht rückgängig gemacht werden.",
+    "viewProfile": "Profil öffnen"
   }
 }

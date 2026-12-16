@@ -74,6 +74,7 @@ export type CandidateProfile = {
   experience: Partial<Record<keyof ExperienceEntry, string | boolean | null>>[];
   education: Partial<Record<keyof EducationEntry, string | number | null>>[];
   certifications: Partial<Record<keyof CertificationEntry, string | number | null>>[];
+  projects: { name?: string | null; description?: string | null; url?: string | null }[];
   skills: string[];
   portfolio_url: string | null;
   linkedin_url: string | null;

@@ -21,7 +21,12 @@
     "openMenu": "メニューを開く",
     "closeMenu": "メニューを閉じる",
     "skipToContent": "本文へスキップ",
-    "home": "JobOrbit AI ホーム"
+    "home": "JobOrbit AI ホーム",
+    "resume": "履歴書",
+    "jobsForYou": "あなたへのおすすめ",
+    "saved": "保存した求人",
+    "applications": "応募",
+    "alerts": "アラート"
   },
   "language": {
     "label": "言語",
@@ -302,7 +307,10 @@
     },
     "notSet": "未設定",
     "saveBar": "プロフィールを保存",
-    "remove": "削除"
+    "remove": "削除",
+    "projects": "プロジェクト",
+    "addProject": "プロジェクトを追加",
+    "projectName": "プロジェクト名"
   },
   "dashboard": {
     "candidateTitle": "こんにちは、{name} さん",
@@ -454,5 +462,69 @@
     "resourcesTitle": "キャリア情報",
     "resourcesIntro": "仕事探しと応募に役立つ実践ガイド。",
     "minutes": "{count} 分で読めます"
+  },
+  "resume": {
+    "title": "履歴書",
+    "intro": "履歴書をアップロードしてプロフィールを入力しましょう。保存前にすべて確認できます。",
+    "upload": "履歴書をアップロード",
+    "choose": "履歴書ファイルを選択",
+    "reading": "履歴書を読み込んでいます…",
+    "hint": "PDF または Word（.docx）、5 MB まで。読み込む前にすべてのファイルをウイルススキャンします。",
+    "useAi": "AI で読み取り精度を上げる。履歴書の本文が当社の AI プロバイダーに送信されます。",
+    "privacyNote": "履歴書の本文は確認が終わるまでのみ保管し、7 日を超えて保管することはありません。",
+    "errors": {
+      "too_large": "ファイルが 5 MB を超えています。",
+      "unsupported_type": "PDF または Word（.docx）ファイルをアップロードしてください。",
+      "encrypted": "PDF にパスワードが設定されています。パスワードのない版をアップロードしてください。",
+      "active_content": "PDF にスクリプトや添付ファイルが含まれています。通常の PDF として保存し直してください。",
+      "macros": "文書にマクロが含まれています。通常の .docx ファイルとして保存してください。",
+      "archive_too_large": "文書が大きすぎて処理できません。",
+      "too_many_pages": "PDF が 50 ページを超えています。",
+      "infected": "ファイルはウイルススキャンを通過できなかったため削除しました。",
+      "scan_unavailable": "ウイルススキャナーが利用できないため、アップロードを停止しています。後でもう一度お試しください。",
+      "unreadable": "このファイルから文字を読み取れませんでした。別の形式でお試しください。",
+      "resume_limit": "履歴書は 5 件まで保存できます。新しくアップロードするには 1 件削除してください。",
+      "rate_limited": "直近 1 時間のアップロードが多すぎます。後でもう一度お試しください。"
+    },
+    "reviewHeading": "保存する前に、読み取った情報を確認してください。",
+    "reviewIntro": "残したい項目にチェックを入れ、誤りは修正してください。保存するまでプロフィールは変わりません。",
+    "notScanned": "このサーバーではスキャンが無効のため、このファイルはウイルススキャンされていません。",
+    "aiUnavailable": "本日は AI の支援を利用できません。これらの項目はファイルからのみ取得しています。",
+    "aiUsedNote": "「AI の提案」と表示された項目は AI が入力しました。よく確認してください。",
+    "fromAi": "AI の提案",
+    "fullName": "氏名",
+    "useThis": "これを使う：{field}",
+    "inProfile": "現在のプロフィール：{value}",
+    "notInProfile": "まだプロフィールにありません。",
+    "useList": "これらを使う",
+    "add": {
+      "skills": "スキルに追加",
+      "experience": "職歴に追加",
+      "education": "学歴に追加",
+      "certifications": "資格に追加",
+      "projects": "プロジェクトに追加"
+    },
+    "replace": {
+      "skills": "スキルを置き換える",
+      "experience": "職歴を置き換える",
+      "education": "学歴を置き換える",
+      "certifications": "資格を置き換える",
+      "projects": "プロジェクトを置き換える"
+    },
+    "nothingFound": "このファイルからプロフィール情報は見つかりませんでした。手動でプロフィールを入力することもできます。",
+    "save": "プロフィールに保存",
+    "discard": "破棄",
+    "saved": "プロフィールに保存しました。",
+    "yourResumes": "あなたの履歴書",
+    "empty": "履歴書はまだありません。",
+    "primary": "メイン",
+    "makePrimary": "メインに設定",
+    "download": "ダウンロード",
+    "delete": "削除",
+    "review": "確認",
+    "notScannedBadge": "未スキャン",
+    "uploadedOn": "{date} にアップロード",
+    "deleteConfirm": "{name} を削除しますか？元に戻せません。",
+    "viewProfile": "プロフィールを開く"
   }
 }

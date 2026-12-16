@@ -21,7 +21,12 @@
     "openMenu": "Åpne meny",
     "closeMenu": "Lukk meny",
     "skipToContent": "Gå til innhold",
-    "home": "JobOrbit AI forside"
+    "home": "JobOrbit AI forside",
+    "resume": "CV",
+    "jobsForYou": "Stillinger for deg",
+    "saved": "Lagret",
+    "applications": "Søknader",
+    "alerts": "Søkevarsler"
   },
   "language": {
     "label": "Språk",
@@ -302,7 +307,10 @@
     },
     "notSet": "Ikke angitt",
     "saveBar": "Lagre profil",
-    "remove": "Fjern"
+    "remove": "Fjern",
+    "projects": "Prosjekter",
+    "addProject": "Legg til prosjekt",
+    "projectName": "Prosjektnavn"
   },
   "dashboard": {
     "candidateTitle": "Hei, {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Karriereråd",
     "resourcesIntro": "Praktiske guider for å finne og søke jobber.",
     "minutes": "{count} min lesing"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Last opp en CV for å fylle ut profilen. Du sjekker alt før det lagres.",
+    "upload": "Last opp CV",
+    "choose": "Velg en CV-fil",
+    "reading": "Leser CV-en din …",
+    "hint": "PDF eller Word (.docx), opptil 5 MB. Alle filer skannes for virus før vi leser dem.",
+    "useAi": "Bruk KI for bedre gjenkjenning. Da sendes teksten i CV-en til vår KI-leverandør.",
+    "privacyNote": "Vi beholder teksten i CV-en bare til du har sjekket den, og aldri lenger enn 7 dager.",
+    "errors": {
+      "too_large": "Filen er større enn 5 MB.",
+      "unsupported_type": "Last opp en PDF- eller Word-fil (.docx).",
+      "encrypted": "PDF-en er passordbeskyttet. Last opp en versjon uten passord.",
+      "active_content": "PDF-en inneholder skript eller vedlegg. Lagre den på nytt som vanlig PDF.",
+      "macros": "Dokumentet inneholder makroer. Lagre det som en vanlig .docx-fil.",
+      "archive_too_large": "Dokumentet er for stort til å behandles.",
+      "too_many_pages": "PDF-en har mer enn 50 sider.",
+      "infected": "Filen besto ikke virusskanningen og ble slettet.",
+      "scan_unavailable": "Opplasting er satt på pause fordi virusskanneren ikke er tilgjengelig. Prøv igjen senere.",
+      "unreadable": "Vi klarte ikke å lese tekst fra filen. Prøv et annet format.",
+      "resume_limit": "Du kan ha opptil 5 CV-er. Slett én for å laste opp en ny.",
+      "rate_limited": "For mange opplastinger den siste timen. Prøv igjen senere."
+    },
+    "reviewHeading": "Gå gjennom opplysningene vi fant før du lagrer.",
+    "reviewIntro": "Huk av det du vil beholde, og rett det som er feil. Profilen endres først når du lagrer.",
+    "notScanned": "Denne filen er ikke skannet for virus, fordi skanning er slått av på denne serveren.",
+    "aiUnavailable": "KI-hjelp er ikke tilgjengelig i dag; feltene kommer bare fra filen.",
+    "aiUsedNote": "Felt merket «Foreslått av KI» er fylt ut av KI. Sjekk dem nøye.",
+    "fromAi": "Foreslått av KI",
+    "fullName": "Fullt navn",
+    "useThis": "Bruk dette: {field}",
+    "inProfile": "I profilen din nå: {value}",
+    "notInProfile": "Ikke i profilen din ennå.",
+    "useList": "Bruk disse",
+    "add": {
+      "skills": "Legg til i ferdighetene mine",
+      "experience": "Legg til i erfaringen min",
+      "education": "Legg til i utdanningen min",
+      "certifications": "Legg til i sertifiseringene mine",
+      "projects": "Legg til i prosjektene mine"
+    },
+    "replace": {
+      "skills": "Erstatt ferdighetene mine",
+      "experience": "Erstatt erfaringen min",
+      "education": "Erstatt utdanningen min",
+      "certifications": "Erstatt sertifiseringene mine",
+      "projects": "Erstatt prosjektene mine"
+    },
+    "nothingFound": "Vi fant ingen profilopplysninger i filen. Du kan fortsatt fylle ut profilen selv.",
+    "save": "Lagre i profilen",
+    "discard": "Forkast",
+    "saved": "Lagret i profilen din.",
+    "yourResumes": "CV-ene dine",
+    "empty": "Ingen CV-er ennå.",
+    "primary": "Hoved-CV",
+    "makePrimary": "Gjør til hoved-CV",
+    "download": "Last ned",
+    "delete": "Slett",
+    "review": "Gå gjennom",
+    "notScannedBadge": "Ikke skannet",
+    "uploadedOn": "Lastet opp {date}",
+    "deleteConfirm": "Slette {name}? Dette kan ikke angres.",
+    "viewProfile": "Åpne profilen din"
   }
 }

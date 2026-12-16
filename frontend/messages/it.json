@@ -21,7 +21,12 @@
     "openMenu": "Apri menu",
     "closeMenu": "Chiudi menu",
     "skipToContent": "Vai al contenuto",
-    "home": "Home di JobOrbit AI"
+    "home": "Home di JobOrbit AI",
+    "resume": "Curriculum",
+    "jobsForYou": "Offerte per te",
+    "saved": "Salvate",
+    "applications": "Candidature",
+    "alerts": "Avvisi"
   },
   "language": {
     "label": "Lingua",
@@ -302,7 +307,10 @@
     },
     "notSet": "Non impostato",
     "saveBar": "Salva profilo",
-    "remove": "Rimuovi"
+    "remove": "Rimuovi",
+    "projects": "Progetti",
+    "addProject": "Aggiungi progetto",
+    "projectName": "Nome del progetto"
   },
   "dashboard": {
     "candidateTitle": "Ciao {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Risorse per la carriera",
     "resourcesIntro": "Guide pratiche per trovare lavoro e candidarsi.",
     "minutes": "{count} min di lettura"
+  },
+  "resume": {
+    "title": "Curriculum",
+    "intro": "Carica un curriculum per compilare il profilo. Controlli tutto prima del salvataggio.",
+    "upload": "Carica curriculum",
+    "choose": "Scegli un file di curriculum",
+    "reading": "Lettura del curriculum…",
+    "hint": "PDF o Word (.docx), fino a 5 MB. Ogni file viene controllato contro i virus prima della lettura.",
+    "useAi": "Usa l’IA per migliorare l’estrazione. Il testo del curriculum viene inviato al nostro fornitore di IA.",
+    "privacyNote": "Conserviamo il testo del curriculum solo fino alla tua revisione, e mai oltre 7 giorni.",
+    "errors": {
+      "too_large": "Il file supera i 5 MB.",
+      "unsupported_type": "Carica un file PDF o Word (.docx).",
+      "encrypted": "Il PDF è protetto da password. Carica una versione senza password.",
+      "active_content": "Il PDF contiene script o file allegati. Salvalo di nuovo come PDF semplice.",
+      "macros": "Il documento contiene macro. Salvalo come normale file .docx.",
+      "archive_too_large": "Il documento è troppo grande da elaborare.",
+      "too_many_pages": "Il PDF ha più di 50 pagine.",
+      "infected": "Il file non ha superato il controllo antivirus ed è stato eliminato.",
+      "scan_unavailable": "I caricamenti sono sospesi perché l’antivirus non è disponibile. Riprova più tardi.",
+      "unreadable": "Non siamo riusciti a leggere il testo di questo file. Prova un altro formato.",
+      "resume_limit": "Puoi conservare fino a 5 curriculum. Eliminane uno per caricarne un altro.",
+      "rate_limited": "Troppi caricamenti nell’ultima ora. Riprova più tardi."
+    },
+    "reviewHeading": "Controlla le informazioni estratte prima di salvare.",
+    "reviewIntro": "Spunta ciò che vuoi tenere e correggi ciò che è sbagliato. Il profilo cambia solo quando salvi.",
+    "notScanned": "Questo file non è stato controllato contro i virus perché il controllo è disattivato su questo server.",
+    "aiUnavailable": "L’aiuto dell’IA non è disponibile oggi; questi campi provengono solo dal file.",
+    "aiUsedNote": "I campi contrassegnati «Suggerito dall’IA» sono stati compilati dall’IA. Controllali con attenzione.",
+    "fromAi": "Suggerito dall’IA",
+    "fullName": "Nome completo",
+    "useThis": "Usa questo: {field}",
+    "inProfile": "Ora nel tuo profilo: {value}",
+    "notInProfile": "Non ancora nel tuo profilo.",
+    "useList": "Usa questi",
+    "add": {
+      "skills": "Aggiungi alle mie competenze",
+      "experience": "Aggiungi alla mia esperienza",
+      "education": "Aggiungi alla mia formazione",
+      "certifications": "Aggiungi alle mie certificazioni",
+      "projects": "Aggiungi ai miei progetti"
+    },
+    "replace": {
+      "skills": "Sostituisci le mie competenze",
+      "experience": "Sostituisci la mia esperienza",
+      "education": "Sostituisci la mia formazione",
+      "certifications": "Sostituisci le mie certificazioni",
+      "projects": "Sostituisci i miei progetti"
+    },
+    "nothingFound": "Non abbiamo trovato dati del profilo in questo file. Puoi comunque compilare il profilo a mano.",
+    "save": "Salva nel profilo",
+    "discard": "Scarta",
+    "saved": "Salvato nel tuo profilo.",
+    "yourResumes": "I tuoi curriculum",
+    "empty": "Ancora nessun curriculum.",
+    "primary": "Principale",
+    "makePrimary": "Imposta come principale",
+    "download": "Scarica",
+    "delete": "Elimina",
+    "review": "Rivedi",
+    "notScannedBadge": "Non controllato",
+    "uploadedOn": "Caricato il {date}",
+    "deleteConfirm": "Eliminare {name}? L’operazione non si può annullare.",
+    "viewProfile": "Apri il tuo profilo"
   }
 }

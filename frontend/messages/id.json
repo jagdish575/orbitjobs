@@ -21,7 +21,12 @@
     "openMenu": "Buka menu",
     "closeMenu": "Tutup menu",
     "skipToContent": "Langsung ke konten",
-    "home": "Beranda JobOrbit AI"
+    "home": "Beranda JobOrbit AI",
+    "resume": "CV",
+    "jobsForYou": "Lowongan untuk Anda",
+    "saved": "Disimpan",
+    "applications": "Lamaran",
+    "alerts": "Notifikasi"
   },
   "language": {
     "label": "Bahasa",
@@ -302,7 +307,10 @@
     },
     "notSet": "Belum diatur",
     "saveBar": "Simpan profil",
-    "remove": "Hapus"
+    "remove": "Hapus",
+    "projects": "Proyek",
+    "addProject": "Tambah proyek",
+    "projectName": "Nama proyek"
   },
   "dashboard": {
     "candidateTitle": "Halo, {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Sumber karier",
     "resourcesIntro": "Panduan praktis untuk mencari dan melamar pekerjaan.",
     "minutes": "{count} menit baca"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Unggah CV untuk mengisi profil. Anda memeriksa semuanya sebelum disimpan.",
+    "upload": "Unggah CV",
+    "choose": "Pilih file CV",
+    "reading": "Membaca CV Anda…",
+    "hint": "PDF atau Word (.docx), hingga 5 MB. Setiap file dipindai virus sebelum dibaca.",
+    "useAi": "Gunakan AI untuk hasil yang lebih baik. Teks CV akan dikirim ke penyedia AI kami.",
+    "privacyNote": "Kami menyimpan teks CV hanya sampai Anda meninjaunya, dan tidak pernah lebih dari 7 hari.",
+    "errors": {
+      "too_large": "File lebih dari 5 MB.",
+      "unsupported_type": "Unggah file PDF atau Word (.docx).",
+      "encrypted": "PDF dilindungi kata sandi. Unggah versi tanpa kata sandi.",
+      "active_content": "PDF berisi skrip atau file lampiran. Simpan ulang sebagai PDF biasa.",
+      "macros": "Dokumen berisi makro. Simpan sebagai file .docx biasa.",
+      "archive_too_large": "Dokumen terlalu besar untuk diproses.",
+      "too_many_pages": "PDF lebih dari 50 halaman.",
+      "infected": "File gagal dalam pemindaian virus dan telah dihapus.",
+      "scan_unavailable": "Unggahan dijeda karena pemindai virus tidak tersedia. Coba lagi nanti.",
+      "unreadable": "Kami tidak dapat membaca teks dari file ini. Coba format lain.",
+      "resume_limit": "Anda dapat menyimpan hingga 5 CV. Hapus satu untuk mengunggah yang baru.",
+      "rate_limited": "Terlalu banyak unggahan dalam satu jam terakhir. Coba lagi nanti."
+    },
+    "reviewHeading": "Tinjau informasi yang diambil sebelum menyimpan.",
+    "reviewIntro": "Centang yang ingin disimpan dan perbaiki yang salah. Profil hanya berubah saat Anda menyimpan.",
+    "notScanned": "File ini tidak dipindai virus karena pemindaian dimatikan di server ini.",
+    "aiUnavailable": "Bantuan AI tidak tersedia hari ini; kolom ini hanya dari file.",
+    "aiUsedNote": "Kolom bertanda “Saran AI” diisi oleh AI. Periksa dengan teliti.",
+    "fromAi": "Saran AI",
+    "fullName": "Nama lengkap",
+    "useThis": "Gunakan ini: {field}",
+    "inProfile": "Saat ini di profil: {value}",
+    "notInProfile": "Belum ada di profil.",
+    "useList": "Gunakan ini",
+    "add": {
+      "skills": "Tambahkan ke keahlian saya",
+      "experience": "Tambahkan ke pengalaman saya",
+      "education": "Tambahkan ke pendidikan saya",
+      "certifications": "Tambahkan ke sertifikasi saya",
+      "projects": "Tambahkan ke proyek saya"
+    },
+    "replace": {
+      "skills": "Ganti keahlian saya",
+      "experience": "Ganti pengalaman saya",
+      "education": "Ganti pendidikan saya",
+      "certifications": "Ganti sertifikasi saya",
+      "projects": "Ganti proyek saya"
+    },
+    "nothingFound": "Kami tidak menemukan data profil di file ini. Anda tetap dapat mengisi profil secara manual.",
+    "save": "Simpan ke profil",
+    "discard": "Buang",
+    "saved": "Tersimpan di profil Anda.",
+    "yourResumes": "CV Anda",
+    "empty": "Belum ada CV.",
+    "primary": "Utama",
+    "makePrimary": "Jadikan utama",
+    "download": "Unduh",
+    "delete": "Hapus",
+    "review": "Tinjau",
+    "notScannedBadge": "Belum dipindai",
+    "uploadedOn": "Diunggah {date}",
+    "deleteConfirm": "Hapus {name}? Tindakan ini tidak dapat dibatalkan.",
+    "viewProfile": "Buka profil Anda"
   }
 }

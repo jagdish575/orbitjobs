@@ -21,7 +21,12 @@
     "openMenu": "Otwórz menu",
     "closeMenu": "Zamknij menu",
     "skipToContent": "Przejdź do treści",
-    "home": "Strona główna JobOrbit AI"
+    "home": "Strona główna JobOrbit AI",
+    "resume": "CV",
+    "jobsForYou": "Oferty dla Ciebie",
+    "saved": "Zapisane",
+    "applications": "Aplikacje",
+    "alerts": "Alerty"
   },
   "language": {
     "label": "Język",
@@ -302,7 +307,10 @@
     },
     "notSet": "Nie ustawiono",
     "saveBar": "Zapisz profil",
-    "remove": "Usuń"
+    "remove": "Usuń",
+    "projects": "Projekty",
+    "addProject": "Dodaj projekt",
+    "projectName": "Nazwa projektu"
   },
   "dashboard": {
     "candidateTitle": "Cześć, {name}",
@@ -454,5 +462,69 @@
     "resourcesTitle": "Poradniki kariery",
     "resourcesIntro": "Praktyczne przewodniki po szukaniu pracy i aplikowaniu.",
     "minutes": "{count} min czytania"
+  },
+  "resume": {
+    "title": "CV",
+    "intro": "Prześlij CV, aby uzupełnić profil. Sprawdzisz wszystko przed zapisaniem.",
+    "upload": "Prześlij CV",
+    "choose": "Wybierz plik CV",
+    "reading": "Czytamy Twoje CV…",
+    "hint": "PDF lub Word (.docx), do 5 MB. Każdy plik jest skanowany antywirusem przed odczytem.",
+    "useAi": "Użyj AI, aby poprawić odczyt. Tekst CV zostanie wysłany do naszego dostawcy AI.",
+    "privacyNote": "Tekst CV przechowujemy tylko do Twojej weryfikacji i nigdy dłużej niż 7 dni.",
+    "errors": {
+      "too_large": "Plik jest większy niż 5 MB.",
+      "unsupported_type": "Prześlij plik PDF lub Word (.docx).",
+      "encrypted": "PDF jest chroniony hasłem. Prześlij wersję bez hasła.",
+      "active_content": "PDF zawiera skrypty lub załączniki. Zapisz go ponownie jako zwykły PDF.",
+      "macros": "Dokument zawiera makra. Zapisz go jako zwykły plik .docx.",
+      "archive_too_large": "Dokument jest za duży, aby go przetworzyć.",
+      "too_many_pages": "PDF ma więcej niż 50 stron.",
+      "infected": "Plik nie przeszedł skanowania antywirusowego i został usunięty.",
+      "scan_unavailable": "Przesyłanie wstrzymano, bo skaner antywirusowy jest niedostępny. Spróbuj później.",
+      "unreadable": "Nie udało się odczytać tekstu z tego pliku. Spróbuj innego formatu.",
+      "resume_limit": "Możesz mieć do 5 CV. Usuń jedno, aby przesłać kolejne.",
+      "rate_limited": "Za dużo przesyłań w ostatniej godzinie. Spróbuj później."
+    },
+    "reviewHeading": "Sprawdź odczytane informacje przed zapisaniem.",
+    "reviewIntro": "Zaznacz, co chcesz zachować, i popraw błędy. Profil zmieni się dopiero po zapisaniu.",
+    "notScanned": "Ten plik nie został przeskanowany antywirusem, bo skanowanie jest wyłączone na tym serwerze.",
+    "aiUnavailable": "Pomoc AI jest dziś niedostępna; te pola pochodzą tylko z pliku.",
+    "aiUsedNote": "Pola oznaczone „Propozycja AI” wypełniła AI. Sprawdź je uważnie.",
+    "fromAi": "Propozycja AI",
+    "fullName": "Imię i nazwisko",
+    "useThis": "Użyj: {field}",
+    "inProfile": "Teraz w profilu: {value}",
+    "notInProfile": "Jeszcze nie ma w profilu.",
+    "useList": "Użyj tych",
+    "add": {
+      "skills": "Dodaj do moich umiejętności",
+      "experience": "Dodaj do mojego doświadczenia",
+      "education": "Dodaj do mojego wykształcenia",
+      "certifications": "Dodaj do moich certyfikatów",
+      "projects": "Dodaj do moich projektów"
+    },
+    "replace": {
+      "skills": "Zastąp moje umiejętności",
+      "experience": "Zastąp moje doświadczenie",
+      "education": "Zastąp moje wykształcenie",
+      "certifications": "Zastąp moje certyfikaty",
+      "projects": "Zastąp moje projekty"
+    },
+    "nothingFound": "Nie znaleźliśmy w tym pliku danych do profilu. Nadal możesz uzupełnić profil ręcznie.",
+    "save": "Zapisz w profilu",
+    "discard": "Odrzuć",
+    "saved": "Zapisano w profilu.",
+    "yourResumes": "Twoje CV",
+    "empty": "Brak CV.",
+    "primary": "Główne",
+    "makePrimary": "Ustaw jako główne",
+    "download": "Pobierz",
+    "delete": "Usuń",
+    "review": "Sprawdź",
+    "notScannedBadge": "Nieprzeskanowane",
+    "uploadedOn": "Przesłano {date}",
+    "deleteConfirm": "Usunąć {name}? Tego nie można cofnąć.",
+    "viewProfile": "Otwórz profil"
   }
 }
