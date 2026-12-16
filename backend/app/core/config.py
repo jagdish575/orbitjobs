@@ -28,6 +28,12 @@ class Settings(BaseSettings):
     EURI_API_KEY: str = ""
     EURI_BASE_URL: str = "https://api.euron.one/api/v1/euri"
     EURI_MODEL: str = "gpt-4o-mini"
+    EURI_EMBED_MODEL: str = "text-embedding-3-small"
+    EURI_TIMEOUT_S: float = 30.0
+    EURI_MAX_RETRIES: int = 3
+    # USD per 1,000 tokens, for cost estimates. 0 = free-tier model.
+    EURI_PRICE_IN_PER_1K: float = 0.0
+    EURI_PRICE_OUT_PER_1K: float = 0.0
 
     @property
     def secure_cookies(self) -> bool:
