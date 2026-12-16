@@ -1,0 +1,7 @@
+[
+  {"last_updated": 1765800000, "legal": "API Terms of Service: Please link back ..."},
+  {"id": "777", "slug": "remote-fixture-go-developer-777", "epoch": 1765700000, "company": "Fixture Remote",
+   "position": "Go Developer", "tags": ["go"], "description": "<p>Write Go services.</p>", "location": "Worldwide",
+   "apply_url": "https://fixture-remote.example/apply/777", "url": "https://remoteok.com/remote-jobs/777",
+   "salary_min": 0, "salary_max": 0}
+]

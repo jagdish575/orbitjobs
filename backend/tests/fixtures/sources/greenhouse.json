@@ -1,0 +1,13 @@
+{"jobs": [
+  {"id": 1001, "title": "Senior Backend Engineer", "company_name": "Fixture Co",
+   "location": {"name": "Berlin, Germany"}, "updated_at": "2026-12-14T05:55:51-05:00",
+   "first_published": "2026-12-08T19:03:42-05:00",
+   "absolute_url": "https://job-boards.greenhouse.io/fixture/jobs/1001?gh_src=abc",
+   "content": "&lt;p&gt;We build APIs in Python.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;5+ years of experience&lt;/li&gt;&lt;li&gt;Salary: €70,000 - €90,000 per year&lt;/li&gt;&lt;/ul&gt;",
+   "departments": [{"name": "Engineering"}], "language": "en"},
+  {"id": 1002, "title": "Customer Support Specialist (Remote)", "company_name": "Fixture Co",
+   "location": {"name": "Remote - US"}, "updated_at": "2026-12-15T10:00:00Z",
+   "absolute_url": "https://job-boards.greenhouse.io/fixture/jobs/1002", "content": "&lt;p&gt;Help customers.&lt;/p&gt;",
+   "departments": []},
+  {"id": "broken"}
+]}

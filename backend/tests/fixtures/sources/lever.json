@@ -1,0 +1,11 @@
+[
+  {"id": "aaa-111", "text": "Data Analyst", "country": "SG", "workplaceType": "hybrid",
+   "categories": {"commitment": "Full-time", "location": "Singapore, Singapore", "team": "Analytics"},
+   "descriptionPlain": "Analyse product data.", "lists": [{"text": "Requirements", "content": "<li>3-5 years experience with SQL</li>"}],
+   "additionalPlain": "Equal opportunity employer.", "createdAt": 1786469891368,
+   "hostedUrl": "https://jobs.lever.co/fixture/aaa-111", "applyUrl": "https://jobs.lever.co/fixture/aaa-111/apply",
+   "salaryRange": {"currency": "SGD", "interval": "per-year-salary", "min": 80000, "max": 100000}},
+  {"id": "bbb-222", "text": "Contract Designer", "categories": {"commitment": "Contractor", "location": "Remote"},
+   "descriptionPlain": "Design things.", "hostedUrl": "https://jobs.lever.co/fixture/bbb-222",
+   "applyUrl": "https://jobs.lever.co/fixture/bbb-222/apply", "workplaceType": "remote"}
+]
