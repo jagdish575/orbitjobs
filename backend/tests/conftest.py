@@ -7,6 +7,8 @@ os.environ["DATABASE_URL"] = os.environ.get(
 os.environ["REDIS_URL"] = os.environ.get("TEST_REDIS_URL", "redis://localhost:6381/15")
 os.environ.setdefault("SECRET_KEY", "test-secret-key-not-for-production-use-0123456789")
 os.environ.setdefault("FRONTEND_ORIGIN", "http://localhost:3000")
+# Tests must never call the real AI provider, whatever .env contains.
+os.environ["EURI_API_KEY"] = ""
 import tempfile  # noqa: E402
 
 os.environ["MEDIA_ROOT"] = tempfile.mkdtemp(prefix="joborbit-media-")
