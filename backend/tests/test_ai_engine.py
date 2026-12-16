@@ -315,7 +315,6 @@ def test_resume_call_tries_once_then_gives_up(redis_client):
     assert route.call_count == 1
 
 
-
 @respx.mock
 def test_non_json_http_body_is_invalid_output(provider):
     p, store = provider
