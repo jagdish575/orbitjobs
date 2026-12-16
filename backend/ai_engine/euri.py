@@ -29,6 +29,10 @@ class EuriProvider:
         sleep: Callable[[float], None] = time.sleep,
         budget: Callable[[], int] = lambda: 8000,
         transport: httpx.BaseTransport | None = None,
+        budget_operation: str | None = None,
+        timeout_s: float | None = None,
+        max_attempts: int | None = None,
+        max_tokens: int = 300,
     ) -> None:
         self.settings = settings
         self.store = store
@@ -37,6 +41,10 @@ class EuriProvider:
         self.budget = budget
         self.base = settings.EURI_BASE_URL.rstrip("/")
         self.transport = transport
+        self.budget_operation = budget_operation  # None: the shared (discovery) budget
+        self.timeout_s = timeout_s or settings.EURI_TIMEOUT_S
+        self.max_attempts = max_attempts or settings.EURI_MAX_RETRIES
+        self.max_tokens = max_tokens
         # Consecutive calls that failed after every retry. A provider lives for one run, so
         # after FAILURES_TO_PAUSE the run stops waiting on an unreachable API (each failed
         # call costs up to timeout x retries) and finishes with rule-based fields.
@@ -106,19 +114,19 @@ class EuriProvider:
         if self._quota_blocked():
             self._record(operation, "quota", started)
             return None
-        if self.store.tokens_today() >= self.budget():
+        if self.store.tokens_today(self.budget_operation) >= self.budget():
             self._record(operation, "budget", started)
             return None
         payload = {
             "model": self.settings.EURI_MODEL,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "temperature": 0,
-            "max_tokens": 300,
+            "max_tokens": self.max_tokens,
             "response_format": {"type": "json_object"},
         }
         headers = {"Authorization": f"Bearer {self.settings.EURI_API_KEY}"}
-        with httpx.Client(timeout=self.settings.EURI_TIMEOUT_S, transport=self.transport) as client:
-            for attempt in range(self.settings.EURI_MAX_RETRIES):
+        with httpx.Client(timeout=self.timeout_s, transport=self.transport) as client:
+            for attempt in range(self.max_attempts):
                 started = time.monotonic()
                 try:
                     response = client.post(
@@ -150,6 +158,7 @@ class EuriProvider:
                 if response.status_code >= 400:
                     self._record(operation, "error", started)
                     return None
+                body = None
                 try:
                     body = response.json()
                     data = json.loads(self._content(body))
@@ -175,7 +184,7 @@ class EuriProvider:
         started = time.monotonic()
         if self._failures >= FAILURES_TO_PAUSE:
             return None
-        if self._quota_blocked() or self.store.tokens_today() >= self.budget():
+        if self._quota_blocked() or self.store.tokens_today(self.budget_operation) >= self.budget():
             return None
         try:
             with httpx.Client(

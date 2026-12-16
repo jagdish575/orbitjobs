@@ -18,22 +18,29 @@ class Usage:
     latency_ms: int = 0
 
 
+# Operations with their own reserved budget. Everything else (discovery) shares the main
+# budget and never counts these, so neither side can use up the other's share.
+RESERVED_OPERATIONS = ("resume_facts",)
+
+
 class UsageStore(Protocol):
     def add(self, usage: Usage) -> None: ...
-    def tokens_today(self) -> int: ...
+    def tokens_today(self, operation: str | None = None) -> int: ...
 
 
 @dataclass
 class MemoryUsageStore:
     items: list[Usage] = field(default_factory=list)
-    tokens: int = 0
 
     def add(self, usage: Usage) -> None:
         self.items.append(usage)
-        self.tokens += usage.prompt_tokens + usage.completion_tokens
 
-    def tokens_today(self) -> int:
-        return self.tokens
+    def tokens_today(self, operation: str | None = None) -> int:
+        return sum(
+            u.prompt_tokens + u.completion_tokens
+            for u in self.items
+            if (u.operation == operation if operation else u.operation not in RESERVED_OPERATIONS)
+        )
 
 
 class DbUsageStore:
@@ -49,17 +56,22 @@ class DbUsageStore:
             db.add(AiUsage(**usage.__dict__))
             db.commit()
 
-    def tokens_today(self) -> int:
+    def tokens_today(self, operation: str | None = None) -> int:
         from sqlalchemy import func, select
 
         from app.models import AiUsage
 
         start = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+        scope = (
+            AiUsage.operation == operation
+            if operation
+            else AiUsage.operation.not_in(RESERVED_OPERATIONS)
+        )
         with self.session_factory() as db:
             total = db.scalar(
                 select(
                     func.coalesce(func.sum(AiUsage.prompt_tokens + AiUsage.completion_tokens), 0)
-                ).where(AiUsage.created_at >= start)
+                ).where(AiUsage.created_at >= start, scope)
             )
         return int(total or 0)
 
