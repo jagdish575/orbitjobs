@@ -258,6 +258,20 @@ def create_source(
     return source
 
 
+def _refuse_unattributed(source: JobSource) -> None:
+    """RemoteOK's terms require a followed "Remote OK" link on every listing. Job pages do not
+    render source attribution yet, so such a source may not run."""
+    if source.attribution_required:
+        raise HTTPException(
+            409,
+            detail={
+                "code": "attribution_unsupported",
+                "message": "This source requires attribution on every listing, "
+                "which job pages do not show yet.",
+            },
+        )
+
+
 def _source_or_404(db: Session, source_id: uuid.UUID) -> JobSource:
     source = db.get(JobSource, source_id)
     if source is None:
@@ -275,6 +289,8 @@ def update_source(
 ):
     source = _source_or_404(db, source_id)
     changes = body.model_dump(exclude_none=True)
+    if changes.get("enabled"):
+        _refuse_unattributed(source)
     for key, value in changes.items():
         setattr(source, key, value)
     audit(
@@ -297,7 +313,7 @@ def run_source(
     user: User = Depends(admin_only),
     db: Session = Depends(get_db),
 ):
-    _source_or_404(db, source_id)
+    _refuse_unattributed(_source_or_404(db, source_id))
     return _queue(
         db,
         user,

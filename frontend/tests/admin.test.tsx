@@ -2,15 +2,15 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AgentControls } from "@/components/admin/agent-controls";
 import { SettingsForm } from "@/components/admin/settings-form";
-import { SourceToggle } from "@/components/admin/source-table";
+import { SourceRun, SourceToggle } from "@/components/admin/source-table";
 
-const apiFetch = vi.fn();
+const apiFetch = vi.fn<(...args: unknown[]) => Promise<unknown>>(async () => ({}));
 vi.mock("@/lib/api", () => ({ apiFetch: (...args: unknown[]) => apiFetch(...args), ApiError: class extends Error {} }));
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }) }));
 
 const config = { state: "running", daily_target: 50, discovery_interval_minutes: 180, verify_interval_minutes: 1440, ai_daily_token_budget: 8000, updated_at: "" };
 
-beforeEach(() => apiFetch.mockReset().mockResolvedValue({}));
+beforeEach(() => { apiFetch.mockClear(); apiFetch.mockImplementation(async () => ({})); });
 
 describe("AgentControls", () => {
   it("disables pause when already paused and enables resume", () => {
@@ -48,5 +48,31 @@ describe("SourceToggle", () => {
     render(<SourceToggle id="s1" enabled={false} name="Acme" />);
     fireEvent.click(screen.getByRole("switch", { name: "Enable Acme" }));
     await waitFor(() => expect(apiFetch).toHaveBeenCalledWith("/admin/sources/s1", { method: "PATCH", json: { enabled: true } }));
+  });
+});
+
+describe("source actions report refusals", () => {
+  const refusal = () => new Error("This source requires attribution on every listing, which job pages do not show yet.");
+
+  it("keeps the switch off and shows why when enabling is refused", async () => {
+    apiFetch.mockImplementation(async () => { throw refusal(); });
+    render(<SourceToggle id="s1" enabled={false} name="Remote OK" />);
+    fireEvent.click(screen.getByRole("switch", { name: "Enable Remote OK" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("requires attribution");
+    expect(screen.getByRole("switch", { name: "Enable Remote OK" })).toHaveAttribute("aria-checked", "false");
+  });
+
+  it("does not claim a refused run was queued", async () => {
+    apiFetch.mockImplementation(async () => { throw refusal(); });
+    render(<SourceRun id="s1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Run" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("requires attribution");
+    expect(screen.queryByText("Queued")).not.toBeInTheDocument();
+  });
+
+  it("says queued when the run is accepted", async () => {
+    render(<SourceRun id="s1" />);
+    fireEvent.click(screen.getByRole("button", { name: "Run" }));
+    expect(await screen.findByText("Queued")).toBeInTheDocument();
   });
 });

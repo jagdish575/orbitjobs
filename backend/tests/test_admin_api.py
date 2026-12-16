@@ -109,6 +109,21 @@ def test_sources_crud_and_identifier_validation(admin_client, db, queued):
     assert queued[-1][1] == {"trigger": "single_source", "source_id": sid, "force": True}
 
 
+def test_remoteok_cannot_run_until_listings_show_attribution(admin_client, db, queued):
+    created = admin_client.post(
+        "/api/admin/sources",
+        json={"kind": "remoteok", "identifier": "remoteok", "company_name": "Remote OK"},
+    )
+    assert created.status_code == 201
+    sid = created.json()["id"]
+    enable = admin_client.patch(f"/api/admin/sources/{sid}", json={"enabled": True})
+    assert enable.status_code == 409
+    assert enable.json()["detail"]["code"] == "attribution_unsupported"
+    assert admin_client.post(f"/api/admin/sources/{sid}/run").status_code == 409
+    assert not queued
+    assert admin_client.get("/api/admin/sources").json()["items"][0]["enabled"] is False
+
+
 def test_ai_endpoint_masks_key_and_reports_auth_failure(admin_client, db):
     db.add(
         AiUsage(

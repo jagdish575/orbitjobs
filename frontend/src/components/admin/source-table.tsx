@@ -7,37 +7,62 @@ import { useRouter } from "@/i18n/navigation";
 import { fmtTime, type Source } from "@/lib/admin";
 import { apiFetch } from "@/lib/api";
 
+function failure(err: unknown): string {
+  return err instanceof Error && err.message ? err.message : "The request failed. Try again.";
+}
+
 export function SourceToggle({ id, enabled, name }: { id: string; enabled: boolean; name: string }) {
   const router = useRouter();
   const [on, setOn] = useState(enabled);
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   return (
-    <button
-      type="button" role="switch" aria-checked={on} aria-label={`Enable ${name}`} disabled={busy}
-      onClick={async () => {
-        setBusy(true);
-        try {
-          await apiFetch(`/admin/sources/${id}`, { method: "PATCH", json: { enabled: !on } });
-          setOn(!on);
-          router.refresh();
-        } finally {
-          setBusy(false);
-        }
-      }}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-electric" : "bg-line"} disabled:opacity-60`}
-    >
-      <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-[inset-inline-start] ${on ? "start-[1.375rem]" : "start-0.5"}`} />
-    </button>
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button" role="switch" aria-checked={on} aria-label={`Enable ${name}`} disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          setError(null);
+          try {
+            await apiFetch(`/admin/sources/${id}`, { method: "PATCH", json: { enabled: !on } });
+            setOn(!on);
+            router.refresh();
+          } catch (err) {
+            setError(failure(err));
+          } finally {
+            setBusy(false);
+          }
+        }}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-electric" : "bg-line"} disabled:opacity-60`}
+      >
+        <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-[inset-inline-start] ${on ? "start-[1.375rem]" : "start-0.5"}`} />
+      </button>
+      {error && <span role="alert" className="max-w-48 text-xs text-danger">{error}</span>}
+    </span>
   );
 }
 
-function RunOne({ id }: { id: string }) {
+export function SourceRun({ id }: { id: string }) {
   const [state, setState] = useState<"idle" | "busy" | "queued">("idle");
+  const [error, setError] = useState<string | null>(null);
   return (
-    <Button type="button" variant="ghost" size="sm" loading={state === "busy"} disabled={state === "queued"}
-      onClick={async () => { setState("busy"); await apiFetch(`/admin/sources/${id}/run`, { method: "POST" }).catch(() => null); setState("queued"); }}>
-      {state === "queued" ? "Queued" : "Run"}
-    </Button>
+    <span className="inline-flex items-center gap-2">
+      <Button type="button" variant="ghost" size="sm" loading={state === "busy"} disabled={state === "queued"}
+        onClick={async () => {
+          setState("busy");
+          setError(null);
+          try {
+            await apiFetch(`/admin/sources/${id}/run`, { method: "POST" });
+            setState("queued");
+          } catch (err) {
+            setError(failure(err));
+            setState("idle");
+          }
+        }}>
+        {state === "queued" ? "Queued" : "Run"}
+      </Button>
+      {error && <span role="alert" className="max-w-48 text-xs text-danger">{error}</span>}
+    </span>
   );
 }
 
@@ -61,7 +86,7 @@ export function SourceTable({ sources }: { sources: Source[] }) {
               <td className="px-3 py-2">{s.last_status ? <Badge tone={s.last_status === "ok" ? "success" : "danger"}>{s.last_status}</Badge> : <span className="text-subtle">never</span>}
                 {s.last_error && <span className="ms-2 text-xs text-danger" title={s.last_error}>{s.last_error.slice(0, 40)}</span>}</td>
               <td className="tabular px-3 py-2">{s.jobs_seen_last}</td>
-              <td className="px-3 py-2"><RunOne id={s.id} /></td>
+              <td className="px-3 py-2"><SourceRun id={s.id} /></td>
             </tr>
           ))}
         </tbody>
