@@ -16,7 +16,7 @@ from app.models import (
 from app.notifications.queue import enqueue
 from app.notifications.sender import send_due
 from app.notifications.tokens import make_token, read_token
-from tests.helpers import login, prime_csrf, register, token_from, verified_user
+from tests.helpers import register, token_from, verified_user
 
 
 def user(db, email="u@example.com", verified=True):
@@ -244,7 +244,7 @@ def test_welcome_is_queued_on_verification(client, outbox, db):
 
 
 def test_admin_verification_emails_employers(client, outbox, db):
-    from app.cli import create_admin
+    from tests.helpers import admin_login
     from tests.test_employer import ACME
 
     verified_user(client, outbox, email="boss@example.com", role="employer")
@@ -253,10 +253,7 @@ def test_admin_verification_emails_employers(client, outbox, db):
     slug = client.put("/api/employer/profile", json=ACME).json()["company"]["slug"]
     company_id = db.scalar(select(Company.id).where(Company.slug == slug))
     client.post("/api/auth/logout")
-    create_admin(db, email="root@example.com", full_name="Root", password="obsidian-lantern-93")
-    db.flush()
-    login(client, email="root@example.com", password="obsidian-lantern-93")
-    prime_csrf(client)
+    admin_login(client, db, "root@example.com", "obsidian-lantern-93")
     r = client.patch(
         f"/api/admin/companies/{company_id}/verification",
         json={"status": "rejected", "note": "Website does not match"},

@@ -65,3 +65,57 @@ def rate_limit(key: str, limit: int, window_s: int) -> Callable[..., None]:
             )
 
     return dependency
+
+
+def current_session(request: Request, db: Session = Depends(get_db)):
+    from sqlalchemy import select
+
+    from app.core.security import hash_token
+    from app.models import UserSession
+
+    raw = request.cookies.get(SESSION_COOKIE)
+    if not raw:
+        return None
+    return db.scalar(select(UserSession).where(UserSession.token_hash == hash_token(raw)))
+
+
+def require_admin_session(
+    request: Request,
+    user: User = Depends(current_user),
+    session=Depends(current_session),
+    r: redis.Redis = Depends(get_redis),
+) -> User:
+    """An admin console request: an administrator with a session from the admin sign-in
+    (password + TOTP). Rate-limited per administrator."""
+    from app.core.permissions import permissions_for
+
+    if not permissions_for(user.role_names):
+        raise HTTPException(
+            403, detail={"code": "forbidden", "message": "You do not have access to this."}
+        )
+    if session is None or not session.is_admin_session:
+        raise HTTPException(
+            403,
+            detail={
+                "code": "admin_session_required",
+                "message": "Sign in through the admin sign-in.",
+            },
+        )
+    if not RateLimiter(r, f"admin:{user.id}", 300, 60).hit():
+        raise HTTPException(
+            429, detail={"code": "rate_limited", "message": "Too many requests. Try again later."}
+        )
+    return user
+
+
+def require_permission(permission: str) -> Callable[..., User]:
+    def dependency(user: User = Depends(require_admin_session)) -> User:
+        from app.core.permissions import has_permission
+
+        if not has_permission(user, permission):
+            raise HTTPException(
+                403, detail={"code": "forbidden", "message": "You do not have access to this."}
+            )
+        return user
+
+    return dependency

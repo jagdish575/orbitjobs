@@ -49,3 +49,32 @@ def verified_user(
     token = token_from(outbox.last(to=email))
     assert client.post("/api/auth/verify-email", json={"token": token}).status_code == 200
     assert login(client, email=email).status_code == 200
+
+
+def admin_login(
+    client: TestClient, db, email: str, password: str, role: str = "super_admin"
+) -> str:
+    """Create an administrator and sign in through the admin flow (password, then TOTP setup).
+    Returns the TOTP secret. role="admin" makes a moderator without super-admin rights."""
+    import pyotp
+
+    from app.cli import create_admin
+    from app.models import UserRole
+
+    user = create_admin(db, email=email, full_name="Admin User", password=password)
+    if role == "admin":
+        for row in list(user.roles):
+            if row.role.value == "super_admin":
+                user.roles.remove(row)
+                db.delete(row)
+    db.flush()
+    db.expire(user, ["roles"])
+    _ = UserRole  # roles are loaded through the relationship
+    prime_csrf(client)
+    started = client.post("/api/admin/auth/login", json={"email": email, "password": password})
+    assert started.status_code == 200, started.text
+    secret = started.json()["secret"]
+    done = client.post("/api/admin/auth/mfa/setup", json={"code": pyotp.TOTP(secret).now()})
+    assert done.status_code == 200, done.text
+    prime_csrf(client)
+    return secret

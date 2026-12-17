@@ -4,9 +4,8 @@ import pytest
 from sqlalchemy import select
 
 from app.api import admin as admin_api
-from app.cli import create_admin
 from app.models import AgentConfiguration, AiUsage, AuditLog
-from tests.helpers import login, prime_csrf, verified_user
+from tests.helpers import admin_login, verified_user
 
 ADMIN_PW = "obsidian-lantern-93"
 
@@ -20,10 +19,7 @@ def queued(monkeypatch):
 
 @pytest.fixture
 def admin_client(client, db):
-    create_admin(db, email="root@example.com", full_name="Root", password=ADMIN_PW)
-    db.flush()
-    assert login(client, email="root@example.com", password=ADMIN_PW).status_code == 200
-    prime_csrf(client)
+    admin_login(client, db, "root@example.com", ADMIN_PW)
     return client
 
 

@@ -35,8 +35,31 @@ def create_admin(db: Session, *, email: str, full_name: str, password: str) -> U
     return user
 
 
-# Test-only credential: e2e_fixtures refuses to run unless ENV=test.
+def reset_mfa(db: Session, email: str) -> User:
+    """Clear an administrator's authenticator so the next admin sign-in enrols a new one.
+    Their sessions end too, so a lost or stolen device stops working at once."""
+    from app.services.auth import revoke_all_sessions
+
+    user = find_user(db, email.strip().lower())
+    if user is None or not ({"admin", "super_admin"} & user.role_names):
+        raise ValueError("No administrator with that email.")
+    user.mfa_secret = None
+    user.mfa_enabled_at = None
+    revoke_all_sessions(db, user)
+    audit(
+        db,
+        "admin.mfa_reset",
+        actor_id=None,
+        target_type="user",
+        target_id=str(user.id),
+        source="cli",
+    )
+    return user
+
+
+# Test-only credentials: e2e_fixtures refuses to run unless ENV=test.
 E2E_ADMIN_PASSWORD = "obsidian-lantern-93"  # noqa: S105
+E2E_ADMIN_TOTP = "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP"  # noqa: S105 - authenticator secret for e2e
 
 FIXTURE_COMPANIES = [
     ("fixture-orbital-robotics", "Orbital Robotics (test data)", "Robotics", "DE", "Berlin"),
@@ -232,9 +255,13 @@ def e2e_fixtures(db: Session) -> int:
     from app.models import JobSource
 
     if find_user(db, "admin@example.com") is None:
-        create_admin(
+        from app.core.mfa import encrypt_secret
+
+        e2e_admin = create_admin(
             db, email="admin@example.com", full_name="E2E Admin", password=E2E_ADMIN_PASSWORD
         )
+        e2e_admin.mfa_secret = encrypt_secret(E2E_ADMIN_TOTP)
+        e2e_admin.mfa_enabled_at = now()
     if db.scalar(select(JobSource.id).where(JobSource.identifier == "fixture-board")) is None:
         db.add(
             JobSource(
@@ -418,6 +445,8 @@ def main(argv: list[str] | None = None) -> int:
     ca = sub.add_parser("create-admin", help="Create or promote a super administrator")
     ca.add_argument("--email", required=True)
     ca.add_argument("--name", default="Administrator")
+    rm = sub.add_parser("reset-mfa", help="Clear an administrator's authenticator app")
+    rm.add_argument("--email", required=True)
     sub.add_parser("e2e-fixtures", help="Load labelled test data (ENV=test only)")
     sub.add_parser("seed-sources", help="Load the starter job sources (disabled)")
     sub.add_parser(
@@ -442,6 +471,16 @@ def main(argv: list[str] | None = None) -> int:
             result = e2e_run_alerts(db)
             db.commit()
         print(f"Queued {result['queued']} alert emails, sent {result['sent']}.")
+        return 0
+    if args.command == "reset-mfa":
+        with SessionLocal() as db:
+            try:
+                user = reset_mfa(db, args.email)
+            except ValueError as err:
+                print(str(err), file=sys.stderr)
+                return 1
+            db.commit()
+        print(f"Authenticator cleared for {user.email}. They set up a new one at the next sign-in.")
         return 0
     if args.command == "e2e-fixtures":
         with SessionLocal() as db:

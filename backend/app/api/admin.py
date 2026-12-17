@@ -12,7 +12,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from agents.report import agent_health, daily_report
-from app.api.deps import client_ip, require_roles
+from app.api.deps import client_ip, require_permission
 from app.core.config import get_settings
 from app.core.db import get_db
 from app.core.redis import get_redis
@@ -43,7 +43,8 @@ from app.schemas.admin import (
 from app.services.audit import audit
 
 router = APIRouter(prefix="/admin", tags=["admin"])
-admin_only = require_roles("admin", "super_admin")
+# The discovery agent, its sources, runs and records are super-admin only (agent.control).
+agent_control = require_permission("agent.control")
 CANCEL_KEY = "agent:cancel"
 
 
@@ -71,7 +72,7 @@ def _agent_view(db: Session, r: redis.Redis) -> dict:
 
 @router.get("/agent")
 def get_agent(
-    _: User = Depends(admin_only),
+    _: User = Depends(agent_control),
     db: Session = Depends(get_db),
     r: redis.Redis = Depends(get_redis),
 ):
@@ -102,7 +103,7 @@ def _transition(action: str, request: Request, user: User, db: Session, r: redis
 def _control_route(action: str):
     def endpoint(
         request: Request,
-        user: User = Depends(admin_only),
+        user: User = Depends(agent_control),
         db: Session = Depends(get_db),
         r: redis.Redis = Depends(get_redis),
     ):
@@ -120,7 +121,7 @@ for _action in _TRANSITIONS:
 def update_agent(
     body: AgentSettingsIn,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(agent_control),
     db: Session = Depends(get_db),
     r: redis.Redis = Depends(get_redis),
 ):
@@ -150,7 +151,10 @@ def _queue(db: Session, user: User, request: Request, action: str, task: str, **
 
 @router.post("/agent/run", status_code=202)
 def run_now(
-    body: RunIn, request: Request, user: User = Depends(admin_only), db: Session = Depends(get_db)
+    body: RunIn,
+    request: Request,
+    user: User = Depends(agent_control),
+    db: Session = Depends(get_db),
 ):
     _require_running(db)
     kwargs = {"trigger": "manual"}
@@ -160,17 +164,21 @@ def run_now(
 
 
 @router.post("/agent/retry-failed", status_code=202)
-def retry_failed(request: Request, user: User = Depends(admin_only), db: Session = Depends(get_db)):
+def retry_failed(
+    request: Request, user: User = Depends(agent_control), db: Session = Depends(get_db)
+):
     return _queue(db, user, request, "retry_failed", "workers.tasks.retry_failed_task")
 
 
 @router.post("/agent/verify", status_code=202)
-def verify_now(request: Request, user: User = Depends(admin_only), db: Session = Depends(get_db)):
+def verify_now(
+    request: Request, user: User = Depends(agent_control), db: Session = Depends(get_db)
+):
     return _queue(db, user, request, "verify", "workers.tasks.verify_task")
 
 
 @router.post("/agent/dedup", status_code=202)
-def dedup_now(request: Request, user: User = Depends(admin_only), db: Session = Depends(get_db)):
+def dedup_now(request: Request, user: User = Depends(agent_control), db: Session = Depends(get_db)):
     return _queue(db, user, request, "dedup", "workers.tasks.dedup_review_task")
 
 
@@ -178,7 +186,7 @@ def dedup_now(request: Request, user: User = Depends(admin_only), db: Session = 
 def reprocess(
     body: ReprocessIn,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     kwargs = (
@@ -203,7 +211,7 @@ def list_sources(
     q: str | None = Query(None, max_length=100),
     page: int = Query(1, ge=1, le=1000),
     page_size: int = Query(50, ge=1, le=200),
-    _: User = Depends(admin_only),
+    _: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     query = select(JobSource)
@@ -232,7 +240,7 @@ def list_sources(
 def create_source(
     body: SourceIn,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     source = JobSource(
@@ -303,7 +311,7 @@ def update_source(
     source_id: uuid.UUID,
     body: SourcePatch,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     source = _source_or_404(db, source_id)
@@ -329,7 +337,7 @@ def update_source(
 def run_source(
     source_id: uuid.UUID,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     _refuse_unattributed(_source_or_404(db, source_id))
@@ -353,7 +361,7 @@ def run_source(
 def list_runs(
     page: int = Query(1, ge=1, le=1000),
     page_size: int = Query(25, ge=1, le=100),
-    _: User = Depends(admin_only),
+    _: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     total = db.scalar(select(func.count()).select_from(AgentRun)) or 0
@@ -370,7 +378,7 @@ def list_runs(
 
 
 @router.get("/runs/{run_id}")
-def get_run(run_id: uuid.UUID, _: User = Depends(admin_only), db: Session = Depends(get_db)):
+def get_run(run_id: uuid.UUID, _: User = Depends(agent_control), db: Session = Depends(get_db)):
     run = db.get(AgentRun, run_id)
     if run is None:
         raise HTTPException(404)
@@ -413,7 +421,7 @@ def list_records(
     source_id: uuid.UUID | None = None,
     page: int = Query(1, ge=1, le=1000),
     page_size: int = Query(50, ge=1, le=200),
-    _: User = Depends(admin_only),
+    _: User = Depends(agent_control),
     db: Session = Depends(get_db),
 ):
     query = select(JobSourceRecord)
@@ -436,7 +444,7 @@ def list_records(
 
 @router.get("/ai")
 def ai_status(
-    _: User = Depends(admin_only),
+    _: User = Depends(require_permission("ai.view")),
     db: Session = Depends(get_db),
     r: redis.Redis = Depends(get_redis),
 ):
@@ -487,7 +495,7 @@ def ai_status(
 @router.get("/reports/daily")
 def report(
     day: date | None = Query(None, alias="date"),
-    _: User = Depends(admin_only),
+    _: User = Depends(require_permission("overview.view")),
     db: Session = Depends(get_db),
 ):
     data = daily_report(db, day or datetime.now(UTC).date())
@@ -512,7 +520,7 @@ def verify_company(
     company_id: uuid.UUID,
     body: CompanyVerificationIn,
     request: Request,
-    user: User = Depends(admin_only),
+    user: User = Depends(require_permission("companies.manage")),
     db: Session = Depends(get_db),
 ):
     from app.core.config import get_settings
