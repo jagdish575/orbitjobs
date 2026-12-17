@@ -188,3 +188,63 @@ def test_real_clamd_finds_eicar_and_passes_clean_files():
     with pytest.raises(ResumeFileError) as err:
         scanner.scan(eicar.encode())
     assert err.value.code == "infected"
+
+
+def pdf_with_hidden_action(action: bytes) -> bytes:
+    """A valid PDF whose page annotation carries `action`, stored inside a Flate-compressed
+    object stream (PDF 1.5), so the raw file bytes never show /JavaScript or /Launch."""
+    import zlib
+
+    annot = b"<< /Type /Annot /Subtype /Link /Rect [0 0 100 100] /A " + action + b" >>"
+    objstm_body = b"5 0 " + annot
+    objstm = zlib.compress(objstm_body)
+    head = b"%PDF-1.5\n"
+    objs = [
+        b"<< /Type /Catalog /Pages 2 0 R >>",
+        b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Annots [5 0 R] >>",
+    ]
+    out, offsets = bytearray(head), {}
+    for n, body in enumerate(objs, start=1):
+        offsets[n] = len(out)
+        out += b"%d 0 obj\n" % n + body + b"\nendobj\n"
+    offsets[4] = len(out)
+    out += (
+        b"4 0 obj\n<< /Type /ObjStm /N 1 /First 4 /Filter /FlateDecode /Length %d >>\nstream\n"
+        % len(objstm)
+        + objstm
+        + b"\nendstream\nendobj\n"
+    )
+    offsets[6] = len(out)
+    rows = [b"\x00" + (0).to_bytes(4, "big") + b"\xff\xff"]
+    for n in (1, 2, 3, 4):
+        rows.append(b"\x01" + offsets[n].to_bytes(4, "big") + b"\x00\x00")
+    rows.append(b"\x02" + (4).to_bytes(4, "big") + b"\x00\x00")  # obj 5 lives in stream 4
+    rows.append(b"\x01" + offsets[6].to_bytes(4, "big") + b"\x00\x00")
+    xref = b"".join(rows)
+    out += (
+        b"6 0 obj\n<< /Type /XRef /Size 7 /W [1 4 2] /Root 1 0 R /Length %d >>\nstream\n"
+        % len(xref)
+        + xref
+        + b"\nendstream\nendobj\n"
+    )
+    out += b"startxref\n%d\n%%%%EOF\n" % offsets[6]
+    return bytes(out)
+
+
+@pytest.mark.parametrize(
+    "action",
+    [
+        b"<< /S /JavaScript /JS (app.alert(1)) >>",
+        b"<< /S /Launch /F (calc.exe) >>",
+    ],
+)
+def test_active_content_hidden_in_object_streams_is_found(action):
+    data = pdf_with_hidden_action(action)
+    assert b"/JavaScript" not in data and b"/Launch" not in data  # really hidden from a byte scan
+    assert code_of(data) == "active_content"
+
+
+def test_plain_link_annotation_in_object_stream_is_fine():
+    data = pdf_with_hidden_action(b"<< /S /URI /URI (https://example.com) >>")
+    assert check_file(data) == "pdf"
