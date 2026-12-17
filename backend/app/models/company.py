@@ -1,7 +1,7 @@
 import enum
 import uuid
 
-from sqlalchemy import ForeignKey, Index, String, Text
+from sqlalchemy import Boolean, ForeignKey, Index, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -61,3 +61,6 @@ class EmployerProfile(TimestampMixin, Base):
     recruiter_name: Mapped[str] = mapped_column(String(160), nullable=False)
     company_email: Mapped[str] = mapped_column(String(254), nullable=False)
     job_title: Mapped[str | None] = mapped_column(String(160))
+    is_owner: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )

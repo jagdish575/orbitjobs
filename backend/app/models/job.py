@@ -30,6 +30,8 @@ class JobStatus(enum.StrEnum):
     closed = "closed"
     rejected = "rejected"
     needs_review = "needs_review"
+    draft = "draft"  # an employer job that failed a check; the employer fixes and resubmits
+    deleted = "deleted"  # removed by an admin; hidden everywhere, restorable
 
 
 PUBLIC_STATUSES = (JobStatus.active, JobStatus.verified)
@@ -155,7 +157,15 @@ class Job(TimestampMixin, Base):
     )
     external_id: Mapped[str | None] = mapped_column(String(200))
     # Why a job is in needs_review: "duplicate", "apply_blocked" or "verify_errors".
-    review_reason: Mapped[str | None] = mapped_column(String(20))
+    review_reason: Mapped[str | None] = mapped_column(String(30))
+    origin: Mapped[str] = mapped_column(
+        String(12), default="discovery", server_default="discovery", nullable=False
+    )
+    created_by: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
+    )
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    status_before_delete: Mapped[str | None] = mapped_column(String(30))
     # Version of the curated skill list last used to tag this job (app.resume.skills).
     skills_version: Mapped[int] = mapped_column(
         Integer, default=0, server_default="0", nullable=False

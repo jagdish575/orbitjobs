@@ -21,6 +21,7 @@ from app.models.discovery import (
     RecordStatus,
     SourceKind,
 )
+from app.models.employer import JobPageView, RecruiterInvite
 from app.models.job import (
     PUBLIC_STATUSES,
     VISIBLE_DETAIL_STATUSES,
@@ -44,6 +45,8 @@ from app.models.profile import CandidateProfile, CandidateSkill, Skill
 from app.models.user import AuthToken, Role, TokenPurpose, User, UserRole, UserSession, UserStatus
 
 __all__ = [
+    "JobPageView",
+    "RecruiterInvite",
     "EmailDeliveryLog",
     "EmailNotification",
     "EmailSuppression",

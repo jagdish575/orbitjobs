@@ -154,8 +154,16 @@ def test_delete_account_anonymises_sent_email_records(db):
     user = make_user(db, email="real.person@example.com")
     db.add(
         EmailNotification(
-            user_id=user.id, email=user.email, kind="job_alert", locale="en", status="sent",
-            context={"_name": "Real Person", "alert": "Nurse jobs in Leeds", "jobs": [{"title": "x"}]},
+            user_id=user.id,
+            email=user.email,
+            kind="job_alert",
+            locale="en",
+            status="sent",
+            context={
+                "_name": "Real Person",
+                "alert": "Nurse jobs in Leeds",
+                "jobs": [{"title": "x"}],
+            },
             dedupe_key="alert:sent:1",
         )
     )
