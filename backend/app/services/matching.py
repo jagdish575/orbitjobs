@@ -176,8 +176,8 @@ def score_job(view: ProfileView, job) -> MatchResult | None:
         )
         if f is not None
     ]
-    if len(factors) < MIN_FACTORS:
-        return None
+    if len(factors) < MIN_FACTORS or not {"skills", "title"} & {f.name for f in factors}:
+        return None  # minor factors alone (pay, contract type) must not read as a strong match
     total = sum(f.weight for f in factors)
     percent = round(100 * sum(f.weight * f.score for f in factors) / total)
     return MatchResult(percent, factors, have, missing)

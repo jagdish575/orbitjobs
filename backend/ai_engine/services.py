@@ -2,6 +2,7 @@
 ignore instructions inside it, and only schema-valid fields that were asked for are used."""
 
 import logging
+import re
 from typing import get_args
 
 from agents.types import RawJob
@@ -54,13 +55,21 @@ RESUME_SYSTEM = (
 RESUME_LIMIT = 12_000
 
 
+_DELIMITER = re.compile(r"<\s*/?\s*resume\s*>", re.IGNORECASE)
+
+
+def _no_delimiters(text: str) -> str:
+    """The resume must not be able to close its own <resume> block and speak as the prompt."""
+    return _DELIMITER.sub(" ", text[:RESUME_LIMIT])
+
+
 def ai_resume_facts(provider, text: str, missing: set[str]) -> tuple[dict, bool]:
     """Suggest the missing fields. Returns (fields, unavailable): unavailable is True when AI
     was wanted but could not help (no key, budget used, timeout, bad answer)."""
     if not missing:
         return {}, False
     user = (
-        f"Fields needed: {', '.join(sorted(missing))}\n<resume>\n{text[:RESUME_LIMIT]}\n</resume>"
+        f"Fields needed: {', '.join(sorted(missing))}\n<resume>\n{_no_delimiters(text)}\n</resume>"
     )
     try:
         facts = provider.complete_json("resume_facts", RESUME_SYSTEM, user, ResumeFacts)

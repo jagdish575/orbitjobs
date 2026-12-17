@@ -178,3 +178,13 @@ def test_recommended_lists_good_open_recent_matches(client, outbox, db):
     body = client.get("/api/candidate/recommended").json()
     assert [i["slug"] for i in body["items"]] == [good.slug]
     assert body["items"][0]["match_percent"] >= 50
+
+
+def test_no_score_without_skills_or_a_title(db):
+    light = replace(
+        ProfileView.empty(), employment_types=("full_time",), salary_min=50000,
+        salary_currency="EUR", salary_period="year", country="DE", years=4,
+    )
+    j = job(db, salary_min=60000, salary_max=70000, salary_currency="EUR", salary_period="year")
+    assert score_job(light, j) is None  # would otherwise read "100% match" from minor factors
+    assert score_job(replace(light, titles=("Python Developer",)), j) is not None

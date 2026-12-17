@@ -93,10 +93,13 @@ export async function uploadResume(file: File, useAi: boolean): Promise<UploadRe
 }
 
 /** Search filters from a jobs URL, as an alert query (no paging or sort). */
+/** The job search filters an alert can store (backend JobSearchParams without paging and sort). */
+export const ALERT_FILTERS = ["q", "location", "country", "company", "skill", "workplace", "employment", "exp_min", "exp_max", "salary_min", "salary_currency", "posted_within", "category"] as const;
+
 export function alertQueryFrom(params: Record<string, string | string[] | undefined>): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(params)) {
-    if (["page", "page_size", "sort"].includes(k) || v == null || v === "") continue;
+    if (!(ALERT_FILTERS as readonly string[]).includes(k) || v == null || v === "") continue;
     out[k] = Array.isArray(v) ? v[0] : v;
   }
   return out;

@@ -148,3 +148,11 @@ describe("UnsubscribeConfirm", () => {
     expect(await screen.findByText("This unsubscribe link is not valid.")).toBeInTheDocument();
   });
 });
+
+describe("alertQueryFrom", () => {
+  it("keeps only search filters", async () => {
+    const { alertQueryFrom } = await import("@/lib/candidate");
+    expect(alertQueryFrom({ q: "python", country: "DE", utm_source: "news", page: "2", sort: "newest", fbclid: "x" }))
+      .toEqual({ q: "python", country: "DE" });
+  });
+});
