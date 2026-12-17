@@ -229,6 +229,13 @@ def _delete_candidate_data(db: Session, user: User) -> list[str]:
             EmailNotification.user_id == user.id, EmailNotification.status == "queued"
         )
     )
+    # Records of emails already sent keep only their type, status and dates: no address, name,
+    # alert name or job list.
+    db.execute(
+        update(EmailNotification)
+        .where(EmailNotification.user_id == user.id)
+        .values(email=f"deleted+{user.id}@invalid", context={})
+    )
     return keys
 
 

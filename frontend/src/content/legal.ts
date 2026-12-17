@@ -31,7 +31,7 @@ export const privacy: LegalDoc = {
         "If you upload a resume we store the file privately; only you can download it. Every file is scanned for viruses before we read it, and files that fail the scan are deleted at once.",
         "We read the text of the resume to suggest profile details. Nothing is added to your profile until you review the suggestions and choose Save to profile.",
         "AI help is optional and off unless you tick it for an upload. When you tick it, the text of that resume (up to 12,000 characters) is sent to our AI provider to suggest missing details. We record only how many tokens the request used, never its content.",
-        "We keep the text we read from a resume only until you review it, and never longer than 7 days. The file stays until you delete it or delete your account.",
+        "We keep the text and the details we read from a resume only until you review them, and never longer than 7 days. The file stays until you delete it or delete your account.",
       ],
     },
     {
@@ -54,7 +54,7 @@ export const privacy: LegalDoc = {
         "Sessions expire after 14 days (8 hours for administrators). Password-reset links expire after 60 minutes and confirmation links after 48 hours.",
         "When you delete your account we remove your profile and company link immediately, sign you out everywhere and replace your name and email with placeholders. Audit records keep the anonymised account reference so security history stays intact.",
         "Contact messages are kept for up to 24 months. Newsletter records are kept until you unsubscribe.",
-        "Account deletion also removes your resumes and their files, saved and viewed jobs, recorded applications, alerts, email settings and any emails not yet sent. Records of emails already sent keep only the anonymised account reference.",
+        "Account deletion also removes your resumes and their files, saved and viewed jobs, recorded applications, alerts, email settings and any emails not yet sent. Records of emails already sent keep only their type, delivery status and dates, linked to the anonymised account. If an address permanently refused our email, it stays on a do-not-send list so we never retry it.",
       ],
     },
     {

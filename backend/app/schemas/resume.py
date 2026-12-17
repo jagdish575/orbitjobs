@@ -34,6 +34,7 @@ class ResumeOut(BaseModel):
     scan_status: Literal["clean", "skipped"]
     is_primary: bool
     created_at: datetime
+    review_pending: bool = False
 
 
 class ExtractionOut(BaseModel):

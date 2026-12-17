@@ -56,7 +56,7 @@ def upload(
     resume, extraction = svc.upload_resume(db, user, data, file.filename, use_ai, scanner, provider)
     db.commit()
     return UploadOut(
-        resume=ResumeOut.model_validate(resume),
+        resume=ResumeOut.model_validate(resume).model_copy(update={"review_pending": True}),
         extraction=svc.extraction_out(db, user, resume, extraction),
     )
 

@@ -47,7 +47,7 @@ export function ResumeManager({ initial }: { initial: Resume[] }) {
       </div>
 
       {review && review.status === "pending" && (
-        <ReviewForm key={review.resume_id} extraction={review} onDone={(profile) => { setReview(null); setSavedProfile(Boolean(profile)); }} />
+        <ReviewForm key={review.resume_id} extraction={review} onDone={async (profile) => { setReview(null); setSavedProfile(Boolean(profile)); await refresh(); }} />
       )}
       {savedProfile && (
         <p role="status" className="font-medium text-success">
@@ -69,7 +69,7 @@ export function ResumeManager({ initial }: { initial: Resume[] }) {
                 </div>
                 {r.is_primary && <Badge tone="success">{t("primary")}</Badge>}
                 {r.scan_status === "skipped" && <Badge tone="warning">{t("notScannedBadge")}</Badge>}
-                <Button type="button" variant="ghost" size="sm" onClick={() => openReview(r.id)}>{t("review")}</Button>
+                {r.review_pending && <Button type="button" variant="ghost" size="sm" onClick={() => openReview(r.id)}>{t("review")}</Button>}
                 {!r.is_primary && (
                   <Button type="button" variant="ghost" size="sm" onClick={() => makePrimary(r.id)}>
                     <Star className="size-4" aria-hidden />{t("makePrimary")}

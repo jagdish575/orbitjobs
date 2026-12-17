@@ -9,6 +9,7 @@ export type Resume = {
   scan_status: "clean" | "skipped";
   is_primary: boolean;
   created_at: string;
+  review_pending: boolean;
 };
 
 export type ExtractedFields = {

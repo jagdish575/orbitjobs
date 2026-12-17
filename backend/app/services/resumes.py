@@ -163,8 +163,10 @@ def extraction_out(db: Session, user: User, resume: Resume, ex: ResumeExtraction
 
 
 def _wipe(ex: ResumeExtraction, status: str) -> None:
+    """After review nothing read from the file is kept: neither the text nor the details."""
     ex.status = status
     ex.raw_text = None
+    ex.fields, ex.sources = {}, {}
     ex.wiped_at = datetime.now(UTC)
 
 
@@ -248,10 +250,16 @@ def delete_resume(db: Session, user: User, resume: Resume) -> None:
 
 
 def list_resumes(db: Session, user: User) -> list[ResumeOut]:
-    rows = db.scalars(
-        select(Resume).where(Resume.user_id == user.id).order_by(Resume.created_at.desc())
-    )
-    return [ResumeOut.model_validate(r) for r in rows]
+    rows = db.execute(
+        select(Resume, ResumeExtraction.status)
+        .outerjoin(ResumeExtraction, ResumeExtraction.resume_id == Resume.id)
+        .where(Resume.user_id == user.id)
+        .order_by(Resume.created_at.desc())
+    ).all()
+    return [
+        ResumeOut.model_validate(r).model_copy(update={"review_pending": status == "pending"})
+        for r, status in rows
+    ]
 
 
 def wipe_old_text(db: Session, older_than_days: int = 7) -> int:
@@ -260,11 +268,12 @@ def wipe_old_text(db: Session, older_than_days: int = 7) -> int:
     cutoff = datetime.now(UTC) - timedelta(days=older_than_days)
     rows = db.scalars(
         select(ResumeExtraction).where(
-            ResumeExtraction.raw_text.is_not(None), ResumeExtraction.created_at < cutoff
+            ResumeExtraction.wiped_at.is_(None), ResumeExtraction.created_at < cutoff
         )
     ).all()
     for ex in rows:
         ex.raw_text = None
+        ex.fields, ex.sources = {}, {}
         ex.wiped_at = datetime.now(UTC)
     db.flush()
     return len(rows)

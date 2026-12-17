@@ -148,3 +148,20 @@ def test_scan_not_required_only_in_dev_and_test(monkeypatch):
     assert Settings(ENV="test", RESUME_SCAN_REQUIRED=False, **base).RESUME_SCAN_REQUIRED is False
     with pytest.raises(ValueError):
         Settings(ENV="production", RESUME_SCAN_REQUIRED=False, **base)
+
+
+def test_delete_account_anonymises_sent_email_records(db):
+    user = make_user(db, email="real.person@example.com")
+    db.add(
+        EmailNotification(
+            user_id=user.id, email=user.email, kind="job_alert", locale="en", status="sent",
+            context={"_name": "Real Person", "alert": "Nurse jobs in Leeds", "jobs": [{"title": "x"}]},
+            dedupe_key="alert:sent:1",
+        )
+    )
+    db.flush()
+    delete_account(db, user)
+    db.flush()
+    row = db.scalar(select(EmailNotification).where(EmailNotification.dedupe_key == "alert:sent:1"))
+    assert row.email == user.email and "real.person" not in row.email  # the placeholder
+    assert row.context == {}

@@ -303,3 +303,32 @@ def test_file_is_scanned_before_it_is_read(client, outbox, app):
     verified_user(client, outbox)
     r = upload(client, b"\x89PNG not even a resume", name="x.pdf")
     assert r.json()["detail"]["code"] == "infected"  # scanned first, before any parsing
+
+
+def test_parsed_details_are_wiped_with_the_text(client, outbox, scanner, db):
+    from datetime import UTC, datetime, timedelta
+
+    from app.models import ResumeExtraction
+    from app.services.resumes import wipe_old_text
+
+    verified_user(client, outbox)
+    applied = upload(client).json()["resume"]["id"]
+    client.post(f"/api/candidate/resumes/{applied}/apply", json={"fields": {}, "lists": {}})
+    upload(client)
+    rows = db.query(ResumeExtraction).order_by(ResumeExtraction.created_at).all()
+    db.refresh(rows[0])
+    assert rows[0].fields == {} and rows[0].raw_text is None  # applied: nothing kept
+    rows[1].created_at = datetime.now(UTC) - timedelta(days=8)
+    db.flush()
+    wipe_old_text(db)
+    db.refresh(rows[1])
+    assert rows[1].fields == {} and rows[1].raw_text is None  # a week old: nothing kept
+
+
+def test_list_says_which_resumes_still_need_review(client, outbox, scanner):
+    verified_user(client, outbox)
+    first = upload(client).json()["resume"]["id"]
+    upload(client)
+    client.post(f"/api/candidate/resumes/{first}/discard")
+    pending = {r["id"]: r["review_pending"] for r in client.get("/api/candidate/resumes").json()}
+    assert pending[first] is False and list(pending.values()).count(True) == 1
