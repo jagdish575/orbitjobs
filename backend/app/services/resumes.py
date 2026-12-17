@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from ai_engine.services import ai_resume_facts
 from app.models import Resume, ResumeExtraction, User
-from app.resume.files import MIME, ResumeFileError, check_file
+from app.resume.files import MAX_BYTES, MIME, ResumeFileError, check_file
 from app.resume.parse import extract_text, parse_resume
 from app.resume.storage import delete_resume_file, store_resume
 from app.schemas.profile import CandidateProfileIn
@@ -82,9 +82,11 @@ def upload_resume(
     if count >= MAX_RESUMES:
         raise file_error("resume_limit")
     try:
-        kind = check_file(data)
+        if len(data) > MAX_BYTES:
+            raise ResumeFileError("too_large")
         if scanner is not None:
-            scanner.scan(data)
+            scanner.scan(data)  # before any library opens the file
+        kind = check_file(data)
         text = extract_text(data, kind)
     except ResumeFileError as err:
         raise file_error(err.code) from None

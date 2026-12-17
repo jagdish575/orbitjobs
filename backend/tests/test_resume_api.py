@@ -290,3 +290,16 @@ def test_wipe_task_clears_week_old_text(client, outbox, scanner, db):
     db.refresh(old)
     db.refresh(new)
     assert old.raw_text is None and old.wiped_at is not None and new.raw_text
+
+
+class InfectedScanner:
+    def scan(self, data):
+        raise ResumeFileError("infected")
+
+
+def test_file_is_scanned_before_it_is_read(client, outbox, app):
+    app.dependency_overrides[get_resume_scanner] = lambda: InfectedScanner()
+    app.dependency_overrides[get_resume_ai] = lambda: FakeProvider([])
+    verified_user(client, outbox)
+    r = upload(client, b"\x89PNG not even a resume", name="x.pdf")
+    assert r.json()["detail"]["code"] == "infected"  # scanned first, before any parsing
