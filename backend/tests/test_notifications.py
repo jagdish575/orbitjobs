@@ -275,3 +275,69 @@ def test_non_admin_cannot_verify(client, outbox):
         f"/api/admin/companies/{uuid.uuid4()}/verification", json={"status": "verified"}
     )
     assert r.status_code == 403
+
+
+def test_one_bad_email_does_not_resend_the_batch(db):
+    """A send that raises something unexpected fails that email only; the ones already sent
+    stay sent instead of rolling back and going out again on the next run."""
+    a, b = user(db, "a@example.com"), user(db, "b@example.com")
+    digest(db, a, key="d-a")
+    digest(db, b, key="d-b")
+    sent = []
+
+    def transport(mail):
+        if mail.to == "b@example.com":
+            raise ValueError("Header values may not contain linefeed or carriage return characters")
+        sent.append(mail.to)
+
+    send_due(db, transport=transport)
+    statuses = {n.email: n.status for n in db.query(EmailNotification)}
+    assert statuses == {"a@example.com": "sent", "b@example.com": "failed"}
+    send_due(db, transport=transport)
+    assert sent == ["a@example.com"]
+
+
+def test_subject_line_breaks_are_removed():
+    from app.core.email import render
+
+    mail = render(
+        "job_alert",
+        "en",
+        {"alert": "Jobs\r\nBcc: x@evil.test", "count": "1", "jobs": [], "link": "https://x"},
+    )
+    assert "\n" not in mail.subject and "\r" not in mail.subject
+
+
+def test_sends_through_real_smtp_transport(db, monkeypatch):
+    """The real transport, against a stand-in SMTP server."""
+    import smtplib
+
+    from app.core.email import smtp_transport
+
+    delivered = []
+
+    class FakeSMTP:
+        def __init__(self, *a, **k): ...
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def starttls(self, **k): ...
+        def login(self, *a): ...
+        def send_message(self, msg):
+            delivered.append(msg)
+
+    monkeypatch.setattr(smtplib, "SMTP", FakeSMTP)
+    u = user(db)
+    enqueue(
+        db,
+        user=u,
+        kind="job_alert",
+        dedupe_key="j1",
+        scope="x",
+        context={"alert": "Bad\nName", "count": "1", "jobs": [], "link": "https://x"},
+    )
+    assert send_due(db, transport=smtp_transport) == 1
+    assert "\n" not in delivered[0]["Subject"]

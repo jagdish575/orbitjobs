@@ -246,7 +246,14 @@ def render(template: str, locale: str, context: dict) -> OutgoingEmail:
         footer_text = _word(locale, "common", "footer_requested") + "".join(
             f"\n{label}: {url}" for label, url in links
         )
-    subject = _fill(_word(locale, template, "subject"), context, False)
+    # Names in subjects come from users (alert and company names): never let a line break or
+    # control character reach a header.
+    subject = " ".join(
+        "".join(
+            ch if ch.isprintable() else " "
+            for ch in _fill(_word(locale, template, "subject"), context, False)
+        ).split()
+    )
     text = "\n\n".join(p for p in text_parts if p) + f"\n\n--\n{footer_text}\n"
     html = _layout("".join(html_parts), subject, locale, footer_html)
     return OutgoingEmail(to="", subject=subject, text=text, html=html)

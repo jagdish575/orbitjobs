@@ -69,3 +69,9 @@ def test_preferences_default_opt_in_and_update(client, outbox):
     r = client.put("/api/candidate/notifications", json={"digest": "weekly", "reminders": True})
     assert r.json()["digest"] == "weekly" and r.json()["reminders"] is True
     assert client.put("/api/candidate/notifications", json={"digest": "hourly"}).status_code == 422
+
+
+def test_alert_names_refuse_line_breaks(client, outbox):
+    verified_user(client, outbox)
+    assert create(client, name="Jobs\nNow").status_code == 422
+    assert create(client, name="Bad\x00").status_code == 422

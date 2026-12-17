@@ -37,6 +37,22 @@ class AlertIn(BaseModel):
     def _query(cls, v):
         return clean_query(v)
 
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v):
+        return clean_name(v)
+
+
+def clean_name(value: str | None) -> str | None:
+    if value is None:
+        return None
+    if any(not ch.isprintable() for ch in value):
+        raise ValueError("Use letters, numbers and punctuation only.")
+    value = " ".join(value.split())
+    if not value:
+        raise ValueError("Give the alert a name.")
+    return value
+
 
 class AlertPatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -50,6 +66,11 @@ class AlertPatch(BaseModel):
     @classmethod
     def _query(cls, v):
         return None if v is None else clean_query(v)
+
+    @field_validator("name")
+    @classmethod
+    def _name(cls, v):
+        return clean_name(v)
 
 
 class AlertOut(BaseModel):

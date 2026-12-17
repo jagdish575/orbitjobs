@@ -71,8 +71,10 @@ def send_one(db: Session, note: EmailNotification, transport: Transport, now: da
     note.attempts += 1
     try:
         transport(build(note))
-    except (OSError, smtplib.SMTPException) as error:
+    except Exception as error:  # noqa: BLE001 - one email's failure must not touch the others
         code, message, permanent = _outcome(error)
+        if not isinstance(error, OSError | smtplib.SMTPException):
+            permanent = True  # a rendering or data bug: retrying would fail the same way
         latency = int((time.monotonic() - started) * 1000)
         db.add(
             EmailDeliveryLog(
@@ -105,16 +107,21 @@ def send_due(
     now: datetime | None = None,
     batch: int = 100,
 ) -> int:
+    """Send due emails one at a time: claim one row (FOR UPDATE SKIP LOCKED), send it, commit.
+    An email already handed to SMTP is therefore never sent again because something later
+    failed, and two workers never claim the same row."""
     now = now or datetime.now(UTC)
-    notes = db.scalars(
-        select(EmailNotification)
-        .where(EmailNotification.status == "queued", EmailNotification.scheduled_for <= now)
-        .order_by(EmailNotification.scheduled_for)
-        .limit(batch)
-        .with_for_update(skip_locked=True)
-    ).all()
     sent = 0
-    for note in notes:
+    for _ in range(batch):
+        note = db.scalar(
+            select(EmailNotification)
+            .where(EmailNotification.status == "queued", EmailNotification.scheduled_for <= now)
+            .order_by(EmailNotification.scheduled_for)
+            .limit(1)
+            .with_for_update(skip_locked=True)
+        )
+        if note is None:
+            break
         sent += send_one(db, note, transport, now)
-        db.flush()
+        db.commit()
     return sent
