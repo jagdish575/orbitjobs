@@ -6,8 +6,8 @@ Last updated: 2026-12-16 · Branch `phase-3-candidate` (on `phase-2-discovery` o
 
 | Suite | Result |
 |---|---|
-| Backend pytest | **578 passed, 1 skipped** (the skipped test needs a real clamd; it passes with `CLAMD_TEST_HOST=127.0.0.1:3310`, EICAR detected, clean file passed) |
-| Frontend Vitest | **181 passed** (30-locale completeness includes all new strings) |
+| Backend pytest | **593 passed, 1 skipped** (the skipped test needs a real clamd; it passes with `CLAMD_TEST_HOST=127.0.0.1:3310`, EICAR detected, clean file passed) |
+| Frontend Vitest | **182 passed** (30-locale completeness includes all new strings) |
 | Playwright e2e | **49 passed** at 1440, 768 and 375 px, with real ClamAV: resume upload → review → profile, match panel, save, apply → track, alert from a search → email in Mailpit → one-click unsubscribe |
 | ESLint / ruff / tsc | clean |
 | `next build` | succeeds, all candidate routes and `/email/unsubscribe` |
@@ -15,6 +15,7 @@ Last updated: 2026-12-16 · Branch `phase-3-candidate` (on `phase-2-discovery` o
 | Live AI | one resume extraction with the real EURI key: summary, experience, education and years filled by AI, 591 tokens, 8 s; `ai_usage` holds counts only |
 | Live skills check | the curated list on 552 real jobs: 7.2 skills per job after company boilerplate is removed (12 before, inflated by footers) |
 | Manual browser checks | resume review (en), job page match panel, search with match badges and save buttons, recommended jobs in Arabic (RTL) |
+| Final review | independent whole-branch review: 2 critical and 5 important findings plus 4 re-graded minors fixed with regression tests (sender re-sending after one bad email, parser slowdown on long unbroken text, PDF scripts hidden in object streams, email records kept after account deletion, reminder never retried, scan order, parsed details outliving the wipe, scores from minor factors, prompt delimiter, alert URL parameters) |
 
 ## Phase 3 — Candidate intelligence: done
 

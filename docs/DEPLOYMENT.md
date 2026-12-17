@@ -21,8 +21,8 @@ Mailpit's inbox is at http://localhost:8026. Host ports: Postgres 5434, Redis 63
 
 ```
 docker compose exec -T postgres psql -U joborbit -c "CREATE DATABASE joborbit_test"   # once
-cd backend && uv run pytest            # 579 tests (one needs CLAMD_TEST_HOST=127.0.0.1:3310 to test real clamd)
-cd frontend && npm test && npm run lint # 181 unit tests
+cd backend && uv run pytest            # 594 tests (one needs CLAMD_TEST_HOST=127.0.0.1:3310 to test real clamd)
+cd frontend && npm test && npm run lint # 182 unit tests
 ```
 
 ### Running end-to-end tests
