@@ -441,8 +441,41 @@ def _looks_like_title(line: str) -> bool:
     )
 
 
+MAX_TOKEN = 300
+_EDGE = "()<>[]{}\"'“”‘’,;|"
+
+
+def _words(text: str):
+    """Whitespace-separated tokens short enough to be a URL or an address. Matching these one
+    at a time keeps the URL and email patterns linear on long unbroken input."""
+    for token in text.split():
+        token = token.strip(_EDGE)
+        if 0 < len(token) <= MAX_TOKEN:
+            yield token
+
+
+def _first_email(text: str) -> str | None:
+    for token in _words(text):
+        if "@" in token:
+            match = _EMAIL.search(token)
+            if match:
+                return match.group(0)
+    return None
+
+
+def _urls(text: str):
+    for token in _words(text):
+        if "@" in token:
+            continue  # an email address, not a link
+        match = _URL.fullmatch(token.rstrip(".:"))
+        if match:
+            yield match.group(0)
+
+
 def _contact(line: str) -> bool:
-    return bool(_EMAIL.search(line) or _URL.fullmatch(line.strip()) or _phone_in(line))
+    stripped = line.strip()
+    is_url = len(stripped) <= MAX_TOKEN and " " not in stripped and bool(_URL.fullmatch(stripped))
+    return bool(_first_email(line) or is_url or _phone_in(line))
 
 
 def _phone_in(line: str) -> str | None:
@@ -461,10 +494,7 @@ def _phone_in(line: str) -> str | None:
 
 def _links(text: str) -> dict[str, str | None]:
     found: dict[str, str | None] = {"linkedin": None, "github": None, "portfolio": None}
-    for match in _URL.finditer(text):
-        raw = match.group(0)
-        if "@" in text[max(0, match.start() - 1) : match.start()]:
-            continue  # the domain part of an email address
+    for raw in _urls(text):
         url = raw if raw.startswith("http") else f"https://{raw}"
         parts = urlsplit(url)
         host = (parts.hostname or "").lower().removeprefix("www.")
@@ -605,7 +635,7 @@ def _projects(lines: list[str]) -> list[dict]:
         if not name:
             continue
         description = parts[1].strip(_TRIM) if len(parts) > 1 else None
-        url = next((m.group(0) for m in _URL.finditer(line) if m.group(0).startswith("http")), None)
+        url = next((u for u in _urls(line) if u.startswith("http")), None)
         out.append({"name": name[:200], "description": (description or None), "url": url})
     return out
 
@@ -647,8 +677,7 @@ def parse_resume(text: str) -> ParsedResume:
         (sections[current] if current else header).append(piece)
 
     contact_pieces = [p for line in header for p in re.split(r"\s*\|\s*", line)]
-    email = _EMAIL.search(text[:MAX_TEXT])
-    result.email = email.group(0) if email else None
+    result.email = _first_email(text[:MAX_TEXT])
     result.phone = next((p for p in map(_phone_in, contact_pieces) if p), None)
     result.links = _links("\n".join(header) + "\n" + "\n".join(sum(sections.values(), [])))
 

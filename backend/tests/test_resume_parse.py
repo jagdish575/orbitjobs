@@ -171,3 +171,12 @@ def test_sentences_are_not_taken_for_a_job_title():
 def test_short_line_near_the_name_is_the_title():
     r = parse_resume("Priya Raman\nAnalytics Lead\npriya@example.org\nChennai, India\n")
     assert r.current_title == "Analytics Lead"
+
+
+def test_long_unbroken_text_parses_quickly():
+    import time
+
+    for text in ("a" * 200_000, "a." * 100_000, "a@" * 100_000, ("x-" * 50_000) + "@b.c"):
+        started = time.perf_counter()
+        parse_resume(text)
+        assert time.perf_counter() - started < 2, text[:10]
