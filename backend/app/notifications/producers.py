@@ -251,7 +251,8 @@ def run_reminders(db: Session, now: datetime | None = None) -> int:
             user=user,
             kind="profile_reminder",
             context={"percent": str(percent), "link": f"{_origin()}/{locale}/candidate/profile"},
-            dedupe_key=f"reminder:{user.id}:{pref.reminders_sent + 1}",
+            # The date lets a reminder held back today (daily cap) go out on a later day.
+            dedupe_key=f"reminder:{user.id}:{pref.reminders_sent + 1}:{now.date().isoformat()}",
             scope="reminders",
             now=now,
         )

@@ -210,3 +210,17 @@ def test_beat_schedule():
     weekly = schedule["digest-weekly"]["schedule"]
     assert daily.hour == {7} and daily.minute == {0}
     assert weekly.day_of_week == {1} and weekly.hour == {7}
+
+
+def test_a_held_back_reminder_is_tried_again_later(db):
+    from app.models import EmailNotification as Note
+
+    u = candidate(db, skills=(), title=None, verified_days=5)
+    db.add(NotificationPreference(user_id=u.id, reminders=True))
+    for i in range(4):  # the day's cap is already used
+        db.add(Note(user_id=u.id, email=u.email, kind="digest_daily", locale="en", context={},
+                    dedupe_key=f"other:{i}", status="sent", created_at=NOW))
+    db.flush()
+    assert run_reminders(db, NOW) == 0
+    assert run_reminders(db, NOW + timedelta(hours=1)) == 0  # same day: still capped
+    assert run_reminders(db, NOW + timedelta(days=1)) == 1  # next day it goes out
