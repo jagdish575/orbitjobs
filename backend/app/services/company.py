@@ -66,6 +66,14 @@ def upsert_employer_profile(db: Session, user: User, data: EmployerProfileIn) ->
         db.add(profile)
     else:
         company = db.get(Company, profile.company_id)
+        renamed = company.name != data.company_name or (company.website or None) != (
+            data.company_website or None
+        )
+        if renamed and company.verification_status == VerificationStatus.verified:
+            # Verification vouched for this name and website; a change needs a new check.
+            from app.services.employer_jobs import set_company_status
+
+            set_company_status(db, company, VerificationStatus.pending)
         for key, value in company_fields.items():
             setattr(company, key, value)
         profile.recruiter_name = data.recruiter_name

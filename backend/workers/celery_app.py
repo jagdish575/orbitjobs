@@ -47,6 +47,10 @@ celery_app.conf.update(
             "task": "workers.tasks.wipe_resume_text_task",
             "schedule": crontab(hour=3, minute=0),
         },
+        "expire-employer-jobs": {
+            "task": "workers.tasks.expire_employer_jobs_task",
+            "schedule": crontab(hour=2, minute=30),
+        },
         "tag-job-skills": {
             "task": "workers.tasks.tag_job_skills_task",
             "schedule": crontab(hour=4, minute=0),

@@ -184,6 +184,17 @@ def dedup_review_task(limit: int = 500) -> dict:
 
 
 @celery_app.task
+def expire_employer_jobs_task() -> int:
+    """Employer jobs end on their expiry date (7-90 days after posting)."""
+    from app.services.employer_jobs import expire_overdue
+
+    with runtime.get_session() as db:
+        count = expire_overdue(db)
+        db.commit()
+        return count
+
+
+@celery_app.task
 def tag_job_skills_task(limit: int = 2000) -> int:
     """Re-tag jobs whose skills came from an older version of the curated list."""
     from app.resume.skills import retag_stale

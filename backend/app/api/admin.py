@@ -28,6 +28,7 @@ from app.models import (
     RecordStatus,
     SourceKind,
     User,
+    VerificationStatus,
 )
 from app.schemas.admin import (
     AgentConfigOut,
@@ -41,6 +42,7 @@ from app.schemas.admin import (
     SourcePatch,
 )
 from app.services.audit import audit
+from app.services.employer_jobs import get_apply_fetch, set_company_status
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 # The discovery agent, its sources, runs and records are super-admin only (agent.control).
@@ -522,6 +524,7 @@ def verify_company(
     request: Request,
     user: User = Depends(require_permission("companies.manage")),
     db: Session = Depends(get_db),
+    fetch=Depends(get_apply_fetch),
 ):
     from app.core.config import get_settings
     from app.models import Company, EmployerProfile
@@ -530,7 +533,7 @@ def verify_company(
     company = db.get(Company, company_id)
     if company is None:
         raise HTTPException(404)
-    company.verification_status = body.status
+    set_company_status(db, company, VerificationStatus(body.status), fetch=fetch)
     changed_at = datetime.now(UTC).isoformat(timespec="seconds")
     origin = get_settings().FRONTEND_ORIGIN
     employers = db.scalars(
