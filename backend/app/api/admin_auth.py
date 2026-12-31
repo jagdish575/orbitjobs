@@ -111,16 +111,18 @@ def admin_login(
 
 
 def _check_code(r: redis.Redis, user: User, secret: str, code: str) -> None:
+    # Count the attempt before checking it (as the public login does), so a burst of parallel
+    # guesses can't all slip under the limit.
     fails_key = f"rl:admin-code:{user.id}"
-    if int(r.get(fails_key) or 0) >= CODE_ATTEMPTS:
+    pipe = r.pipeline()
+    pipe.incr(fails_key)
+    pipe.expire(fails_key, CODE_WINDOW_S, nx=True)
+    attempts, _ = pipe.execute()
+    if int(attempts) > CODE_ATTEMPTS:
         raise HTTPException(429, detail=TOO_MANY)
     step = mfa.matching_step(secret, code)
     used_key = f"admin-code-used:{mfa.code_fingerprint(user.id, step)}" if step is not None else ""
     if step is None or not r.set(used_key, 1, nx=True, ex=120):
-        pipe = r.pipeline()
-        pipe.incr(fails_key)
-        pipe.expire(fails_key, CODE_WINDOW_S, nx=True)
-        pipe.execute()
         raise HTTPException(400, detail=BAD_CODE)
     r.delete(fails_key)
 
@@ -147,7 +149,7 @@ def _step_user(db: Session, data: dict) -> User:
     return user
 
 
-@router.post("/auth/mfa/setup")
+@router.post("/auth/mfa/setup", dependencies=[Depends(rate_limit("admin-mfa-ip", 30, 600))])
 def mfa_setup(
     body: CodeIn,
     request: Request,
@@ -169,7 +171,7 @@ def mfa_setup(
     return _finish(request, response, db, user, raw, r)
 
 
-@router.post("/auth/mfa")
+@router.post("/auth/mfa", dependencies=[Depends(rate_limit("admin-mfa-ip", 30, 600))])
 def mfa_verify(
     body: CodeIn,
     request: Request,

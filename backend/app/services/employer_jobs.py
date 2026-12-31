@@ -143,6 +143,11 @@ def get_company_job(db: Session, company_id: uuid.UUID, job_id: uuid.UUID) -> Jo
 
 
 def close_job(job: Job) -> Job:
+    if job.status == JobStatus.rejected:
+        # Closing, then editing, would re-run the checks and undo a moderator's decision.
+        raise EmployerJobError(
+            409, "job_rejected", "This job was rejected by a moderator and cannot be changed."
+        )
     job.status, job.review_reason = JobStatus.closed, None
     return job
 

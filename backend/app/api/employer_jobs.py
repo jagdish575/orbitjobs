@@ -119,7 +119,10 @@ def close_job(
     user: User = Depends(employer),
     db: Session = Depends(get_db),
 ):
-    job = svc.close_job(_job(db, _company(db, user), job_id))
+    try:
+        job = svc.close_job(_job(db, _company(db, user), job_id))
+    except svc.EmployerJobError as err:
+        raise HTTPException(err.status, detail={"code": err.code, "message": err.message}) from None
     audit(
         db,
         "job.close",

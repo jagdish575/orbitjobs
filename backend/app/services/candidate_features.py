@@ -13,6 +13,7 @@ from app.models import (
     VISIBLE_DETAIL_STATUSES,
     Job,
     JobApplication,
+    JobStatus,
     JobView,
     Resume,
     SavedJob,
@@ -48,7 +49,8 @@ def save(db: Session, user: User, slug: str) -> None:
 
 
 def unsave(db: Session, user: User, slug: str) -> None:
-    job = _job(db, slug)
+    # Any status: a saved job may since have been closed, sent to review or deleted.
+    job = _job(db, slug, tuple(JobStatus))
     db.execute(delete(SavedJob).where(SavedJob.user_id == user.id, SavedJob.job_id == job.id))
 
 
@@ -56,7 +58,7 @@ def saved(db: Session, user: User) -> list[SavedItem]:
     rows = db.execute(
         select(SavedJob.created_at, Job)
         .join(Job, Job.id == SavedJob.job_id)
-        .where(SavedJob.user_id == user.id)
+        .where(SavedJob.user_id == user.id, Job.status != JobStatus.deleted)
         .order_by(SavedJob.created_at.desc())
     ).unique()
     return [SavedItem(**job_card(job).model_dump(), saved_at=at) for at, job in rows]
@@ -83,7 +85,7 @@ def views(db: Session, user: User, limit: int) -> list[ViewItem]:
     rows = db.execute(
         select(JobView.viewed_at, Job)
         .join(Job, Job.id == JobView.job_id)
-        .where(JobView.user_id == user.id)
+        .where(JobView.user_id == user.id, Job.status != JobStatus.deleted)
         .order_by(JobView.viewed_at.desc())
         .limit(limit)
     ).unique()
@@ -143,7 +145,10 @@ def applications(db: Session, user: User, status: str | None) -> list[Applicatio
 
 def summary(db: Session, user: User) -> Summary:
     saved_count = db.scalar(
-        select(func.count()).select_from(SavedJob).where(SavedJob.user_id == user.id)
+        select(func.count())
+        .select_from(SavedJob)
+        .join(Job, Job.id == SavedJob.job_id)
+        .where(SavedJob.user_id == user.id, Job.status != JobStatus.deleted)
     )
     by_status = dict(
         db.execute(
