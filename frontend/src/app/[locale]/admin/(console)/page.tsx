@@ -1,57 +1,59 @@
 import { PageTitle, Panel, Tiles } from "@/components/admin/ui";
-import { Badge } from "@/components/ui/misc";
+import { Spark } from "@/components/admin/spark";
 import { Link } from "@/i18n/navigation";
-import { type AgentConfig, type AgentHealth, type DailyReport, fmtTime } from "@/lib/admin";
+import type { Overview } from "@/lib/admin";
 import { serverApi } from "@/lib/server-api";
 
-export default async function AdminOverview() {
-  const [{ config, health }, report] = await Promise.all([
-    serverApi<{ config: AgentConfig; health: AgentHealth }>("/admin/agent"),
-    serverApi<DailyReport>("/admin/reports/daily"),
-  ]);
-  const beat = health.worker_heartbeat_age_s;
-  const workerOk = beat !== null && beat < 180;
+const n = (v: number | undefined) => (v ?? 0).toLocaleString("en-GB");
 
+export default async function AdminOverview() {
+  const o = await serverApi<Overview>("/admin/overview");
+  const roles = o.users.by_role;
   return (
     <>
-      <PageTitle sub={`Today (UTC): ${report.day}`}>Overview</PageTitle>
+      <PageTitle sub="Live figures. Page views and Apply clicks are counted by JobOrbit itself.">Overview</PageTitle>
       <div className="space-y-6">
         <Tiles items={[
-          ["Published today", `${report.published} / ${report.target}`],
-          ["Discovered today", report.discovered],
-          ["Duplicates today", report.duplicates],
-          ["Awaiting verification", report.awaiting_verification],
-          ["Rejected today", report.rejected],
-          ["Sources ok / failed", `${report.sources_ok} / ${report.sources_failed}`],
-          ["AI tokens today", report.ai_tokens, `$${report.ai_cost_usd.toFixed(4)} est.`],
-          ["AI failures today", report.ai_failures],
+          ["Waiting for review", <Link key="r" href="/admin/jobs?status=needs_review" className="hover:underline">{n(o.jobs.pending_review)}</Link>],
+          ["Open jobs", n((o.jobs.by_status.active ?? 0) + (o.jobs.by_status.verified ?? 0))],
+          ["Job page views", n(o.job_page_views_30d), "last 30 days"],
+          ["Apply clicks", n(o.apply_clicks_30d), "last 30 days"],
+          ["Candidates", n(roles.candidate)],
+          ["Employers", n(roles.employer)],
+          ["Companies pending", n(o.companies.pending), `${n(o.companies.verified)} verified`],
+          ["Duplicates recorded", n(o.jobs.duplicates)],
         ]} />
         <div className="grid gap-6 md:grid-cols-2">
-          <Panel title="Engine">
-            <ul className="space-y-2 text-sm">
-              <li>State: <Badge tone={config.state === "running" ? "success" : "warning"}>{config.state}</Badge></li>
-              <li>Worker: {workerOk ? <Badge tone="success">alive ({beat}s ago)</Badge> : <Badge tone="danger">{beat === null ? "no heartbeat" : `silent ${beat}s`}</Badge>}</li>
-              <li>Queue length: {health.queue_length ?? "unknown"}</li>
-              <li>Last run: {health.last_run ? <>{health.last_run.status} · {fmtTime(health.last_run.started_at)}</> : "never"}</li>
-              <li>Duplicate rate (7 days): {(health.duplicate_rate_7d * 100).toFixed(1)}%</li>
-              <li>Verification failures (24 h): {health.verification_failures_24h}</li>
-            </ul>
-            <Link href="/admin/agents" className="mt-4 inline-block text-sm font-medium text-electric hover:underline">Open agent controls</Link>
+          <Panel title="Job page views, last 30 days">
+            <Spark label="Job page views, last 30 days" values={o.series.map((s) => s.views)} />
           </Panel>
-          <Panel title="Records by status">
-            <ul className="grid grid-cols-2 gap-2 text-sm">
-              {Object.entries(health.records).map(([k, v]) => <li key={k} className="flex justify-between"><span className="text-muted">{k}</span><span className="tabular">{v}</span></li>)}
-            </ul>
+          <Panel title="Apply clicks, last 30 days">
+            <Spark label="Apply clicks, last 30 days" values={o.series.map((s) => s.apply_clicks)} />
           </Panel>
         </div>
-        <Panel title="Today by source">
-          {report.by_source.length === 0 ? <p className="text-sm text-muted">No records fetched today.</p> : (
-            <table className="w-full text-sm">
-              <thead className="text-xs text-muted"><tr><th className="py-1 text-start">Source</th><th className="text-end">New records</th><th className="text-end">Published</th></tr></thead>
-              <tbody>{report.by_source.map((s) => <tr key={s.source_id} className="border-t border-line"><td className="py-1.5">{s.company} <span className="text-subtle">{s.source}</span></td><td className="tabular text-end">{s.new_records}</td><td className="tabular text-end">{s.published}</td></tr>)}</tbody>
-            </table>
-          )}
-        </Panel>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Panel title="Email, last 7 days">
+            <dl className="grid grid-cols-3 gap-2 text-sm">
+              {(["sent", "failed", "suppressed"] as const).map((k) => (
+                <div key={k}><dt className="text-muted">{k}</dt><dd className="tabular text-lg font-semibold">{n(o.email_7d[k])}</dd></div>
+              ))}
+            </dl>
+          </Panel>
+          <Panel title="Discovery today (UTC)">
+            <dl className="grid grid-cols-3 gap-2 text-sm">
+              {(["discovered", "published", "duplicates"] as const).map((k) => (
+                <div key={k}><dt className="text-muted">{k}</dt><dd className="tabular text-lg font-semibold">{n(o.discovery_today[k])}</dd></div>
+              ))}
+            </dl>
+          </Panel>
+          <Panel title="Accounts">
+            <dl className="grid grid-cols-3 gap-2 text-sm">
+              {(["active", "suspended", "deleted"] as const).map((k) => (
+                <div key={k}><dt className="text-muted">{k}</dt><dd className="tabular text-lg font-semibold">{n(o.users.by_status[k])}</dd></div>
+              ))}
+            </dl>
+          </Panel>
+        </div>
       </div>
     </>
   );

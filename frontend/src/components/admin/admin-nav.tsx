@@ -6,6 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
  *  admin route checks the permission on the server. */
 const ITEMS: { href: string; label: string; permission: string }[] = [
   { href: "/admin", label: "Overview", permission: "overview.view" },
+  { href: "/admin/jobs", label: "Jobs", permission: "jobs.moderate" },
   { href: "/admin/agents", label: "Discovery agent", permission: "agent.control" },
   { href: "/admin/agents/runs", label: "Runs", permission: "agent.control" },
   { href: "/admin/agents/sources", label: "Sources", permission: "agent.control" },
