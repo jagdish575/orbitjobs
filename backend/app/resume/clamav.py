@@ -50,3 +50,14 @@ def get_scanner(settings) -> Scanner | None:
     if settings.RESUME_SCAN_REQUIRED:
         raise ResumeFileError("scan_unavailable")
     return None
+
+
+def ping(host: str, port: int, timeout: float = 2.0) -> bool:
+    """clamd answers `zPING\\0` with `PONG`."""
+    try:
+        with socket.create_connection((host, port), timeout=timeout) as conn:
+            conn.sendall(b"zPING\0")
+            reply = conn.recv(64)
+    except OSError:
+        return False
+    return reply.rstrip(b"\0").strip() == b"PONG"

@@ -5,17 +5,24 @@ import uuid
 from datetime import date
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+import redis
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
+from app.api.alerts import preferences as alert_preferences
 from app.api.deps import client_ip, require_permission
 from app.core.db import get_db
-from app.models import JobStatus, Role, User, UserStatus, VerificationStatus
+from app.core.email import TEMPLATES
+from app.core.locales import SUPPORTED_LOCALES
+from app.core.redis import get_redis
+from app.models import EmailSuppression, JobStatus, Role, User, UserStatus, VerificationStatus
 from app.resume.storage import delete_resume_file
+from app.schemas.alerts import PreferencesIO, PreferencesPatch
 from app.schemas.common import Country, Currency, OptionalUrl
 from app.schemas.employer_jobs import MIN_DESCRIPTION, Line, _apply_url, _text
 from app.services import admin_jobs as svc
+from app.services import admin_system as system_svc
 from app.services import admin_users as users_svc
 from app.services.audit import audit
 from app.services.employer_jobs import get_apply_fetch
@@ -471,3 +478,161 @@ def patch_company(
     )
     db.commit()
     return users_svc.company_row(db, company)
+
+
+# -- email, system, audit ------------------------------------------------------------------------
+
+email_view = require_permission("email.view")
+email_manage = require_permission("email.manage")
+
+
+@router.get("/email/notifications")
+def email_notifications(
+    kind: str | None = Query(None, max_length=30),
+    status: Literal["queued", "sent", "failed", "suppressed", "skipped"] | None = None,
+    email: str | None = Query(None, max_length=254),
+    page: int = Query(1, ge=1, le=1000),
+    page_size: int = Query(50, ge=1, le=100),
+    _: User = Depends(email_view),
+    db: Session = Depends(get_db),
+):
+    items, total = system_svc.notifications(
+        db, kind=kind, status=status, email=email, page=page, size=page_size
+    )
+    return {"items": items, "total": total, "page": page, "page_size": page_size}
+
+
+@router.get("/email/suppressions")
+def email_suppressions(
+    email: str | None = Query(None, max_length=254),
+    page: int = Query(1, ge=1, le=1000),
+    page_size: int = Query(50, ge=1, le=100),
+    _: User = Depends(email_view),
+    db: Session = Depends(get_db),
+):
+    items, total = system_svc.suppressions(db, email=email, page=page, size=page_size)
+    return {"items": items, "total": total, "page": page, "page_size": page_size}
+
+
+@router.delete("/email/suppressions/{suppression_id}", status_code=204)
+def lift_suppression(
+    suppression_id: uuid.UUID,
+    request: Request,
+    actor: User = Depends(email_manage),
+    db: Session = Depends(get_db),
+):
+    row = db.get(EmailSuppression, suppression_id)
+    if row is None:
+        raise HTTPException(404, detail={"code": "not_found", "message": "Suppression not found."})
+    audit(
+        db,
+        "email.suppression_lift",
+        actor_id=actor.id,
+        target_type="email_suppression",
+        target_id=str(row.id),
+        ip=client_ip(request),
+        email=row.email,
+        reason=row.reason,
+    )
+    db.delete(row)
+    db.commit()
+    return Response(status_code=204)
+
+
+@router.get("/email/users/{user_id}/preferences", response_model=PreferencesIO)
+def user_preferences(
+    user_id: uuid.UUID,
+    request: Request,
+    actor: User = Depends(email_view),
+    db: Session = Depends(get_db),
+):
+    target = _target(db, user_id)
+    prefs = alert_preferences(db, target)
+    audit(
+        db,
+        "email.preferences_view",
+        actor_id=actor.id,
+        target_type="user",
+        target_id=str(target.id),
+        ip=client_ip(request),
+    )
+    db.commit()
+    return PreferencesIO.model_validate(prefs)
+
+
+@router.put("/email/users/{user_id}/preferences", response_model=PreferencesIO)
+def update_user_preferences(
+    user_id: uuid.UUID,
+    body: PreferencesPatch,
+    request: Request,
+    actor: User = Depends(email_manage),
+    db: Session = Depends(get_db),
+):
+    target = _target(db, user_id)
+    prefs = alert_preferences(db, target)
+    changes = body.model_dump(exclude_unset=True, exclude_none=True)
+    for key, value in changes.items():
+        setattr(prefs, key, value)
+    audit(
+        db,
+        "email.preferences_update",
+        actor_id=actor.id,
+        target_type="user",
+        target_id=str(target.id),
+        ip=client_ip(request),
+        changes=changes,
+    )
+    db.commit()
+    return PreferencesIO.model_validate(prefs)
+
+
+@router.get("/email/templates")
+def email_templates(_: User = Depends(email_view)):
+    return {"items": system_svc.template_list()}
+
+
+@router.get("/email/templates/{kind}")
+def email_template_preview(
+    kind: str, locale: str = Query("en", max_length=10), _: User = Depends(email_view)
+):
+    if kind not in TEMPLATES:
+        raise HTTPException(404, detail={"code": "not_found", "message": "No such template."})
+    if locale not in SUPPORTED_LOCALES:
+        raise HTTPException(422, detail={"code": "unknown_locale", "message": "Unknown language."})
+    return system_svc.preview(kind, locale)
+
+
+@router.get("/system")
+def system_status(
+    _: User = Depends(require_permission("system.view")),
+    db: Session = Depends(get_db),
+    r: redis.Redis = Depends(get_redis),
+):
+    return system_svc.system(db, r)
+
+
+@router.get("/audit")
+def audit_list(
+    actor: str | None = Query(None, max_length=254),
+    action: str | None = Query(None, max_length=80),
+    target_type: str | None = Query(None, max_length=60),
+    target_id: str | None = Query(None, max_length=64),
+    date_from: date | None = Query(None, alias="from"),
+    date_to: date | None = Query(None, alias="to"),
+    page: int = Query(1, ge=1, le=1000),
+    page_size: int = Query(50, ge=1, le=100),
+    _: User = Depends(require_permission("audit.view")),
+    db: Session = Depends(get_db),
+):
+    items, total = system_svc.audit_log(
+        db,
+        actor=actor,
+        action=action,
+        target_type=target_type,
+        target_id=target_id,
+        date_from=date_from,
+        date_to=date_to,
+        page=page,
+        size=page_size,
+    )
+    return {"items": items, "total": total, "page": page, "page_size": page_size}
