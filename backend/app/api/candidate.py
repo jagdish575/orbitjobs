@@ -79,14 +79,17 @@ def recommended(
 ):
     from sqlalchemy import select
 
-    from app.models import Job
+    from app.models import PUBLIC_STATUSES, Job
     from app.services.job_search import card
 
     ranked = matching.recommended_ids(db, user, r)
     window = ranked[(page - 1) * page_size : page * page_size]
+    # The ranking is cached for minutes; a job closed or deleted since then must not show.
     jobs = {
         str(j.id): j
-        for j in db.scalars(select(Job).where(Job.id.in_([i for i, _ in window]))).unique()
+        for j in db.scalars(
+            select(Job).where(Job.id.in_([i for i, _ in window]), Job.status.in_(PUBLIC_STATUSES))
+        ).unique()
     }
     items = [
         RecommendedCard(**card(jobs[i]).model_dump(), match_percent=p)

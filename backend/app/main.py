@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import (
     admin,
     admin_auth,
+    admin_console,
     alerts,
     auth,
     candidate,
@@ -85,6 +86,7 @@ def create_app() -> FastAPI:
         public,
         admin,
         admin_auth,
+        admin_console,
         alerts,
     ):
         app.include_router(module.router, prefix="/api")
