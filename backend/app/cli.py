@@ -252,14 +252,13 @@ def e2e_fixtures(db: Session) -> int:
             db.add(company)
             db.flush()
         companies.append(company)
+    from app.core.mfa import encrypt_secret
     from app.models import JobSource
 
-    if find_user(db, "admin@example.com") is None:
-        from app.core.mfa import encrypt_secret
-
-        e2e_admin = create_admin(
-            db, email="admin@example.com", full_name="E2E Admin", password=E2E_ADMIN_PASSWORD
-        )
+    e2e_admin = find_user(db, "admin@example.com") or create_admin(
+        db, email="admin@example.com", full_name="E2E Admin", password=E2E_ADMIN_PASSWORD
+    )
+    if e2e_admin.mfa_enabled_at is None:  # also for an admin from before Phase 4
         e2e_admin.mfa_secret = encrypt_secret(E2E_ADMIN_TOTP)
         e2e_admin.mfa_enabled_at = now()
     if db.scalar(select(JobSource.id).where(JobSource.identifier == "fixture-board")) is None:

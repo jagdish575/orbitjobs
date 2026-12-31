@@ -126,7 +126,7 @@ def invite(
         _fail(err)
     company = svc.company_of(db, owner)
     locale = body.locale if body.locale in SUPPORTED_LOCALES else (user.preferred_locale or "en")
-    link = f"{get_settings().FRONTEND_ORIGIN}/{locale}/employer/team/accept?token={raw}"
+    link = f"{get_settings().FRONTEND_ORIGIN}/{locale}/team/accept?token={raw}"
     audit(
         db,
         "team.invite",

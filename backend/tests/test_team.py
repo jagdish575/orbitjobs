@@ -45,7 +45,7 @@ def test_owner_invites_and_recruiter_joins(client, outbox, db):
     assert profile.is_owner
     body, token, mail = invite(client, outbox)
     assert "Acme Robotics" in mail.subject
-    assert "/employer/team/accept?token=" in mail.text
+    assert "/en/team/accept?token=" in mail.text and "/employer/team/accept" not in mail.text
     assert [i["email"] for i in client.get("/api/employer/team").json()["invites"]] == [
         "mia@example.com"
     ]

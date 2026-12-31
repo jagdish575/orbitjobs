@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { requireRole } from "@/lib/guard";
 import { AreaShell } from "@/components/profile/area-header";
 import { EmployerNav } from "@/components/profile/candidate-nav";
 import { buttonClass } from "@/components/ui/button";
@@ -15,6 +16,7 @@ const tone = { verified: "success", pending: "warning", rejected: "danger", unve
 export default async function EmployerDashboard({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole("employer", locale, "/employer/dashboard");
   const t = await getTranslations("dashboard");
   const profile = await serverApiOrNull<EmployerProfile>("/employer/profile");
   if (!profile) return redirect({ href: "/onboarding", locale });

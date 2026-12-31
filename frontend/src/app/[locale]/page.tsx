@@ -57,7 +57,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <Section id="categories">
           <SectionHeader id="categories" title={t("categoriesTitle")} href="/categories" linkLabel={tn("viewAll")} />
           {!categories ? failed : (
-            <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {categories.filter((c) => c.slug !== "other").slice(0, 12).map((c) => (
                 <li key={c.slug} className="border-b border-line">
                   <Link href={`/jobs?category=${c.slug}`} className="flex items-baseline justify-between gap-3 py-3.5 hover:text-electric">
@@ -70,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           )}
         </Section>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mt-20 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
           <Section id="remote" className="">
             <SectionHeader id="remote" title={t("remoteTitle")} href="/remote-jobs" linkLabel={tn("viewAll")} />
             {!remote ? failed : remote.items.length ? <JobList jobs={remote.items} /> : <EmptyState title={t("remoteEmpty")} />}
@@ -97,7 +97,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <Section id="how">
           <SectionHeader id="how" title={t("howTitle")} />
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
               <li key={step.title}>
                 <div className="flex items-center gap-3">
@@ -112,7 +112,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </Section>
 
         <Section id="ai">
-          <div className="grid gap-8 rounded-[var(--radius-panel)] bg-navy px-6 py-10 text-white sm:px-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="grid grid-cols-1 gap-8 rounded-[var(--radius-panel)] bg-navy px-6 py-10 text-white sm:px-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-center">
             <div>
               <h2 id="ai" className="text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">{t("aiTitle")}</h2>
               <p className="mt-3 max-w-xl leading-7 text-white/75">{t("aiBody")}</p>
@@ -125,7 +125,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
         <Section id="resources">
           <SectionHeader id="resources" title={t("resourcesTitle")} href="/career-resources" linkLabel={t("resourcesAll")} />
-          <ul className="grid gap-x-8 gap-y-6 md:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-3">
             {articles.map((a) => (
               <li key={a.slug} className="border-t-2 border-navy pt-4">
                 <Link href={`/career-resources/${a.slug}`} className="group block" lang="en">

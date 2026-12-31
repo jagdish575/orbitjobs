@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { requireRole } from "@/lib/guard";
 import { EmployerAnalytics } from "@/components/employer/analytics";
 import { AreaShell } from "@/components/profile/area-header";
 import { EmployerNav } from "@/components/profile/candidate-nav";
@@ -11,6 +12,7 @@ const RANGES = [7, 30, 90];
 export default async function AnalyticsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ days?: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole("employer", locale, "/employer/analytics");
   const t = await getTranslations("employerArea");
   const asked = Number((await searchParams).days);
   const days = RANGES.includes(asked) ? asked : 30;

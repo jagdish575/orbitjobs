@@ -31,7 +31,7 @@ export function Newsletter() {
 
   return (
     <section className="rounded-[var(--radius-panel)] bg-mist px-6 py-10 sm:px-10" aria-labelledby="newsletter-title">
-      <div className="grid gap-6 md:grid-cols-[1fr_1.1fr] md:items-center">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:items-center">
         <div>
           <h2 id="newsletter-title" className="text-2xl font-semibold tracking-[-0.02em]">{t("newsletterTitle")}</h2>
           <p className="mt-2 text-muted">{t("newsletterBody")}</p>

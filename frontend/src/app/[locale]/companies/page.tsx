@@ -37,7 +37,7 @@ export default async function CompaniesPage({ params, searchParams }: { params: 
       </form>
       <div className="mt-8">
         {!data || data.items.length === 0 ? <EmptyState title={t("empty")} /> : (
-          <ul className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {data.items.map((c) => (
               <li key={c.slug} className="border-b border-line">
                 <Link href={`/companies/${c.slug}`} className="flex items-center gap-3 py-4 hover:text-electric">

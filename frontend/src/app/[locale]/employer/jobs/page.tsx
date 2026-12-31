@@ -1,4 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { requireRole } from "@/lib/guard";
 import { JobStatusBadge } from "@/components/employer/job-status";
 import { ReasonText } from "@/components/employer/reason-text";
 import { AreaShell } from "@/components/profile/area-header";
@@ -13,6 +14,7 @@ import { serverApi } from "@/lib/server-api";
 export default async function EmployerJobsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireRole("employer", locale, "/employer/jobs");
   const t = await getTranslations("employerArea");
   const data = await serverApi<{ items: EmployerJob[]; total: number }>("/employer/jobs?page_size=100");
   return (

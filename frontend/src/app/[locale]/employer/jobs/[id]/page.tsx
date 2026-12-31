@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { requireRole } from "@/lib/guard";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CloseJob, JobForm } from "@/components/employer/job-form";
 import { JobStatusBadge, JobStatusNote } from "@/components/employer/job-status";
@@ -12,6 +13,7 @@ import type { Category } from "@/lib/types";
 export default async function EditJobPage({ params, searchParams }: { params: Promise<{ locale: string; id: string }>; searchParams: Promise<{ saved?: string }> }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+  await requireRole("employer", locale, "/employer/jobs");
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const t = await getTranslations("employerArea");
   const [job, categories, { saved }] = await Promise.all([

@@ -84,3 +84,16 @@ def test_e2e_run_alerts_publishes_a_labelled_job_and_sends_the_alert(db):
     assert [str(x) for x in statuses] == [
         "closed"
     ]  # closed after use: other tests' counts stay put
+
+
+def test_e2e_fixtures_give_an_existing_admin_the_test_authenticator(db):
+    """An e2e database from before Phase 4 already has the admin, without an authenticator."""
+    from app.cli import E2E_ADMIN_PASSWORD, E2E_ADMIN_TOTP, create_admin
+    from app.core.mfa import decrypt_secret
+    from app.models import User
+
+    create_admin(db, email="admin@example.com", full_name="E2E Admin", password=E2E_ADMIN_PASSWORD)
+    db.flush()
+    e2e_fixtures(db)
+    admin = db.scalar(select(User).where(User.email == "admin@example.com"))
+    assert admin.mfa_enabled_at is not None and decrypt_secret(admin.mfa_secret) == E2E_ADMIN_TOTP
