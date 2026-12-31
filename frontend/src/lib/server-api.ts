@@ -31,6 +31,16 @@ export async function serverApiOrNull<T>(path: string): Promise<T | null> {
   }
 }
 
+/** Like serverApi, but an error status (401, 403, 404...) is returned instead of thrown. */
+export async function serverApiOrStatus<T>(path: string): Promise<T | number> {
+  try {
+    return await serverApi<T>(path);
+  } catch (error) {
+    if (error instanceof ServerApiError && error.status < 500) return error.status;
+    throw error;
+  }
+}
+
 export async function getMe(): Promise<Me | null> {
   const jar = await cookies();
   if (!jar.get("jo_session")) return null;

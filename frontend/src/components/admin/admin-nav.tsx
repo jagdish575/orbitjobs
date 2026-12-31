@@ -2,20 +2,26 @@
 
 import { Link, usePathname } from "@/i18n/navigation";
 
-const ITEMS = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/agents", label: "Discovery agent" },
-  { href: "/admin/agents/runs", label: "Runs" },
-  { href: "/admin/agents/sources", label: "Sources" },
-  { href: "/admin/ai", label: "AI provider" },
+/** Each link names the permission its pages need. Hiding a link is only a convenience: every
+ *  admin route checks the permission on the server. */
+const ITEMS: { href: string; label: string; permission: string }[] = [
+  { href: "/admin", label: "Overview", permission: "overview.view" },
+  { href: "/admin/agents", label: "Discovery agent", permission: "agent.control" },
+  { href: "/admin/agents/runs", label: "Runs", permission: "agent.control" },
+  { href: "/admin/agents/sources", label: "Sources", permission: "agent.control" },
+  { href: "/admin/ai", label: "AI provider", permission: "ai.view" },
 ];
 
-export function AdminNav() {
+export function AdminNav({ permissions, email }: { permissions: string[]; email: string }) {
   const pathname = usePathname();
+  const allowed = new Set(permissions);
   return (
     <nav aria-label="Admin" className="flex gap-1 overflow-x-auto lg:flex-col">
-      <p className="mb-2 hidden px-3 text-xs font-semibold text-subtle lg:block">Admin</p>
-      {ITEMS.map((item) => {
+      <div className="mb-2 hidden px-3 lg:block">
+        <p className="text-xs font-semibold text-subtle">Admin</p>
+        <p className="mt-0.5 truncate text-xs text-muted" title={email}>{email}</p>
+      </div>
+      {ITEMS.filter((item) => allowed.has(item.permission)).map((item) => {
         const active = pathname === item.href;
         return (
           <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}

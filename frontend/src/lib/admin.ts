@@ -86,3 +86,6 @@ export function duration(start: string, end: string | null): string {
   const s = Math.round((new Date(end).getTime() - new Date(start).getTime()) / 1000);
   return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`;
 }
+
+/** The signed-in administrator, from /api/admin/me (only with an admin session). */
+export type AdminMe = { id: string; email: string; full_name: string; roles: string[]; permissions: string[] };
