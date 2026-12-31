@@ -1,7 +1,6 @@
 """Admin email views, system health and the audit log. Read-only apart from lifting a
 suppression and changing a person's email preferences, both audited by the routes."""
 
-import os
 import time
 import uuid
 from datetime import UTC, date, datetime, timedelta
@@ -24,7 +23,6 @@ from app.models import (
 from app.resume import clamav
 
 HEARTBEAT_STALE_S = 180
-STORAGE_FILE_CAP = 200_000
 
 # Sample values for template previews. They include markup so the preview shows it escaped.
 SAMPLE = {
@@ -121,20 +119,17 @@ def preview(kind: str, locale: str) -> dict:
     }
 
 
-def _dir_bytes(root: str) -> int | None:
-    if not os.path.isdir(root):
-        return None
-    total, seen = 0, 0
-    for path, _dirs, files in os.walk(root):
-        for name in files:
-            seen += 1
-            if seen > STORAGE_FILE_CAP:
-                return total
-            try:
-                total += os.path.getsize(os.path.join(path, name))
-            except OSError:
-                continue
-    return total
+def _storage_bytes() -> dict:
+    from app.core.storage import get_store
+
+    store = get_store()
+    try:
+        return {
+            "media_bytes": store.total_bytes("media"),
+            "resume_bytes": store.total_bytes("resumes"),
+        }
+    except Exception:  # noqa: BLE001 - an unreachable bucket shows as unknown, not an error
+        return {"media_bytes": None, "resume_bytes": None}
 
 
 def system(db: Session, r: redis.Redis) -> dict:
@@ -197,8 +192,8 @@ def system(db: Session, r: redis.Redis) -> dict:
         "tls": settings.SMTP_USE_TLS,
     }
     out["storage"] = {
-        "media_bytes": _dir_bytes(settings.MEDIA_ROOT),
-        "resume_bytes": _dir_bytes(settings.RESUME_ROOT),
+        "backend": settings.STORAGE_BACKEND,
+        **_storage_bytes(),
     }
     since = datetime.now(UTC) - timedelta(days=7)
     agent_errors = db.scalars(

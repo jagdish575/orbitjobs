@@ -1,4 +1,4 @@
-"""Image uploads: verified by content, re-encoded, stored under MEDIA_ROOT with a random key."""
+"""Image uploads: verified by content, re-encoded, stored with a random key (app.core.storage)."""
 
 import io
 import re
@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import HTTPException, UploadFile
 from PIL import Image, UnidentifiedImageError
 
+from app.core import storage
 from app.core.config import get_settings
 
 MAX_IMAGE_BYTES = 2 * 1024 * 1024
@@ -77,13 +78,17 @@ def store_image(upload: UploadFile) -> str:
     ):
         raise _invalid() from None
     key = f"{uuid.uuid4().hex}.webp"
-    (media_root() / key).write_bytes(out.getvalue())
+    storage.get_store().put("media", key, out.getvalue(), "image/webp")
     return key
+
+
+def read_media(key: str) -> bytes | None:
+    return storage.get_store().get("media", key) if MEDIA_KEY.match(key) else None
 
 
 def delete_media(key: str | None) -> None:
     if key and MEDIA_KEY.match(key):
-        (media_root() / key).unlink(missing_ok=True)
+        storage.get_store().delete("media", key)
 
 
 def media_url(key: str | None) -> str | None:

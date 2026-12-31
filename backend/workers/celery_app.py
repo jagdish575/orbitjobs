@@ -5,9 +5,21 @@ from app.core.config import get_settings
 
 settings = get_settings()
 
+
+def tls_options(url: str) -> dict:
+    """Hosted Redis (e.g. Upstash) uses rediss:// and Celery needs the TLS settings spelled out."""
+    if not url.startswith("rediss://"):
+        return {}
+    import ssl
+
+    tls = {"ssl_cert_reqs": ssl.CERT_REQUIRED}
+    return {"broker_use_ssl": tls, "redis_backend_use_ssl": tls}
+
+
 celery_app = Celery(
     "joborbit", broker=settings.REDIS_URL, backend=settings.REDIS_URL, include=["workers.tasks"]
 )
+celery_app.conf.update(**tls_options(settings.REDIS_URL))
 celery_app.conf.update(
     task_acks_late=True,  # a task killed mid-way is redelivered, not lost
     task_reject_on_worker_lost=True,

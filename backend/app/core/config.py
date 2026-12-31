@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,6 +14,16 @@ class Settings(BaseSettings):
     SECRET_KEY: str = Field(min_length=32)
     FRONTEND_ORIGIN: str = "http://localhost:3000"
     DATABASE_URL: str
+
+    @field_validator("DATABASE_URL")
+    @classmethod
+    def _psycopg_driver(cls, v: str) -> str:
+        # Hosts such as Neon hand out postgres:// or postgresql:// URLs; we use psycopg 3.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix) :]
+        return v
+
     REDIS_URL: str = "redis://localhost:6381/0"
 
     SMTP_HOST: str = "localhost"
@@ -25,6 +35,10 @@ class Settings(BaseSettings):
     CONTACT_INBOX: str = ""
     MEDIA_ROOT: str = "./media"
     RESUME_ROOT: str = "./private/resumes"
+    # "local" keeps files in MEDIA_ROOT / RESUME_ROOT; "s3" uses one private S3-compatible
+    # bucket (Neon object storage) configured by the standard AWS_* variables.
+    STORAGE_BACKEND: Literal["local", "s3"] = "local"
+    S3_BUCKET: str = ""
     CLAMAV_HOST: str = ""
     CLAMAV_PORT: int = 3310
     # Uploads are refused when they cannot be scanned. Only development and test may turn

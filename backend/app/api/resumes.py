@@ -13,7 +13,7 @@ from app.core.redis import get_redis
 from app.models import AgentConfiguration, User
 from app.resume.clamav import get_scanner
 from app.resume.files import MAX_BYTES, ResumeFileError
-from app.resume.storage import resume_path
+from app.resume.storage import read_resume
 from app.schemas.profile import CandidateProfileOut
 from app.schemas.resume import ApplyIn, ExtractionOut, ResumeOut, ResumePatch, UploadOut
 from app.services import resumes as svc
@@ -91,11 +91,11 @@ def delete_resume(
 @router.get("/{resume_id}/file")
 def download(resume_id: uuid.UUID, user: User = Depends(candidate), db: Session = Depends(get_db)):
     resume = svc.get_own(db, user, resume_id)
-    path = resume_path(resume.file_key)
-    if path is None or not path.exists():
+    data = read_resume(resume.file_key)
+    if data is None:
         raise HTTPException(404)
     return Response(
-        content=path.read_bytes(),
+        content=data,
         media_type=resume.mime,
         headers={
             "Content-Disposition": f"attachment; filename*=UTF-8''{quote(resume.original_name)}",

@@ -1,20 +1,18 @@
 from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 
-from app.services.uploads import MEDIA_KEY, media_root
+from app.services.uploads import read_media
 
 router = APIRouter(tags=["media"])
 
 
 @router.get("/media/{key}")
-def get_media(key: str) -> FileResponse:
-    if not MEDIA_KEY.match(key):
+def get_media(key: str) -> Response:
+    data = read_media(key)
+    if data is None:
         raise HTTPException(404)
-    path = media_root() / key
-    if not path.is_file():
-        raise HTTPException(404)
-    return FileResponse(
-        path,
+    return Response(
+        data,
         media_type="image/webp",
         headers={"Cache-Control": "public, max-age=31536000, immutable"},
     )
