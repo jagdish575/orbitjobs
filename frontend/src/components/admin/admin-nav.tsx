@@ -7,10 +7,15 @@ import { Link, usePathname } from "@/i18n/navigation";
 const ITEMS: { href: string; label: string; permission: string }[] = [
   { href: "/admin", label: "Overview", permission: "overview.view" },
   { href: "/admin/jobs", label: "Jobs", permission: "jobs.moderate" },
+  { href: "/admin/companies", label: "Companies", permission: "companies.manage" },
+  { href: "/admin/users", label: "Users", permission: "users.manage" },
+  { href: "/admin/email", label: "Email", permission: "email.view" },
+  { href: "/admin/audit", label: "Audit log", permission: "audit.view" },
   { href: "/admin/agents", label: "Discovery agent", permission: "agent.control" },
   { href: "/admin/agents/runs", label: "Runs", permission: "agent.control" },
   { href: "/admin/agents/sources", label: "Sources", permission: "agent.control" },
   { href: "/admin/ai", label: "AI provider", permission: "ai.view" },
+  { href: "/admin/system", label: "System", permission: "system.view" },
 ];
 
 export function AdminNav({ permissions, email }: { permissions: string[]; email: string }) {

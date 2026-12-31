@@ -150,3 +150,80 @@ export const JOB_STATUSES = ["pending_verification", "verified", "active", "need
 export function words(value: string | null | undefined): string {
   return (value ?? "").replace(/_/g, " ");
 }
+
+export type AdminUser = {
+  id: string;
+  email: string;
+  full_name: string;
+  roles: string[];
+  status: string;
+  email_verified: boolean;
+  mfa_enabled: boolean;
+  created_at: string;
+};
+
+export type AuditEntry = {
+  id?: string;
+  action: string;
+  actor_id: string | null;
+  actor_email?: string | null;
+  target_type: string | null;
+  target_id: string | null;
+  details: Record<string, unknown>;
+  ip?: string | null;
+  created_at: string;
+};
+
+export type AdminUserDetail = {
+  user: AdminUser & { preferred_locale: string | null; deleted_at: string | null };
+  company: { id: string; name: string; is_owner: boolean } | null;
+  audit: AuditEntry[];
+};
+
+export type AdminCompany = {
+  id: string;
+  slug: string;
+  name: string;
+  website: string | null;
+  industry: string | null;
+  country: string | null;
+  city: string | null;
+  description: string | null;
+  verification_status: string;
+  open_jobs: number;
+  created_at: string;
+};
+
+export type AdminCompanyDetail = {
+  company: AdminCompany;
+  vacancies: { id: string; slug: string; title: string; status: string; origin: string; published_at: string | null }[];
+  sources: { id: string; kind: string; identifier: string; enabled: boolean }[];
+  team: { user_id: string; email: string; name: string; is_owner: boolean }[];
+};
+
+type Part = { status: string };
+export type SystemStatus = {
+  database: Part & { size_bytes?: number; tables?: Record<string, number> };
+  redis: Part & { used_memory_bytes?: number };
+  worker: { status: string; last_seen_s: number | null };
+  queues: { celery: number | null; emails_queued: number };
+  clamav: Part & { scan_required?: boolean };
+  smtp: { configured: boolean; host: string; port: number; uses_login: boolean; tls: boolean };
+  storage: { media_bytes: number | null; resume_bytes: number | null };
+  recent_errors: {
+    agent: { message: string; created_at: string }[];
+    email: { kind: string; last_error: string | null; created_at: string }[];
+  };
+};
+
+export function bytes(value: number | null | undefined): string {
+  if (value === null || value === undefined) return "—";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  let v = value;
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) {
+    v /= 1024;
+    i += 1;
+  }
+  return i === 0 ? `${v} B` : `${v.toFixed(1)} ${units[i]}`;
+}
