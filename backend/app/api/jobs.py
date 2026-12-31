@@ -1,18 +1,20 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+import redis
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
 
 from app.api.deps import client_ip, optional_user, require_roles
 from app.core.config import get_settings
 from app.core.db import get_db
+from app.core.redis import get_redis
 from app.core.security import keyed_hash
 from app.models import OutboundClick, User
 from app.schemas.job import JobDetail, JobPage, JobSearchParams
 from app.schemas.matching import MatchOut, MatchUnavailable
+from app.services import employer_stats, matching
 from app.services import job_search as svc
-from app.services import matching
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
 candidate = require_roles("candidate")
@@ -39,6 +41,23 @@ def job_detail(slug: str, db: Session = Depends(get_db)):
 def job_match(slug: str, user: User = Depends(candidate), db: Session = Depends(get_db)):
     result = matching.score_job(matching.view_for(db, user), _job_or_404(db, slug))
     return matching.match_out(result) if result else MatchUnavailable()
+
+
+@router.post("/{slug}/view", status_code=204)
+def page_view(
+    slug: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    r: redis.Redis = Depends(get_redis),
+) -> Response:
+    """Count a page view for our own analytics. No personal data is stored: the IP is only
+    hashed into a 30-minute Redis key so a reload does not count twice."""
+    job = _job_or_404(db, slug)
+    employer_stats.record_view(
+        db, r, job, client_ip(request) or "unknown", request.headers.get("user-agent", "")
+    )
+    db.commit()
+    return Response(status_code=204)
 
 
 @router.get("/{slug}/apply", response_class=RedirectResponse, status_code=302)

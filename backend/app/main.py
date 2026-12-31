@@ -42,7 +42,12 @@ def create_app() -> FastAPI:
         docs_url="/api/docs" if settings.ENV != "production" else None,
         openapi_url="/api/openapi.json" if settings.ENV != "production" else None,
     )
-    app.add_middleware(CSRFMiddleware, exempt_paths={email.UNSUBSCRIBE_PATH})
+    app.add_middleware(
+        CSRFMiddleware,
+        exempt_paths={email.UNSUBSCRIBE_PATH},
+        # The page-view beacon changes nothing a visitor owns and carries no session.
+        exempt_patterns=(r"/api/jobs/[^/]+/view",),
+    )
     app.add_middleware(NulByteGuard)
     app.add_middleware(
         CORSMiddleware,

@@ -9,9 +9,10 @@ from app.core.db import get_db
 from app.models import Company, EmployerProfile, Job, User
 from app.schemas.employer_jobs import EmployerJobOut, EmployerJobPage, JobIn
 from app.services import employer_jobs as svc
+from app.services import employer_stats
 from app.services.audit import audit
 
-router = APIRouter(prefix="/employer/jobs", tags=["employer-jobs"])
+router = APIRouter(prefix="/employer", tags=["employer-jobs"])
 employer = require_roles("employer")
 NOT_FOUND = {"code": "not_found", "message": "Job not found."}
 
@@ -50,7 +51,7 @@ def _save(db, user, company, body, job, fetch, request, action) -> EmployerJobOu
     return svc.job_out(saved)
 
 
-@router.get("", response_model=EmployerJobPage)
+@router.get("/jobs", response_model=EmployerJobPage)
 def list_jobs(
     status: str | None = Query(None, max_length=30),
     page: int = Query(1, ge=1, le=500),
@@ -74,7 +75,7 @@ def list_jobs(
 
 
 @router.post(
-    "",
+    "/jobs",
     status_code=201,
     response_model=EmployerJobOut,
     dependencies=[Depends(rate_limit("employer-job-save", 60, 3600))],
@@ -89,13 +90,13 @@ def create_job(
     return _save(db, user, _company(db, user), body, None, fetch, request, "job.create")
 
 
-@router.get("/{job_id}", response_model=EmployerJobOut)
+@router.get("/jobs/{job_id}", response_model=EmployerJobOut)
 def get_job(job_id: uuid.UUID, user: User = Depends(employer), db: Session = Depends(get_db)):
     return svc.job_out(_job(db, _company(db, user), job_id))
 
 
 @router.put(
-    "/{job_id}",
+    "/jobs/{job_id}",
     response_model=EmployerJobOut,
     dependencies=[Depends(rate_limit("employer-job-save", 60, 3600))],
 )
@@ -111,7 +112,7 @@ def update_job(
     return _save(db, user, company, body, _job(db, company, job_id), fetch, request, "job.update")
 
 
-@router.post("/{job_id}/close", response_model=EmployerJobOut)
+@router.post("/jobs/{job_id}/close", response_model=EmployerJobOut)
 def close_job(
     job_id: uuid.UUID,
     request: Request,
@@ -129,3 +130,23 @@ def close_job(
     )
     db.commit()
     return svc.job_out(job)
+
+
+@router.get("/stats")
+def stats(
+    days: int = Query(30),
+    user: User = Depends(employer),
+    db: Session = Depends(get_db),
+):
+    """Views, saves and Apply clicks for the company's own jobs. Not applications: those
+    happen on the employer's site."""
+    if days not in (7, 30, 90):
+        raise HTTPException(
+            422, detail={"code": "invalid_range", "message": "Choose 7, 30 or 90 days."}
+        )
+    return employer_stats.company_stats(db, _company(db, user).id, days)
+
+
+@router.get("/history")
+def hiring_history(user: User = Depends(employer), db: Session = Depends(get_db)):
+    return {"items": employer_stats.history(db, _company(db, user).id)}
