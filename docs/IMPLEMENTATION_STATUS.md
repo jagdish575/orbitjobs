@@ -1,6 +1,39 @@
 # Implementation status
 
-Last updated: 2026-12-16 · Branch `phase-3-candidate` (on `phase-2-discovery` on `phase-1-foundation`; none merged)
+Last updated: 2027-01-01 · Branch `phase-4-employer-admin` (on `phase-3-candidate` → `phase-2-discovery` → `phase-1-foundation`; none merged)
+
+## Verification run for Phase 4
+
+| Suite | Result |
+|---|---|
+| Backend pytest | **669 passed, 1 skipped** (the skipped test needs a real clamd) |
+| Frontend Vitest | **227 passed** (30-locale completeness includes the 111 new employer strings) |
+| Playwright e2e | **53 passed** at 1440, 768 and 375 px: admin sign-in with an authenticator code, public-login admin sent to `/admin/login` (and 403 from the API), suspend → can't sign in → reactivate, delete a job → gone from search → restore; employer registers → posts a job → "In review" → admin verifies the company → live in search → a visit shows as 1 page view → invites a recruiter → recruiter accepts and edits → owner closes it; no sideways overflow on a phone with long titles |
+| ESLint / ruff / tsc | clean |
+| `next build` | succeeds, all admin and employer routes |
+| Migrations | 0001 → 0006 → down to 0005 → 0006 on a scratch database |
+| Final review | pending (whole-branch review next) |
+
+## Phase 4 — Employer and admin: done (final review pending)
+
+- [x] Employer jobs: post, edit, close, with the same checks as discovered jobs (apply link opens, no duplicate in the company or anywhere, description ≥120 characters, skills tagged); verified companies go live, others wait for review, failed checks are drafts with the reason; expiry 7–90 days with a daily task
+- [x] Company verification follows changes: a rename or new website sends the company and its live jobs back to review; verifying republishes them
+- [x] Hiring team: owners invite recruiters by email (30 locales, 7 days, single use), make owners, remove members, never the last owner; recruiters manage all company jobs
+- [x] Employer analytics: page views (our own counter, no personal data), saves, Apply clicks for 7/30/90 days, per job and per day; hiring history; no "applicants" figure
+- [x] Admin sign-in separate from the public login: password, then TOTP (set up on first sign-in), 8 h admin sessions, replay and brute-force limits; `reset-mfa` CLI
+- [x] Role permissions on the server: `admin` (overview, jobs, companies, users, email, audit) and `super_admin` (plus agent, AI, system, admins); every admin route checks them
+- [x] Admin console: overview, jobs (filters, detail with history, edit, approve, reject with reason, expire, re-check, soft delete and restore), users (suspend, reactivate, verify email, delete, admin rights), companies (create, edit, status), email (log, blocked addresses, per-person settings, previews of every template in every language), system health, audit log
+- [x] Audit of every admin change and of views of one person's details; 300 requests a minute per admin
+
+### Known limits in Phase 4
+
+- No abuse-report feature: the user page shows the account's audit history instead.
+- Company status changed from the company edit form sends no email; the verify/reject action does.
+- Deleting one's own account as a company's last owner leaves the company without an owner (an
+  admin deletion hands ownership on).
+- Admin pages, like the employer pages before this phase's fix, log a harmless 401 when a
+  signed-out visitor is redirected.
+- Translations of the employer pages and the invite email are machine-made, like the rest.
 
 ## Verification run for Phase 3
 

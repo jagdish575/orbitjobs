@@ -59,6 +59,23 @@ migration 0004 `review_reason` (`duplicate`, `apply_blocked`, `verify_errors`; n
 `jobs.skills_version` and `agent_configurations.ai_resume_daily_tokens` (default 2,000) are added
 in the same migration.
 
+## Phase 4 tables and columns (migration 0006)
+
+| Table / column | Purpose |
+|---|---|
+| `jobs.origin` | `discovery` (default) or `employer` |
+| `jobs.created_by` | the employer user who posted it (kept when they leave the team) |
+| `jobs.expires_at` | employer jobs end 7–90 days after their last save; a daily task marks them `expired` |
+| `jobs.review_reason` | now also `employer_unverified`, `apply_url_unreachable`, `duplicate`, `unsafe_apply_url`, `admin_rejected` |
+| `jobs.status_before_delete` | lets an admin restore a soft-deleted job |
+| `job_status` enum | adds `draft` (an employer job that failed a check) and `deleted` (hidden everywhere) |
+| `employer_profiles.is_owner` | owners manage the company and team; existing profiles were backfilled as owners |
+| `users.mfa_secret`, `users.mfa_enabled_at` | the admin's TOTP secret, encrypted (Fernet key derived from `SECRET_KEY`) |
+| `recruiter_invites` | company, email, SHA-256 of the token, inviter, expiry, accepted / revoked times |
+| `job_page_views (job_id, day, views)` | daily totals from the page-view beacon; no IP, user or user agent |
+
+The downgrade turns `draft` and `deleted` jobs into `rejected` before rebuilding the enum.
+
 ## Indexes on `jobs`
 
 GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `country`;
@@ -74,7 +91,7 @@ GIN on `search_vector`; GIN trigram on `title`; `(status, posted_at DESC)`; `cou
 
 ## Tables planned for later phases
 
-Phase 4–5: `system_settings`, `subscription_plans`, `subscriptions`, `billing_records`,
+Phase 5: `system_settings`, `subscription_plans`, `subscriptions`, `billing_records`,
 `advertising_settings`, `social_posts`. Each arrives with the migration of the phase that uses it.
 
 ## Migrations

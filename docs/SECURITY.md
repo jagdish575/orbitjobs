@@ -54,9 +54,33 @@
 | Email abuse | opt-in by default, at most 4 non-transactional emails a user a day and one instant alert an hour, never the same job twice, nothing for unverified or suppressed addresses | `app/notifications/` |
 | Company identity | discovered jobs never attach to an unverified employer-registered company | `agents/pipeline.py` |
 
+## Implemented in Phase 4
+
+- **Admin sign-in** is separate from the public login: password, then a TOTP code (RFC 6238,
+  30 s, ±1 step). The first sign-in enrols the authenticator. The pending step is a 5-minute,
+  single-use HttpOnly cookie scoped to `/api/admin/auth`. Wrong codes are limited to 5 per 10
+  minutes per account, and a used code cannot be replayed. A non-admin, a wrong password and an
+  unknown email get the same answer.
+- **Admin sessions** (`is_admin_session`, 8 h) come only from that flow. Every `/api/admin/*`
+  route, including the Phase 2 agent routes, refuses any other session with 403
+  `admin_session_required`, and checks a named permission on the server. Hiding a link is only a
+  convenience.
+- **TOTP secrets** are encrypted at rest with a key derived from `SECRET_KEY` (HKDF). Rotating
+  `SECRET_KEY` makes every authenticator invalid: run `reset-mfa` for each admin afterwards.
+- **No self-action, protected super admins:** nobody can act on their own account; super admins
+  are managed only with the CLI; acting on an admin needs `admins.manage`.
+- **Audit:** every admin change, plus each view of one person's details or email settings.
+  Admin routes are limited to 300 requests a minute per admin.
+- **Employer isolation:** every employer route resolves the caller's own company; another
+  company's jobs, team and invites answer 404. Company edits are owner-only.
+- **Invites:** 32-byte random tokens stored as SHA-256, 7 days, single use; accepting needs a
+  verified email matching the invite.
+- **Page views:** the beacon is CSRF-exempt by exact path pattern, stores no personal data, and
+  keys its 30-minute window on an HMAC of the IP; bots are skipped.
+- **Email previews** render in an iframe with an empty `sandbox` (no scripts), and sample values
+  are escaped.
+
 ## Planned
-- **Phase 4:** separate admin sign-in, TOTP MFA, shorter admin sessions (already 8 h), admin
-  action audit views.
 - **Phase 5:** CSP with nonces, dependency scanning in CI (`pip-audit`, `npm audit`), backups
   with restore drills, secret management on the host.
 

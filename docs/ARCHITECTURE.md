@@ -104,6 +104,24 @@ verify (hourly): active jobs re-checked after verify_interval_minutes; 2 × gone
 - **The LLM only returns data.** Its JSON is validated field by field; it never runs SQL,
   changes permissions or deletes jobs.
 
+## Employer and admin (Phase 4)
+
+- **Employer jobs** go through `app/services/employer_jobs.py`: the same checks as discovered
+  jobs (`find_duplicate`, canonical apply URL across all jobs, `verify_apply_url`, `tag_job`), then
+  the company's status decides: verified → `active`, otherwise `needs_review`, a failed check →
+  `draft` with its reason. `set_company_status` moves a company's employer jobs with it; the
+  employer profile update calls it when a verified company changes its name or website.
+- **Team** (`app/services/team.py`): owners and recruiters share one company; invites are hashed
+  tokens; the last owner can't be removed.
+- **Analytics** (`app/services/employer_stats.py`): page views come from a beacon on open job
+  pages into `job_page_views` (daily totals); saves and Apply clicks come from the Phase 3 tables.
+- **Admin access**: `app/core/permissions.py` maps roles to permissions; `require_permission`
+  needs an admin session from `/api/admin/auth/*` (TOTP in `app/core/mfa.py`). Console routes live
+  in `app/api/admin_console.py` with services `admin_jobs`, `admin_users`, `admin_system`.
+- **Frontend**: `/admin/login` sits outside the console route group `admin/(console)/`, whose
+  layout calls `requireAdminSession`. The console is English; employer pages use the 30 locales
+  (`employerArea` namespace).
+
 ## Candidate intelligence (Phase 3)
 
 ```

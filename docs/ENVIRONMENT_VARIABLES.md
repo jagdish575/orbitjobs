@@ -7,7 +7,7 @@ Copy `.env.example` to `.env`. Never commit `.env`.
 | Variable | Required | Default | Purpose |
 |---|---|---|---|
 | `ENV` | yes | `development` | `development`, `test`, `staging` or `production`. Outside development/test cookies are Secure, HSTS is sent and `/api/docs` is hidden in production. |
-| `SECRET_KEY` | yes | – | ≥32 chars. Used for HMAC of click IPs. Generate with `python -c "import secrets;print(secrets.token_hex(32))"`. |
+| `SECRET_KEY` | yes | – | ≥32 chars. HMAC of click and page-view IPs, and the key that encrypts admin authenticator secrets: changing it invalidates every admin's authenticator (run `reset-mfa`). Generate with `python -c "import secrets;print(secrets.token_hex(32))"`. |
 | `DATABASE_URL` | yes | – | `postgresql+psycopg://user:pass@host:5432/db` |
 | `REDIS_URL` | yes | `redis://localhost:6381/0` | rate limits and caching |
 | `FRONTEND_ORIGIN` | yes | `http://localhost:3000` | used in email links and CORS |
@@ -51,5 +51,6 @@ share, `ai_resume_daily_tokens` (default 2,000), which discovery cannot spend.
 ## Tests
 
 `TEST_DATABASE_URL` (default `…/joborbit_test`), `TEST_REDIS_URL` (default Redis DB 15),
-`E2E_BASE_URL`, `MAILPIT_URL`, `E2E_REDIS_DB`. The backend test suite blanks `EURI_API_KEY`
+`E2E_BASE_URL`, `MAILPIT_URL`, `E2E_REDIS_DB`, `E2E_ADMIN_TOTP` (test-only authenticator key of the
+fixture admin; defaults to the one in `app/cli.py`). The backend test suite blanks `EURI_API_KEY`
 so tests never call the real AI API.

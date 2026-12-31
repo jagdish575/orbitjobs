@@ -73,6 +73,49 @@ All need a verified candidate session (403 otherwise) and CSRF on writes; anothe
 | GET | `/email/unsubscribe?token=` | preview, changes nothing |
 | POST | `/email/unsubscribe` | token in the query or form body; no session or CSRF (RFC 8058 one-click); 400 `invalid_token` |
 
+## Employer endpoints (Phase 4)
+
+All need the `employer` role; every id is checked against the caller's own company (otherwise 404).
+
+| Method | Path | Notes |
+|---|---|---|
+| GET/POST | `/api/employer/jobs` | list (status, page) / create; 201 with the job and its `status` and `review_reason` |
+| GET/PUT | `/api/employer/jobs/{id}` | read / edit (every save re-runs the checks) |
+| POST | `/api/employer/jobs/{id}/close` | |
+| GET | `/api/employer/stats?days=7\|30\|90` | `{totals: {views, saves, apply_clicks}, jobs, series}` |
+| GET | `/api/employer/history` | closed and expired jobs |
+| GET | `/api/employer/team` | members, open invites (owners only), `is_owner` |
+| POST/DELETE | `/api/employer/team/invites`, `/invites/{id}` | owner only; at most 20 open |
+| POST | `/api/employer/team/accept {token}` | any verified user; 403 `invite_email_mismatch`, 409 `already_in_company`, 400 `invalid_invite` |
+| POST | `/api/employer/team/{user_id}/owner` | owner only |
+| DELETE | `/api/employer/team/{user_id}` | owner only; 409 `last_owner` |
+| POST | `/api/jobs/{slug}/view` | page-view beacon, no auth, CSRF-exempt, 204 |
+
+Errors on posting: 403 `company_rejected`, 409 `job_rejected`, 422 field errors.
+
+## Admin sign-in and console (Phase 4)
+
+| Method | Path | Permission |
+|---|---|---|
+| POST | `/api/admin/auth/login {email, password}` → `{mfa: "setup", secret, uri}` or `{mfa: "required"}` | – |
+| POST | `/api/admin/auth/mfa/setup {code}`, `/api/admin/auth/mfa {code}` → admin session | – |
+| GET | `/api/admin/me` (email, roles, permissions) | any admin |
+| GET | `/api/admin/overview` | `overview.view` |
+| GET/PATCH | `/api/admin/jobs`, `/api/admin/jobs/{id}` | `jobs.moderate` |
+| POST | `/api/admin/jobs/{id}/approve\|reject {reason}\|expire\|reverify\|delete\|restore` | `jobs.moderate` |
+| GET | `/api/admin/users`, `/api/admin/users/{id}` (view audited) | `users.manage` |
+| POST | `/api/admin/users/{id}/suspend {reason}\|reactivate\|verify-email\|delete {reason}` | `users.manage` |
+| POST | `/api/admin/users/{id}/grant-admin\|revoke-admin\|reset-mfa` | `admins.manage` |
+| GET/POST, GET/PATCH | `/api/admin/companies`, `/api/admin/companies/{id}` | `companies.manage` |
+| GET | `/api/admin/email/notifications`, `/suppressions`, `/templates`, `/templates/{kind}?locale=` | `email.view` |
+| DELETE | `/api/admin/email/suppressions/{id}` | `email.manage` |
+| GET/PUT | `/api/admin/email/users/{id}/preferences` (GET audited) | `email.view` / `email.manage` |
+| GET | `/api/admin/system` | `system.view` |
+| GET | `/api/admin/audit` (actor, action, target_type, target_id, from, to) | `audit.view` |
+
+`admin` holds overview, jobs, companies, users, email and audit; `super_admin` adds `agent.control`
+(the Phase 2 agent, sources, runs, records), `ai.view`, `system.view` and `admins.manage`.
+
 ## Admin endpoints (Phase 2)
 
 All require an `admin` or `super_admin` session; every change is written to `audit_logs`.

@@ -34,9 +34,23 @@ export ENV=test DATABASE_URL=postgresql+psycopg://joborbit:joborbit_dev@localhos
 uv run alembic upgrade head && uv run python -m app.cli e2e-fixtures
 uv run uvicorn app.main:app --port 8000 &
 cd ../frontend && npm run dev &
-npx playwright test                    # 49 tests at 1440, 768 and 375 px, uses system Chrome
+npx playwright test                    # 53 tests at 1440, 768 and 375 px, uses system Chrome
 ```
-Fixture data is labelled "(test data)" and never loads unless `ENV=test`.
+Fixture data is labelled "(test data)" and never loads unless `ENV=test`. The fixture admin gets
+a test-only authenticator key (`E2E_ADMIN_TOTP` in `app/cli.py`); the tests compute its codes.
+The employer journey fetches `https://example.com/?e2e=…` to check its apply link, so it needs
+internet access.
+
+## Administrators
+
+```
+cd backend
+uv run python -m app.cli create-admin --email you@example.com   # super admin; asks for a password
+uv run python -m app.cli reset-mfa --email you@example.com      # lost authenticator; signs them out
+```
+Sign in at `/<locale>/admin/login`. The first sign-in shows a QR code for an authenticator app.
+Moderators (`admin` role) are granted from the console by a super admin. Employer jobs expire
+through the daily `expire_employer_jobs_task` (02:30 UTC), so Celery beat must run.
 
 ## Production (single server)
 
