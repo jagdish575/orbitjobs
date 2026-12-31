@@ -18,6 +18,7 @@ from app.api import (
     media,
     public,
     resumes,
+    team,
 )
 from app.core.config import get_settings
 from app.core.csrf import CSRFMiddleware
@@ -72,6 +73,7 @@ def create_app() -> FastAPI:
         email,
         employer,
         employer_jobs,
+        team,
         media,
         jobs,
         companies,

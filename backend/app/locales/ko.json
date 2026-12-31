@@ -84,5 +84,12 @@
     "intro": "아직 {company}을(를) 인증하지 못했습니다.",
     "reason": "사유: {note}",
     "cta": "회사 정보 업데이트"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter}님이 JobOrbit AI의 {company}에 초대했습니다",
+    "intro": "{inviter}님이 JobOrbit AI의 {company} 채용팀에 합류하도록 초대했습니다. 채용 담당자로서 회사의 채용 공고를 게시하고 관리할 수 있습니다.",
+    "cta": "초대 수락",
+    "expires": "이 초대는 7일 후에 만료됩니다. 수락하려면 이 이메일 주소로 로그인하세요.",
+    "ignore": "이 초대를 예상하지 못했다면 이 이메일을 무시하셔도 됩니다."
   }
 }

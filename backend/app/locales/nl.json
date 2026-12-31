@@ -84,5 +84,12 @@
     "intro": "We konden {company} nog niet verifiëren.",
     "reason": "Reden: {note}",
     "cta": "Bedrijfsgegevens bijwerken"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} heeft je uitgenodigd voor {company} op JobOrbit AI",
+    "intro": "{inviter} heeft je uitgenodigd om lid te worden van het recruitmentteam van {company} op JobOrbit AI. Als recruiter kun je de vacatures van het bedrijf plaatsen en beheren.",
+    "cta": "Uitnodiging accepteren",
+    "expires": "Deze uitnodiging verloopt over 7 dagen. Log in met dit e-mailadres om haar te accepteren.",
+    "ignore": "Als je deze uitnodiging niet verwachtte, kun je deze e-mail negeren."
   }
 }

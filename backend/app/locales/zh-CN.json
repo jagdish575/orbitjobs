@@ -84,5 +84,12 @@
     "intro": "我们暂时无法认证 {company}。",
     "reason": "原因：{note}",
     "cta": "更新公司信息"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} 邀请你加入 JobOrbit AI 上的 {company}",
+    "intro": "{inviter} 邀请你加入 JobOrbit AI 上 {company} 的招聘团队。作为招聘人员，你可以发布和管理公司的职位。",
+    "cta": "接受邀请",
+    "expires": "此邀请将在 7 天后失效。请使用此电子邮件地址登录以接受邀请。",
+    "ignore": "如果你没有预料到此邀请，可以忽略这封邮件。"
   }
 }

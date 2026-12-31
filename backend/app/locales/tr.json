@@ -84,5 +84,12 @@
     "intro": "{company} henüz doğrulanamadı.",
     "reason": "Neden: {note}",
     "cta": "Şirket bilgilerini güncelle"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} sizi JobOrbit AI'da {company} ekibine davet etti",
+    "intro": "{inviter} sizi JobOrbit AI'da {company} işe alım ekibine katılmaya davet etti. İşe alım uzmanı olarak şirketin ilanlarını yayınlayabilir ve yönetebilirsiniz.",
+    "cta": "Daveti kabul et",
+    "expires": "Bu davetin süresi 7 gün içinde dolar. Kabul etmek için bu e-posta adresiyle oturum açın.",
+    "ignore": "Bu daveti beklemiyorsanız bu e-postayı yok sayabilirsiniz."
   }
 }

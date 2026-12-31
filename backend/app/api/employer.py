@@ -13,6 +13,21 @@ router = APIRouter(prefix="/employer", tags=["employer"])
 employer = require_roles("employer")
 
 
+OWNER_ONLY = {"code": "owner_only", "message": "Only a company owner can change the company."}
+
+
+def _company_changed(company: Company, body: EmployerProfileIn) -> bool:
+    current = {
+        "company_name": company.name,
+        "company_website": company.website,
+        "industry": company.industry,
+        "country": company.country,
+        "city": company.city,
+        "description": company.description,
+    }
+    return any((getattr(body, k) or None) != (v or None) for k, v in current.items())
+
+
 def _profile_or_404(db: Session, user: User) -> EmployerProfile:
     profile = db.get(EmployerProfile, user.id)
     if profile is None:
@@ -34,7 +49,11 @@ def put_profile(
     user: User = Depends(employer),
     db: Session = Depends(get_db),
 ):
-    created = db.get(EmployerProfile, user.id) is None
+    existing = db.get(EmployerProfile, user.id)
+    created = existing is None
+    if existing is not None and not existing.is_owner:
+        if _company_changed(db.get(Company, existing.company_id), body):
+            raise HTTPException(403, detail=OWNER_ONLY)
     profile = svc.upsert_employer_profile(db, user, body)
     if created:
         audit(
@@ -54,6 +73,8 @@ def upload_logo(
     file: UploadFile = File(...), user: User = Depends(employer), db: Session = Depends(get_db)
 ):
     profile = _profile_or_404(db, user)
+    if not profile.is_owner:
+        raise HTTPException(403, detail=OWNER_ONLY)
     company = db.get(Company, profile.company_id)
     key = store_image(file)
     old, company.logo_key = company.logo_key, key

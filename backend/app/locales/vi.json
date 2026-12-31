@@ -84,5 +84,12 @@
     "intro": "Chúng tôi chưa thể xác minh {company}.",
     "reason": "Lý do: {note}",
     "cta": "Cập nhật thông tin công ty"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} đã mời bạn tham gia {company} trên JobOrbit AI",
+    "intro": "{inviter} đã mời bạn tham gia đội tuyển dụng của {company} trên JobOrbit AI. Với vai trò nhà tuyển dụng, bạn có thể đăng và quản lý việc làm của công ty.",
+    "cta": "Chấp nhận lời mời",
+    "expires": "Lời mời này hết hạn sau 7 ngày. Hãy đăng nhập bằng địa chỉ email này để chấp nhận.",
+    "ignore": "Nếu bạn không mong đợi lời mời này, bạn có thể bỏ qua email này."
   }
 }

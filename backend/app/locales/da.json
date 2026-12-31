@@ -84,5 +84,12 @@
     "intro": "Vi kunne endnu ikke verificere {company}.",
     "reason": "Årsag: {note}",
     "cta": "Opdater virksomhedsoplysninger"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} har inviteret dig til {company} på JobOrbit AI",
+    "intro": "{inviter} har inviteret dig til at blive en del af rekrutteringsteamet hos {company} på JobOrbit AI. Som rekrutterer kan du slå virksomhedens job op og administrere dem.",
+    "cta": "Accepter invitationen",
+    "expires": "Invitationen udløber om 7 dage. Log ind med denne e-mailadresse for at acceptere den.",
+    "ignore": "Hvis du ikke forventede denne invitation, kan du se bort fra denne e-mail."
   }
 }

@@ -35,6 +35,7 @@ TRANSACTIONAL = {
     "welcome",
     "company_verified",
     "company_rejected",
+    "recruiter_invite",
 }
 
 # (block, *args). Blocks: greeting · p <key> · button <key> <link field> · paste <link field>
@@ -81,6 +82,13 @@ TEMPLATES: dict[str, list[tuple]] = {
     "profile_reminder": [("greeting",), ("p", "intro"), ("button", "cta", "link")],
     "company_verified": [("greeting",), ("p", "intro"), ("button", "cta", "link")],
     "company_rejected": [("greeting",), ("p", "intro"), ("reason",), ("button", "cta", "link")],
+    "recruiter_invite": [
+        ("p", "intro"),
+        ("button", "cta", "link"),
+        ("paste", "link"),
+        ("small", "expires"),
+        ("small", "ignore"),
+    ],
 }
 
 _BUTTON = (

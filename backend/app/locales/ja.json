@@ -84,5 +84,12 @@
     "intro": "現時点では {company} を認証できませんでした。",
     "reason": "理由：{note}",
     "cta": "企業情報を更新"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} さんが JobOrbit AI の {company} にあなたを招待しました",
+    "intro": "{inviter} さんが JobOrbit AI の {company} 採用チームにあなたを招待しました。リクルーターとして、会社の求人を掲載・管理できます。",
+    "cta": "招待を承諾する",
+    "expires": "この招待は7日後に期限切れになります。承諾するには、このメールアドレスでサインインしてください。",
+    "ignore": "この招待に心当たりがない場合は、このメールを無視してください。"
   }
 }

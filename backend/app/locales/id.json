@@ -84,5 +84,12 @@
     "intro": "Kami belum dapat memverifikasi {company}.",
     "reason": "Alasan: {note}",
     "cta": "Perbarui data perusahaan"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} mengundang Anda bergabung dengan {company} di JobOrbit AI",
+    "intro": "{inviter} mengundang Anda bergabung dengan tim rekrutmen {company} di JobOrbit AI. Sebagai perekrut, Anda dapat memasang dan mengelola lowongan perusahaan.",
+    "cta": "Terima undangan",
+    "expires": "Undangan ini berakhir dalam 7 hari. Masuk dengan alamat email ini untuk menerimanya.",
+    "ignore": "Jika Anda tidak mengharapkan undangan ini, abaikan saja email ini."
   }
 }

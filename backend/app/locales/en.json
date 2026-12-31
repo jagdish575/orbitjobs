@@ -89,5 +89,12 @@
     "contact_received": {
       "subject": "New contact message"
     }
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} invited you to join {company} on JobOrbit AI",
+    "intro": "{inviter} invited you to join the {company} hiring team on JobOrbit AI. As a recruiter you can post and manage the company's jobs.",
+    "cta": "Accept the invitation",
+    "expires": "This invitation expires in 7 days. Sign in with this email address to accept it.",
+    "ignore": "If you did not expect this invitation, you can ignore this email."
   }
 }

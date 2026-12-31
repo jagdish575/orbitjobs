@@ -62,6 +62,7 @@ def upsert_employer_profile(db: Session, user: User, data: EmployerProfileIn) ->
             recruiter_name=data.recruiter_name,
             company_email=data.company_email,
             job_title=data.recruiter_title,
+            is_owner=True,  # whoever sets up the company owns it
         )
         db.add(profile)
     else:

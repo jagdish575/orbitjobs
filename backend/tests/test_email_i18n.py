@@ -55,6 +55,7 @@ def test_every_template_renders(locale):
         "count": "2",
         "percent": "40",
         "company": "Acme",
+        "inviter": "Ravi",
         "note": "Missing website",
         "jobs": [
             {
@@ -73,6 +74,14 @@ def test_every_template_renders(locale):
         assert mail.subject and mail.text and mail.html
         assert "{" not in mail.subject and "{" not in mail.text
         assert "Dev <b>" not in mail.html  # values are escaped
+
+
+def test_recruiter_invite_template_exists():
+    assert "recruiter_invite" in TEMPLATES
+    mail = render(
+        "recruiter_invite", "de", {"inviter": "Ravi", "company": "Acme", "link": "https://x.test/a"}
+    )
+    assert "Acme" in mail.subject and "Ravi" in mail.text
 
 
 def test_rtl_locales():

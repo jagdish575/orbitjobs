@@ -84,5 +84,12 @@
     "intro": "Non siamo ancora riusciti a verificare {company}.",
     "reason": "Motivo: {note}",
     "cta": "Aggiorna i dati aziendali"
+  },
+  "recruiter_invite": {
+    "subject": "{inviter} ti ha invitato a unirti a {company} su JobOrbit AI",
+    "intro": "{inviter} ti ha invitato a unirti al team di selezione di {company} su JobOrbit AI. Come recruiter puoi pubblicare e gestire le offerte dell'azienda.",
+    "cta": "Accetta l'invito",
+    "expires": "Questo invito scade tra 7 giorni. Accedi con questo indirizzo email per accettarlo.",
+    "ignore": "Se non ti aspettavi questo invito, puoi ignorare questa email."
   }
 }
