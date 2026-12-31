@@ -7,6 +7,7 @@ import { RecordView } from "@/components/candidate/record-view";
 import { SaveButton } from "@/components/candidate/save-button";
 import { TrackApplication } from "@/components/candidate/track-application";
 import { ApplyButton } from "@/components/jobs/apply-button";
+import { PageViewBeacon } from "@/components/jobs/page-view-beacon";
 import type { Application, SavedItem } from "@/lib/candidate";
 import { CompanyLogo } from "@/components/jobs/job-row";
 import { Alert, Badge } from "@/components/ui/misc";
@@ -115,6 +116,7 @@ export default async function JobPage({ params }: Props) {
             {isCandidate && open && <div className="mt-4"><SaveButton slug={job.slug} initial={isSaved} /></div>}
           </div>
           {isCandidate && <><MatchPanelLoader slug={job.slug} /><RecordView slug={job.slug} /></>}
+          {(job.status === "active" || job.status === "verified") && <PageViewBeacon slug={job.slug} />}
           <dl className="divide-y divide-line rounded-[var(--radius-panel)] px-5 ring-1 ring-line">
             {facts.map(([k, v]) => (
               <div key={k} className="flex justify-between gap-4 py-3 text-sm">

@@ -23,5 +23,18 @@ export async function CandidateNav({ current }: { current: string }) {
 export async function EmployerNav({ current }: { current: string }) {
   const t = await getTranslations("nav");
   const tc = await getTranslations("footer");
-  return <AreaNav current={current} items={[{ href: "/employer/dashboard", label: t("dashboard") }, { href: "/employer/company", label: tc("company") }, { href: "/employer/settings", label: t("settings") }]} />;
+  const te = await getTranslations("employerArea");
+  return (
+    <AreaNav
+      current={current}
+      items={[
+        { href: "/employer/dashboard", label: t("dashboard") },
+        { href: "/employer/jobs", label: te("navJobs") },
+        { href: "/employer/analytics", label: te("navAnalytics") },
+        { href: "/employer/team", label: te("navTeam") },
+        { href: "/employer/company", label: tc("company") },
+        { href: "/employer/settings", label: t("settings") },
+      ]}
+    />
+  );
 }

@@ -6,7 +6,9 @@ import { Alert, Badge } from "@/components/ui/misc";
 import { CompanyLogo } from "@/components/jobs/job-row";
 import { Link, redirect } from "@/i18n/navigation";
 import type { EmployerProfile } from "@/lib/company";
-import { serverApiOrNull } from "@/lib/server-api";
+import { type EmployerJob, type EmployerStats, LIVE } from "@/lib/employer";
+import { formatNumber } from "@/lib/format";
+import { serverApi, serverApiOrNull } from "@/lib/server-api";
 
 const tone = { verified: "success", pending: "warning", rejected: "danger", unverified: "neutral" } as const;
 
@@ -17,6 +19,17 @@ export default async function EmployerDashboard({ params }: { params: Promise<{ 
   const profile = await serverApiOrNull<EmployerProfile>("/employer/profile");
   if (!profile) return redirect({ href: "/onboarding", locale });
   const status = profile.company.verification_status as keyof typeof tone;
+  const te = await getTranslations("employerArea");
+  const [jobs, stats] = await Promise.all([
+    serverApi<{ items: EmployerJob[] }>("/employer/jobs?page_size=100"),
+    serverApi<EmployerStats>("/employer/stats?days=30"),
+  ]);
+  const figures: [string, number][] = [
+    [te("liveJobs"), jobs.items.filter((j) => LIVE.includes(j.status)).length],
+    [te("needsAttention"), jobs.items.filter((j) => j.status === "draft" || j.status === "needs_review").length],
+    [te("views"), stats.totals.views],
+    [te("applyClicks"), stats.totals.apply_clicks],
+  ];
 
   return (
     <AreaShell title={t("employerTitle", { company: profile.company.name })} nav={<EmployerNav current="/employer/dashboard" />}>
@@ -38,8 +51,19 @@ export default async function EmployerDashboard({ params }: { params: Promise<{ 
           </div>
         </section>
         <section className="rounded-[var(--radius-panel)] bg-mist p-6">
-          <h2 className="font-semibold">{t("postingTitle")}</h2>
-          <p className="mt-2 text-[15px] leading-6 text-muted">{t("postingBody")}</p>
+          <dl className="grid grid-cols-2 gap-4">
+            {figures.map(([label, value]) => (
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="tabular text-2xl font-semibold text-navy">{formatNumber(value, locale)}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-subtle">{te("lastDays", { count: 30 })}: {te("views")}, {te("applyClicks")}</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Link href="/employer/jobs" className={buttonClass("secondary")}>{te("manageJobs")}</Link>
+            <Link href="/employer/analytics" className={buttonClass("ghost")}>{te("viewAnalytics")}</Link>
+          </div>
         </section>
       </div>
     </AreaShell>
