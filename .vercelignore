@@ -1,0 +1,22 @@
+# Never upload secrets or local state with `vercel deploy`.
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+.vercel
+.superpowers
+.playwright-mcp
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+frontend/.next
+frontend/test-results
+frontend/playwright-report
+backend/private
+backend/media
+media
+private
+infrastructure/neon/.neon

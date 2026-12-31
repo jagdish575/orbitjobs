@@ -18,3 +18,6 @@ media/
 private/
 frontend/next-env.d.ts
 .playwright-mcp/
+.vercel
+.env*
+!.env.example
